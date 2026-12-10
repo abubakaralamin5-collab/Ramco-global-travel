@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAMCO Global Travel • DAGASH SOLUTIONS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F7F5F0; color: #2d1b11; }
+        .sidebar-bg { background-color: #B86140; }
+        .btn-primary { background: linear-gradient(180deg, #C8704D 0%, #A95434 100%); color: white; transition: 0.2s; }
+        .btn-primary:hover { background: linear-gradient(180deg, #B86140 0%, #8E4327 100%); }
+        .btn-outline { border: 1px solid #D7C9BF; color: #2d1b11; transition: 0.2s; background: white; }
+        .btn-outline:hover { background-color: #f5f0eb; }
+        .card { background: white; border-radius: 12px; border: 1px solid #EBE6DF; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+        .badge { padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 600; display: inline-block; white-space: nowrap; }
+        .badge-green { background: #def7ec; color: #03543f; }
+        .badge-yellow { background: #fef3c7; color: #92400e; }
+        .badge-red { background: #fde8e8; color: #9b1c1c; }
+        .badge-gray { background: #f3f4f6; color: #374151; }
+        .badge-blue { background: #e0f2fe; color: #0369a1; }
+        .sidebar-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 35; display: none; }
+        .sidebar-backdrop.open { display: block; }
+        .drawer-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 40; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+        .drawer-overlay.open { opacity: 1; pointer-events: auto; }
+        .drawer { position: fixed; top: 0; right: -100%; width: 100%; max-width: 600px; height: 100%; background: white; z-index: 50; transition: right 0.3s ease-in-out; box-shadow: -5px 0 15px rgba(0,0,0,0.1); display: flex; flex-direction: column; }
+        .drawer.open { right: 0; }
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 60; display: none; align-items: center; justify-content: center; padding: 16px; }
+        .modal-overlay.open { display: flex; }
+        .modal-content { background: white; border-radius: 12px; width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; }
+        .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        table { min-width: 560px; }
+        table th { text-align: left; font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #8C7A6B; padding: 10px 12px; border-bottom: 1px solid #EBE6DF; white-space: nowrap; }
+        table td { padding: 10px 12px; font-size: 13px; border-bottom: 1px solid #f3f4f6; }
+        @media (min-width: 768px) {
+            table th, table td { padding: 12px 16px; }
+        }
+        table tr:hover { background-color: #FAF9F6; }
+        .nav-link { color: #F3E8E3; border-radius: 8px; margin-bottom: 4px; transition: all 0.2s; }
+        .nav-link:hover:not(.active) { background-color: rgba(255,255,255,0.1); color: white; }
+        .nav-link.active { background-color: #F7F5F0; color: #B86140; font-weight: 600; }
+        .logo-box { background: white; padding: 4px 10px; border-radius: 4px; display: inline-block; }
+    </style>
+</head>
+<body class="min-h-screen md:h-screen md:overflow-hidden flex flex-col md:flex-row">
+
+<!-- ==================== WEWEB-STYLE LOGIN SCREEN ==================== -->
+<div id="login-screen" class="fixed inset-0 z-[100] flex items-center justify-center bg-[#F7F5F0] px-4 overflow-y-auto py-6">
+    <div class="bg-white rounded-2xl px-6 py-8 sm:px-10 sm:py-10 w-full max-w-md shadow-[0_14px_34px_rgba(45,27,17,0.08)] border border-[#EBE6DF]">
+        <div class="text-center mb-7">
+            <div class="w-24 h-24 bg-[#FAF8F5] rounded-full flex items-center justify-center mx-auto mb-4 border-2 border-[#D49A7E] p-3 shadow-sm">
+                <img src="logo.png" alt="RAMCO Global Travel" class="w-full h-full object-contain"
+                     onerror="this.outerHTML='<div class=\'text-center leading-tight\'><div class=\'text-sm font-extrabold tracking-tight text-[#2d1b11]\'>RAMCO</div><div class=\'text-[8px] font-semibold tracking-wider text-[#8C7A6B] uppercase\'>Global Travel Ltd</div></div>'">
+            </div>
+            <h1 class="text-xl sm:text-2xl font-bold text-[#1f1612] tracking-tight">RAMCO Global Travel Ltd</h1>
+            <p class="text-sm text-[#7A6A5E] mt-1">Internal Staff Portal Sign In</p>
+        </div>
+
+        <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
+            <div>
+                <label for="login-email" class="block text-sm font-medium text-[#2d1b11] mb-1.5">Work Email</label>
+                <input
+                    type="email"
+                    id="login-email"
+                    placeholder="staff@ramcoglobal.com"
+                    required
+                    class="w-full px-4 py-2.5 border border-[#DDD4CC] rounded-lg text-sm text-[#2d1b11] placeholder-[#A3968B] bg-white focus:outline-none focus:border-[#B86140] focus:ring-2 focus:ring-[#B86140]/15"
+                >
+            </div>
+
+            <div>
+                <label for="login-password" class="block text-sm font-medium text-[#2d1b11] mb-1.5">Password</label>
+                <input
+                    type="password"
+                    id="login-password"
+                    placeholder="Enter your password"
+                    required
+                    class="w-full px-4 py-2.5 border border-[#DDD4CC] rounded-lg text-sm text-[#2d1b11] placeholder-[#A3968B] bg-white focus:outline-none focus:border-[#B86140] focus:ring-2 focus:ring-[#B86140]/15"
+                >
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#7A6A5E] pt-0.5">
+                <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" id="login-visa-role" class="rounded border-[#D7C9BF] text-[#B86140]">
+                    <span>Sign in as Visa role (Kano)</span>
+                </label>
+                <span class="text-[#A3968B]">Kano Branch</span>
+            </div>
+
+            <button
+                type="submit"
+                class="w-full btn-primary py-3 mt-2 rounded-lg text-sm font-semibold shadow-md cursor-pointer"
+            >
+                Login
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- MOBILE SIDEBAR BACKDROP -->
+<div id="sidebar-backdrop" class="sidebar-backdrop md:hidden" onclick="closeSidebar()"></div>
+
+<!-- ==================== SIDEBAR ==================== -->
+<aside id="sidebar" class="fixed md:static inset-y-0 left-0 w-64 sidebar-bg text-white flex flex-col h-full shrink-0 z-40 transform -translate-x-full md:translate-x-0 transition-transform duration-200 ease-out">
+    <div class="h-24 md:h-28 flex items-center justify-between px-4 md:px-6 border-b border-white/10">
+        <div class="flex flex-col gap-2 w-full">
+            <div class="logo-box w-full flex justify-center py-1">
+                <img src="logo.png" alt="RAMCO" class="h-9 md:h-10 object-contain" onerror="this.outerHTML='<span class=\'text-sm font-extrabold text-[#2d1b11] tracking-wide\'>RAMCO GLOBAL TRAVEL</span>'">
+            </div>
+            <div class="text-[10px] uppercase tracking-widest font-semibold text-white/80 text-center">DAGASH SOLUTIONS</div>
+        </div>
+        <button onclick="closeSidebar()" aria-label="Close menu" class="md:hidden ml-2 w-8 h-8 rounded-lg hover:bg-white/10 flex items-center justify-center text-white">
+            <i class="fa-solid fa-times"></i>
+        </button>
+    </div>
+    <div class="px-4 md:px-6 py-3 border-b border-white/10 flex items-center justify-between">
+        <div class="text-xs text-white/70">Role: <span id="current-role" class="text-white font-bold">Admin • Kano</span></div>
+        <button onclick="logout()" aria-label="Logout" class="text-xs text-white/70 hover:text-white font-medium"><i class="fa-solid fa-right-from-bracket"></i></button>
+    </div>
+    <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1 text-sm">
+        <a href="#" onclick="showPage('dashboard', this)" class="nav-link active flex items-center px-3 py-2.5"><i class="fa-solid fa-gauge w-5 mr-3"></i> Dashboard</a>
+        <a href="#" onclick="showPage('pricing', this)" class="nav-link flex items-center px-3 py-2.5"><i class="fa-solid fa-tags w-5 mr-3"></i> Package Pricing</a>
+        <a href="#" onclick="showPage('registrations', this)" class="nav-link flex items-center px-3 py-2.5"><i class="fa-solid fa-clipboard-list w-5 mr-3"></i> Registrations</a>
+        <a href="#" onclick="showPage('customers', this)" class="nav-link flex items-center px-3 py-2.5"><i class="fa-solid fa-users w-5 mr-3"></i> Customers</a>
+        <a href="#" onclick="showPage('payments', this)" class="nav-link flex items-center px-3 py-2.5"><i class="fa-solid fa-money-bill-wave w-5 mr-3"></i> Payments</a>
+        <a href="#" onclick="showPage('visa', this)" class="nav-link flex items-center px-3 py-2.5"><i class="fa-solid fa-passport w-5 mr-3"></i> Visa Applications</a>
+        <a href="#" onclick="showPage('groups', this)" class="nav-link flex items-center px-3 py-2.5"><i class="fa-solid fa-layer-group w-5 mr-3"></i> Travel Groups</a>
+        <a href="#" onclick="showPage('staff', this)" class="nav-link flex items-center px-3 py-2.5"><i class="fa-solid fa-user-tie w-5 mr-3"></i> Staff</a>
+        <a href="#" onclick="showPage('accommodation', this)" class="nav-link flex items-center px-3 py-2.5"><i class="fa-solid fa-hotel w-5 mr-3"></i> Accommodation</a>
+        <a href="#" onclick="showPage('expenses', this)" class="nav-link flex items-center px-3 py-2.5"><i class="fa-solid fa-receipt w-5 mr-3"></i> Expenses</a>
+        <a href="#" onclick="showPage('transport', this)" class="nav-link flex items-center px-3 py-2.5"><i class="fa-solid fa-bus w-5 mr-3"></i> Transportation</a>
+        <a href="#" onclick="showPage('refunds', this)" class="nav-link flex items-center px-3 py-2.5"><i class="fa-solid fa-rotate-left w-5 mr-3"></i> Refunds</a>
+        <a href="#" onclick="showPage('reports', this)" class="nav-link flex items-center px-3 py-2.5"><i class="fa-solid fa-chart-line w-5 mr-3"></i> Custom Reports</a>
+    </nav>
+</aside>
+
+<!-- ==================== MAIN CONTENT ==================== -->
+<main class="flex-1 flex flex-col min-h-screen md:h-full md:overflow-hidden relative">
+    <header class="min-h-16 bg-white border-b border-[#EBE6DF] flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 py-3 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+            <button onclick="openSidebar()" aria-label="Open navigation menu" class="md:hidden w-9 h-9 rounded-lg border border-[#D7C9BF] bg-[#F7F5F0] text-[#2d1b11] flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+                <h1 id="page-title" class="text-lg sm:text-xl font-bold text-gray-900 truncate">Operations Overview</h1>
+                <span class="text-[11px] bg-[#F7F5F0] text-[#8C7A6B] px-2 py-0.5 rounded font-medium border border-[#EBE6DF]">RAMCO GLOBAL TRAVEL • Kano Branch</span>
+            </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3 w-full sm:w-auto justify-end">
+            <div class="relative flex-1 sm:flex-initial">
+                <input type="text" id="global-search" oninput="handleGlobalSearch()" placeholder="Search name or phone..." class="w-full sm:w-56 lg:w-64 pl-10 pr-3 py-1.5 sm:py-2 border border-[#D7C9BF] rounded-full text-sm focus:outline-none focus:border-[#B86140] bg-[#F7F5F0]">
+                <button aria-label="Search" onclick="document.getElementById('global-search').focus()" class="absolute left-1 top-1 w-7 h-7 sm:w-8 sm:h-8 bg-[#B86140] hover:bg-[#A55334] rounded-full flex items-center justify-center text-white">
+                    <i class="fa-solid fa-search text-xs"></i>
+                </button>
+            </div>
+            <button onclick="renderAll()" class="px-3 py-1.5 sm:px-4 sm:py-2 bg-white border border-[#D7C9BF] rounded-lg text-xs sm:text-sm font-medium hover:bg-gray-50 transition-colors">Refresh Data</button>
+            <button onclick="logout()" class="btn-primary px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs sm:text-sm font-medium shadow-sm">Logout</button>
+        </div>
+    </header>
+
+    <div class="flex-1 md:overflow-y-auto p-4 sm:p-6 lg:p-8" id="workspace">
+
+        <!-- DASHBOARD -->
+        <div id="page-dashboard" class="page-view">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                <div class="card p-4 sm:p-5"><div class="text-xs text-[#8C7A6B] font-medium uppercase mb-1">Active Groups</div><div class="text-xl sm:text-2xl font-bold">5</div></div>
+                <div class="card p-4 sm:p-5"><div class="text-xs text-[#8C7A6B] font-medium uppercase mb-1">Total Package Value</div><div class="text-xl sm:text-2xl font-bold">₦23,400,000</div></div>
+                <div class="card p-4 sm:p-5"><div class="text-xs text-[#8C7A6B] font-medium uppercase mb-1">Collected</div><div class="text-xl sm:text-2xl font-bold text-green-600">₦11,200,000</div></div>
+                <div class="card p-4 sm:p-5"><div class="text-xs text-[#8C7A6B] font-medium uppercase mb-1">Outstanding Balance</div><div class="text-xl sm:text-2xl font-bold text-[#B86140]">₦12,200,000</div></div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                <div class="lg:col-span-1 card p-4 sm:p-5">
+                    <h3 class="font-bold text-sm mb-3">Quick Actions</h3>
+                    <div class="space-y-2">
+                        <button onclick="showPage('registrations', document.querySelectorAll('.nav-link')[2])" class="w-full text-left px-3 py-2 text-sm bg-[#F7F5F0] rounded-lg hover:bg-[#EBE6DF] flex items-center gap-2 transition-colors"><i class="fa-solid fa-plus text-[#B86140]"></i> Create booking</button>
+                        <button onclick="showPage('customers', document.querySelectorAll('.nav-link')[3])" class="w-full text-left px-3 py-2 text-sm bg-[#F7F5F0] rounded-lg hover:bg-[#EBE6DF] flex items-center gap-2 transition-colors"><i class="fa-solid fa-user-plus text-[#B86140]"></i> Add customer</button>
+                        <button onclick="showPage('payments', document.querySelectorAll('.nav-link')[4])" class="w-full text-left px-3 py-2 text-sm bg-[#F7F5F0] rounded-lg hover:bg-[#EBE6DF] flex items-center gap-2 transition-colors"><i class="fa-solid fa-money-bill text-[#B86140]"></i> Record payment</button>
+                    </div>
+                </div>
+                <div class="lg:col-span-2 card p-4 sm:p-5">
+                    <h3 class="font-bold text-sm mb-3">Group Occupancy & Financials</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div onclick="openDrawer('jan2026')" class="p-3 border border-[#EBE6DF] rounded-lg cursor-pointer hover:bg-[#FAF9F6]"><div class="text-xs font-semibold text-[#B86140]">jan2026</div><div class="text-xs text-gray-500">42 pilgrims</div></div>
+                        <div onclick="openDrawer('TEST3')" class="p-3 border border-[#EBE6DF] rounded-lg cursor-pointer hover:bg-[#FAF9F6]"><div class="text-xs font-semibold text-[#B86140]">TEST3</div><div class="text-xs text-gray-500">18 pilgrims</div></div>
+                        <div onclick="openDrawer('Batch A - Dec 2026')" class="p-3 border border-[#EBE6DF] rounded-lg cursor-pointer hover:bg-[#FAF9F6]"><div class="text-xs font-semibold text-[#B86140]">Batch A - Dec 2026</div><div class="text-xs text-gray-500">32 pilgrims</div></div>
+                        <div onclick="openDrawer('QA Batch B - Mixed Status')" class="p-3 border border-[#EBE6DF] rounded-lg cursor-pointer hover:bg-[#FAF9F6]"><div class="text-xs font-semibold text-[#B86140]">QA Batch B - Mixed Status</div><div class="text-xs text-gray-500">15 pilgrims</div></div>
+                        <div onclick="openDrawer('QA Batch C - Mixed Status')" class="p-3 border border-[#EBE6DF] rounded-lg cursor-pointer hover:bg-[#FAF9F6]"><div class="text-xs font-semibold text-[#B86140]">QA Batch C - Mixed Status</div><div class="text-xs text-gray-500">22 pilgrims</div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card p-4 sm:p-5">
+                <h3 class="font-bold text-sm mb-3">Recent Pilgrim Financials</h3>
+                <div class="table-wrap">
+                    <table class="w-full"><thead><tr><th>Name</th><th>Group</th><th>Package</th><th>Paid</th><th>Balance</th></tr></thead><tbody id="dashboard-recent-body"></tbody></table>
+                </div>
+            </div>
+        </div>
+
+        <!-- PACKAGE PRICING -->
+        <div id="page-pricing" class="page-view hidden">
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-6"><p class="text-sm text-[#8C7A6B]">Manage package pricing tiers.</p><button onclick="openModal('pricing-modal')" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium shadow-sm"><i class="fa-solid fa-plus mr-2"></i>New Package</button></div>
+            <div class="card overflow-hidden"><div class="table-wrap"><table class="w-full"><thead><tr><th>Package Name</th><th>Economy</th><th>Standard</th><th>VIP</th><th>Visa Price</th><th>Flight</th><th>Actions</th></tr></thead><tbody id="pricing-body"></tbody></table></div></div>
+        </div>
+
+        <!-- REGISTRATIONS -->
+        <div id="page-registrations" class="page-view hidden">
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-6"><p class="text-sm text-[#8C7A6B]">All pilgrim registrations.</p><button onclick="openModal('reg-modal')" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium shadow-sm"><i class="fa-solid fa-plus mr-2"></i>New Registration</button></div>
+            <div class="card overflow-hidden"><div class="table-wrap"><table class="w-full"><thead><tr><th>Customer ID</th><th>Name</th><th>Group</th><th>Package</th><th>Mode</th><th>Comment</th><th>Actions</th></tr></thead><tbody id="reg-body"></tbody></table></div></div>
+        </div>
+
+        <!-- CUSTOMERS -->
+        <div id="page-customers" class="page-view hidden">
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-6"><p class="text-sm text-[#8C7A6B]">Customer directory.</p><button onclick="openModal('customer-modal')" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium shadow-sm"><i class="fa-solid fa-user-plus mr-2"></i>Add Customer</button></div>
+            <div class="card overflow-hidden"><div class="table-wrap"><table class="w-full"><thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Group</th><th>Package</th><th>Actions</th></tr></thead><tbody id="customers-body"></tbody></table></div></div>
+        </div>
+
+        <!-- PAYMENTS -->
+        <div id="page-payments" class="page-view hidden">
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-6"><p class="text-sm text-[#8C7A6B]">Payment records.</p><button onclick="openModal('payment-modal')" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium shadow-sm"><i class="fa-solid fa-plus mr-2"></i>Record Payment</button></div>
+            <div class="card overflow-hidden"><div class="table-wrap"><table class="w-full"><thead><tr><th>Receipt</th><th>Customer</th><th>Amount</th><th>Date</th><th>Method</th></tr></thead><tbody id="payments-body"></tbody></table></div></div>
+        </div>
+
+        <!-- VISA -->
+        <div id="page-visa" class="page-view hidden">
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-6"><p class="text-sm text-[#8C7A6B]">Visa processing queue. <span id="visa-role-note" class="text-xs text-[#B86140] font-medium"></span></p><button onclick="openModal('visa-modal')" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium shadow-sm"><i class="fa-solid fa-plus mr-2"></i>New Visa App</button></div>
+            <div class="card overflow-hidden"><div class="table-wrap"><table class="w-full"><thead><tr><th>ID</th><th>Customer</th><th>Group</th><th>Passport</th><th>Status</th><th>Actions</th></tr></thead><tbody id="visa-body"></tbody></table></div></div>
+        </div>
+
+        <!-- GROUPS -->
+        <div id="page-groups" class="page-view hidden">
+            <p class="text-sm text-[#8C7A6B] mb-6">Travel groups and batches.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="groups-grid"></div>
+        </div>
+
+        <!-- STAFF -->
+        <div id="page-staff" class="page-view hidden">
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-6"><p class="text-sm text-[#8C7A6B]">Staff directory.</p><button onclick="openModal('staff-modal')" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium shadow-sm"><i class="fa-solid fa-plus mr-2"></i>Add Staff</button></div>
+            <div class="flex gap-2 mb-4"><select id="staff-filter" onchange="renderStaff()" class="border border-[#D7C9BF] rounded-lg px-3 py-2 text-sm bg-white"><option value="All">All Roles</option><option>Admin</option><option>Visa</option><option>Operations</option><option>Finance</option></select></div>
+            <div class="card overflow-hidden"><div class="table-wrap"><table class="w-full"><thead><tr><th>Name</th><th>Role</th><th>Branch</th><th>Phone</th></tr></thead><tbody id="staff-body"></tbody></table></div></div>
+        </div>
+
+        <!-- ACCOMMODATION -->
+        <div id="page-accommodation" class="page-view hidden">
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-6"><p class="text-sm text-[#8C7A6B]">Hotel and room allocations.</p><button onclick="openModal('accom-modal')" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium shadow-sm"><i class="fa-solid fa-plus mr-2"></i>Add Allocation</button></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="accom-grid"></div>
+        </div>
+
+        <!-- EXPENSES -->
+        <div id="page-expenses" class="page-view hidden">
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-6"><p class="text-sm text-[#8C7A6B]">Operational expenses.</p><button onclick="openModal('expense-modal')" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium shadow-sm"><i class="fa-solid fa-plus mr-2"></i>Add Expense</button></div>
+            <div class="card p-5 mb-6 flex items-center justify-between"><div class="text-sm font-medium">Total Spend</div><div class="text-xl font-bold text-[#B86140]" id="expense-total">₦0</div></div>
+            <div class="card overflow-hidden"><div class="table-wrap"><table class="w-full"><thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th></tr></thead><tbody id="expenses-body"></tbody></table></div></div>
+        </div>
+
+        <!-- TRANSPORTATION -->
+        <div id="page-transport" class="page-view hidden">
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-6"><p class="text-sm text-[#8C7A6B]">Flight, bus, and transfer manifests.</p><button onclick="openModal('transport-modal')" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium shadow-sm"><i class="fa-solid fa-plus mr-2"></i>Add Trip</button></div>
+            <div class="card overflow-hidden"><div class="table-wrap"><table class="w-full"><thead><tr><th>Route</th><th>Date</th><th>Type</th><th>Status</th><th>Pilgrims</th></tr></thead><tbody id="transport-body"></tbody></table></div></div>
+        </div>
+
+        <!-- REFUNDS -->
+        <div id="page-refunds" class="page-view hidden">
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-6"><p class="text-sm text-[#8C7A6B]">Refund requests.</p><button onclick="openModal('refund-modal')" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium shadow-sm"><i class="fa-solid fa-plus mr-2"></i>New Refund</button></div>
+            <div class="card overflow-hidden"><div class="table-wrap"><table class="w-full"><thead><tr><th>Customer</th><th>Amount</th><th>Reason</th><th>Status</th><th>Actions</th></tr></thead><tbody id="refunds-body"></tbody></table></div></div>
+        </div>
+
+        <!-- REPORTS -->
+        <div id="page-reports" class="page-view hidden">
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-6"><p class="text-sm text-[#8C7A6B]">Custom report generator.</p><button onclick="exportCSV()" class="btn-outline px-4 py-2 rounded-lg text-sm font-medium"><i class="fa-solid fa-file-csv mr-2"></i>Export CSV</button></div>
+            <div class="card p-5 mb-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div><label class="block text-xs text-[#8C7A6B] mb-1 font-medium">Group</label><select id="report-group" onchange="renderReports()" class="w-full border border-[#D7C9BF] rounded-lg px-3 py-2 text-sm bg-white"><option value="All">All Groups</option></select></div>
+                <div><label class="block text-xs text-[#8C7A6B] mb-1 font-medium">Package</label><select id="report-package" onchange="renderReports()" class="w-full border border-[#D7C9BF] rounded-lg px-3 py-2 text-sm bg-white"><option value="All">All Packages</option><option>Economy</option><option>Standard</option><option>VIP</option></select></div>
+                <div><label class="block text-xs text-[#8C7A6B] mb-1 font-medium">Visa Status</label><select id="report-visa" onchange="renderReports()" class="w-full border border-[#D7C9BF] rounded-lg px-3 py-2 text-sm bg-white"><option value="All">All Statuses</option><option>Not Started</option><option>Documents Pending</option><option>Submitted</option><option>Approved</option><option>Rejected</option></select></div>
+            </div>
+            <div class="card overflow-hidden"><div class="table-wrap"><table class="w-full"><thead><tr><th>Customer</th><th>Group</th><th>Package</th><th>Visa Status</th><th>Payment</th><th>Balance</th></tr></thead><tbody id="reports-body"></tbody></table></div></div>
+        </div>
+
+    </div>
+</main>
+
+<!-- DRAWER -->
+<div class="drawer-overlay" id="drawer-overlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="customer-drawer">
+    <div class="p-4 sm:p-6 border-b border-[#EBE6DF] flex justify-between items-center shrink-0 bg-[#F7F5F0]">
+        <div class="min-w-0 pr-2"><h2 class="text-base sm:text-lg font-bold text-[#B86140] truncate" id="drawer-title">Customer Directory</h2><p class="text-xs text-[#8C7A6B]" id="drawer-subtitle">Loading...</p></div>
+        <button onclick="closeDrawer()" aria-label="Close drawer" class="w-8 h-8 rounded-full hover:bg-[#EBE6DF] flex items-center justify-center transition-colors shrink-0"><i class="fa-solid fa-times"></i></button>
+    </div>
+    <div class="p-3 sm:p-4 border-b border-[#EBE6DF]"><input type="text" id="drawer-search" oninput="renderDrawer()" placeholder="Filter by Name or Phone..." class="w-full border border-[#D7C9BF] rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#B86140]"></div>
+    <div class="flex-1 overflow-y-auto p-3 sm:p-4"><div class="table-wrap"><table class="w-full"><thead><tr><th>Customer ID</th><th>Name</th><th>Group</th><th>Package</th><th>Visa Status</th><th>Payment</th><th>Balance</th></tr></thead><tbody id="drawer-body"></tbody></table></div></div>
+</div>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="pricing-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">New Package</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div class="sm:col-span-2"><label class="text-xs font-medium">Package Name</label><input type="text" id="pm-name" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm focus:outline-none focus:border-[#B86140]"></div><div><label class="text-xs font-medium">Economy Price</label><input type="number" id="pm-eco" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm focus:outline-none focus:border-[#B86140]"></div><div><label class="text-xs font-medium">Standard Price</label><input type="number" id="pm-std" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm focus:outline-none focus:border-[#B86140]"></div><div><label class="text-xs font-medium">VIP Price</label><input type="number" id="pm-vip" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm focus:outline-none focus:border-[#B86140]"></div><div><label class="text-xs font-medium">Visa Price</label><input type="number" id="pm-visa" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm focus:outline-none focus:border-[#B86140]"></div><div><label class="text-xs font-medium">Flight Ticket Price</label><input type="number" id="pm-flight" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm focus:outline-none focus:border-[#B86140]"></div><div class="flex flex-wrap items-center gap-4 sm:mt-2"><label class="flex items-center gap-2 text-sm"><input type="checkbox" id="pm-vinc"> Visa Included</label><label class="flex items-center gap-2 text-sm"><input type="checkbox" id="pm-finc"> Flight Included</label></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('pricing-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="savePricing()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Package</button></div></div></div>
+<div class="modal-overlay" id="reg-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">New Registration</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div><label class="text-xs font-medium">Customer Name</label><input type="text" id="rm-name" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Phone</label><input type="text" id="rm-phone" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Group</label><input type="text" id="rm-group" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm" value="Batch A - Dec 2026"></div><div><label class="text-xs font-medium">Package</label><select id="rm-package" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm"><option>Economy</option><option>Standard</option><option>VIP</option></select></div><div><label class="text-xs font-medium">Registration Mode</label><select id="rm-mode" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm"><option>Full Package</option><option>Visa Exclude</option><option>Visa Include</option></select></div><div><label class="text-xs font-medium">Comment</label><input type="text" id="rm-comment" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm"></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('reg-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveRegistration()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Registration</button></div></div></div>
+<div class="modal-overlay" id="customer-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">Add Customer</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div><label class="text-xs font-medium">Full Name</label><input type="text" id="cm-name" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Phone</label><input type="text" id="cm-phone" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Group</label><input type="text" id="cm-group" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm" value="Batch A - Dec 2026"></div><div><label class="text-xs font-medium">Package</label><select id="cm-package" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm"><option>Economy</option><option>Standard</option><option>VIP</option></select></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('customer-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveCustomer()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Customer</button></div></div></div>
+<div class="modal-overlay" id="payment-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">Record Payment</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div class="sm:col-span-2"><label class="text-xs font-medium">Customer</label><select id="pay-customer" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm"></select></div><div><label class="text-xs font-medium">Amount (₦)</label><input type="number" id="pay-amount" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Method</label><select id="pay-method" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm"><option>Bank Transfer</option><option>Cash</option><option>Card</option></select></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('payment-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="savePayment()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Payment</button></div></div></div>
+<div class="modal-overlay" id="visa-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">New Visa Application</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div class="sm:col-span-2"><label class="text-xs font-medium">Customer</label><select id="visa-customer" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm"></select></div><div><label class="text-xs font-medium">Passport No.</label><input type="text" id="visa-passport" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Status</label><select id="visa-status" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm"><option>Not Started</option><option>Documents Pending</option><option>Submitted</option><option>Approved</option><option>Rejected</option></select></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('visa-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveVisa()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Application</button></div></div></div>
+<div class="modal-overlay" id="staff-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">Add Staff</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div><label class="text-xs font-medium">Full Name</label><input type="text" id="st-name" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Phone</label><input type="text" id="st-phone" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Role</label><select id="st-role" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm"><option>Admin</option><option>Visa</option><option>Operations</option><option>Finance</option></select></div><div><label class="text-xs font-medium">Branch</label><input type="text" id="st-branch" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm" value="Kano"></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('staff-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveStaff()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Staff</button></div></div></div>
+<div class="modal-overlay" id="expense-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">Add Expense</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div><label class="text-xs font-medium">Category</label><select id="ex-cat" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm"><option>Office</option><option>Travel</option><option>Marketing</option><option>Utilities</option></select></div><div><label class="text-xs font-medium">Amount (₦)</label><input type="number" id="ex-amount" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm"></div><div class="sm:col-span-2"><label class="text-xs font-medium">Description</label><input type="text" id="ex-desc" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm"></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('expense-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveExpense()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Expense</button></div></div></div>
+<div class="modal-overlay" id="refund-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">New Refund Request</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div class="sm:col-span-2"><label class="text-xs font-medium">Customer</label><select id="rf-customer" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm"></select></div><div><label class="text-xs font-medium">Amount (₦)</label><input type="number" id="rf-amount" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Reason</label><input type="text" id="rf-reason" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm"></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('refund-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveRefund()" class="btn-primary px-4 py-2 rounded-lg text-sm">Submit Refund</button></div></div></div>
+<div class="modal-overlay" id="accom-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">Add Accommodation</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div><label class="text-xs font-medium">Hotel Name</label><input type="text" id="ac-hotel" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Room Number</label><input type="text" id="ac-room" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Group</label><input type="text" id="ac-group" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm" value="Batch A - Dec 2026"></div><div><label class="text-xs font-medium">Occupants</label><input type="number" id="ac-occ" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm" value="2"></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('accom-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveAccom()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Allocation</button></div></div></div>
+<div class="modal-overlay" id="transport-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">Add Trip</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div><label class="text-xs font-medium">Route</label><input type="text" id="tr-route" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm" placeholder="Kano to Jeddah"></div><div><label class="text-xs font-medium">Date</label><input type="date" id="tr-date" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Type</label><select id="tr-type" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm"><option>Flight</option><option>Bus</option><option>Transfer</option></select></div><div><label class="text-xs font-medium">Status</label><select id="tr-status" class="w-full border border-[#D7C9BF] rounded px-3 py-2 text-sm"><option>Scheduled</option><option>Departed</option><option>Arrived</option></select></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('transport-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveTransport()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Trip</button></div></div></div>
+
+<script>
+    let currentRole = 'Admin';
+    let currentGroup = '';
+
+    const state = {
+        packages: [
+            { id: 1, name: 'Umrah Basic', economy: 1500000, standard: 2500000, vip: 4500000, visa: 300000, flight: 800000, visaInc: true, flightInc: false },
+            { id: 2, name: 'Hajj Premium', economy: 4500000, standard: 6500000, vip: 9500000, visa: 500000, flight: 1200000, visaInc: true, flightInc: true },
+        ],
+        customers: [
+            { id: 'CUST-001', name: 'Ahmad Musa', phone: '08012345678', group: 'jan2026', package: 'Standard', visaStatus: 'Approved', paid: 2000000, balance: 500000, mode: 'Full Package' },
+            { id: 'CUST-002', name: 'Fatima Bello', phone: '09098765432', group: 'jan2026', package: 'Economy', visaStatus: 'Documents Pending', paid: 1000000, balance: 500000, mode: 'Visa Exclude' },
+            { id: 'CUST-003', name: 'Yusuf Ibrahim', phone: '07055551234', group: 'Batch A - Dec 2026', package: 'VIP', visaStatus: 'Submitted', paid: 5000000, balance: 4000000, mode: 'Full Package' },
+            { id: 'CUST-004', name: 'Zainab Abubakar', phone: '08133334444', group: 'TEST3', package: 'Standard', visaStatus: 'Not Started', paid: 0, balance: 2500000, mode: 'Visa Include' },
+            { id: 'CUST-005', name: 'Aliyu Umar', phone: '08077778888', group: 'QA Batch B - Mixed Status', package: 'Economy', visaStatus: 'Rejected', paid: 500000, balance: 1000000, mode: 'Full Package' },
+        ],
+        payments: [
+            { id: 'REC-001', customerId: 'CUST-001', amount: 2000000, date: '2026-12-01', method: 'Bank Transfer' },
+            { id: 'REC-002', customerId: 'CUST-002', amount: 1000000, date: '2026-12-02', method: 'Cash' },
+        ],
+        staff: [
+            { id: 1, name: 'Malam Dagash', role: 'Admin', branch: 'Kano', phone: '08011112222' },
+            { id: 2, name: 'Sadiq Kano', role: 'Visa', branch: 'Kano', phone: '09033334444' },
+        ],
+        expenses: [ { id: 1, date: '2026-12-01', category: 'Office', desc: 'Stationery', amount: 50000 } ],
+        transport: [ { id: 1, route: 'Kano - Jeddah', date: '2026-12-15', type: 'Flight', status: 'Scheduled', pilgrims: 42 } ],
+        refunds: [ { id: 1, customerId: 'CUST-005', amount: 500000, reason: 'Visa rejected', status: 'Pending' } ],
+        accommodation: [ { id: 1, hotel: 'Hilton Jeddah', room: 'A12', group: 'jan2026', occupants: 2 } ],
+        groups: ['jan2026', 'TEST3', 'Batch A - Dec 2026', 'QA Batch B - Mixed Status', 'QA Batch C - Mixed Status']
+    };
+
+    function openSidebar() {
+        document.getElementById('sidebar').classList.remove('-translate-x-full');
+        document.getElementById('sidebar-backdrop').classList.add('open');
+    }
+
+    function closeSidebar() {
+        document.getElementById('sidebar').classList.add('-translate-x-full');
+        document.getElementById('sidebar-backdrop').classList.remove('open');
+    }
+
+    function handleLoginSubmit(event) {
+        event.preventDefault();
+        const isVisa = document.getElementById('login-visa-role').checked;
+        login(isVisa ? 'Visa' : 'Admin');
+    }
+
+    function login(role) {
+        currentRole = role;
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('current-role').innerText = `${role} • Kano`;
+        document.getElementById('visa-role-note').innerText = role === 'Visa' ? '(Filtering out Visa Exclude)' : '';
+        closeSidebar();
+        renderAll();
+        showPage('dashboard', document.querySelector('.nav-link'));
+    }
+
+    function logout() {
+        closeSidebar();
+        document.getElementById('login-screen').style.display = 'flex';
+    }
+
+    function showPage(pageId, linkElement) {
+        document.querySelectorAll('.page-view').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`page-${pageId}`).classList.remove('hidden');
+        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+        if(linkElement) linkElement.classList.add('active');
+        const titles = { 'dashboard': 'Operations Overview', 'pricing': 'Package Pricing', 'registrations': 'Registrations', 'customers': 'Customer Directory', 'payments': 'Payment Records', 'visa': 'Visa Applications', 'groups': 'Travel Groups', 'staff': 'Staff Directory', 'accommodation': 'Accommodation', 'expenses': 'Operational Expenses', 'transport': 'Transportation', 'refunds': 'Refunds', 'reports': 'Custom Reports' };
+        document.getElementById('page-title').innerText = titles[pageId] || 'Dashboard';
+        if(pageId === 'visa') renderVisa();
+        if(pageId === 'reports') renderReports();
+        closeSidebar();
+    }
+
+    function openModal(id) { 
+        document.getElementById(id).classList.add('open'); 
+        if(id === 'payment-modal' || id === 'visa-modal' || id === 'refund-modal') {
+            const select = document.getElementById(id === 'payment-modal' ? 'pay-customer' : id === 'visa-modal' ? 'visa-customer' : 'rf-customer');
+            select.innerHTML = state.customers.map(c => `<option value="${c.id}">${c.name} (${c.id})</option>`).join('');
+        }
+    }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    
+    function openDrawer(group) {
+        currentGroup = group;
+        document.getElementById('drawer-title').innerText = group;
+        document.getElementById('drawer-subtitle').innerText = `Customer Directory • ${state.customers.filter(c => c.group === group).length} Pilgrims`;
+        document.getElementById('drawer-search').value = '';
+        renderDrawer();
+        document.getElementById('customer-drawer').classList.add('open');
+        document.getElementById('drawer-overlay').classList.add('open');
+    }
+    
+    function closeDrawer() {
+        document.getElementById('customer-drawer').classList.remove('open');
+        document.getElementById('drawer-overlay').classList.remove('open');
+    }
+
+    function getBadge(status) {
+        if(['Approved', 'Full Package', 'Visa Include', 'Arrived'].includes(status)) return 'badge-green';
+        if(['Not Started', 'Scheduled'].includes(status)) return 'badge-gray';
+        if(['Documents Pending', 'Submitted', 'Pending', 'Visa Exclude'].includes(status)) return 'badge-yellow';
+        if(['Rejected', 'Overdue'].includes(status)) return 'badge-red';
+        return 'badge-blue';
+    }
+
+    function renderAll() {
+        renderDashboard(); renderPricing(); renderRegistrations(); renderCustomers(); renderPayments(); renderVisa(); renderGroups(); renderStaff(); renderAccommodation(); renderExpenses(); renderTransport(); renderRefunds();
+        const rg = document.getElementById('report-group');
+        rg.innerHTML = '<option value="All">All Groups</option>' + state.groups.map(g => `<option value="${g}">${g}</option>`).join('');
+    }
+
+    function renderDashboard() {
+        document.getElementById('dashboard-recent-body').innerHTML = state.customers.slice(0, 5).map(c => `
+            <tr><td class="font-medium">${c.name}</td><td>${c.group}</td><td><span class="badge ${getBadge(c.package)}">${c.package}</span></td><td>₦${c.paid.toLocaleString()}</td><td class="text-red-600 font-medium">₦${c.balance.toLocaleString()}</td></tr>
+        `).join('');
+    }
+
+    function renderPricing() {
+        document.getElementById('pricing-body').innerHTML = state.packages.map(p => `
+            <tr><td class="font-bold">${p.name}</td><td>₦${p.economy.toLocaleString()}</td><td>₦${p.standard.toLocaleString()}</td><td>₦${p.vip.toLocaleString()}</td><td>₦${p.visa.toLocaleString()}</td><td>₦${p.flight.toLocaleString()}</td><td><button class="text-[#B86140] hover:underline text-xs font-medium">Edit</button></td></tr>
+        `).join('');
+    }
+
+    function renderRegistrations() {
+        document.getElementById('reg-body').innerHTML = state.customers.map(c => `
+            <tr><td class="text-xs font-mono text-gray-500">${c.id}</td><td class="font-medium">${c.name}</td><td>${c.group}</td><td>${c.package}</td><td><span class="badge ${getBadge(c.mode)}">${c.mode}</span></td><td class="text-xs text-gray-500 truncate max-w-[100px]">-</td><td><button class="text-[#B86140] hover:underline text-xs font-medium">View</button></td></tr>
+        `).join('');
+    }
+
+    function renderCustomers() {
+        document.getElementById('customers-body').innerHTML = state.customers.map(c => `
+            <tr><td class="text-xs font-mono">${c.id}</td><td class="font-medium">${c.name}</td><td>${c.phone}</td><td>${c.group}</td><td>${c.package}</td><td><button onclick="openDrawer('${c.group}')" class="text-[#B86140] hover:underline text-xs font-medium">Drawer</button></td></tr>
+        `).join('');
+    }
+
+    function renderPayments() {
+        document.getElementById('payments-body').innerHTML = state.payments.map(p => {
+            const cust = state.customers.find(c => c.id === p.customerId);
+            return `<tr><td class="text-xs font-mono">${p.id}</td><td>${cust ? cust.name : 'Unknown'}</td><td class="font-bold text-green-600">₦${p.amount.toLocaleString()}</td><td>${p.date}</td><td>${p.method}</td></tr>`;
+        }).join('');
+    }
+
+    function renderVisa() {
+        let filtered = currentRole === 'Visa' ? state.customers.filter(c => c.mode !== 'Visa Exclude') : state.customers;
+        document.getElementById('visa-body').innerHTML = filtered.map(c => `
+            <tr><td class="text-xs font-mono">${c.id}</td><td class="font-medium">${c.name}</td><td>${c.group}</td><td class="font-mono text-xs">P-${Math.floor(Math.random()*1000000)}</td><td><span class="badge ${getBadge(c.visaStatus)}">${c.visaStatus}</span></td><td><button onclick="updateVisaStatus('${c.id}')" class="text-[#B86140] hover:underline text-xs font-medium">Update</button></td></tr>
+        `).join('');
+    }
+
+    function renderGroups() {
+        document.getElementById('groups-grid').innerHTML = state.groups.map(g => {
+            const count = state.customers.filter(c => c.group === g).length;
+            return `<div class="card p-5 cursor-pointer hover:border-[#B86140] transition-colors" onclick="openDrawer('${g}')"><div class="flex justify-between items-start mb-2"><h3 class="font-bold text-[#B86140]">${g}</h3><i class="fa-solid fa-users text-gray-400"></i></div><p class="text-sm text-gray-500">${count} Pilgrims registered</p><button class="mt-4 text-xs font-medium text-[#B86140] hover:underline">View Customers <i class="fa-solid fa-arrow-right ml-1"></i></button></div>`;
+        }).join('');
+    }
+
+    function renderStaff() {
+        const filter = document.getElementById('staff-filter').value;
+        const filtered = filter === 'All' ? state.staff : state.staff.filter(s => s.role === filter);
+        document.getElementById('staff-body').innerHTML = filtered.map(s => `
+            <tr><td class="font-medium">${s.name}</td><td><span class="badge badge-blue">${s.role}</span></td><td>${s.branch}</td><td>${s.phone}</td></tr>
+        `).join('');
+    }
+
+    function renderAccommodation() {
+        document.getElementById('accom-grid').innerHTML = state.accommodation.map(a => `
+            <div class="card p-5"><div class="flex justify-between items-start mb-2"><h3 class="font-bold">${a.hotel}</h3><span class="badge badge-green">Occupied</span></div><p class="text-sm text-gray-600">Room: <span class="font-medium">${a.room}</span></p><p class="text-sm text-gray-600">Group: ${a.group}</p><p class="text-sm text-gray-600">Occupants: ${a.occupants}</p></div>
+        `).join('');
+    }
+
+    function renderExpenses() {
+        const total = state.expenses.reduce((sum, e) => sum + e.amount, 0);
+        document.getElementById('expense-total').innerText = `₦${total.toLocaleString()}`;
+        document.getElementById('expenses-body').innerHTML = state.expenses.map(e => `
+            <tr><td>${e.date}</td><td><span class="badge badge-gray">${e.category}</span></td><td class="font-medium">${e.desc}</td><td class="font-bold text-red-600">₦${e.amount.toLocaleString()}</td></tr>
+        `).join('');
+    }
+
+    function renderTransport() {
+        document.getElementById('transport-body').innerHTML = state.transport.map(t => `
+            <tr><td class="font-medium">${t.route}</td><td>${t.date}</td><td>${t.type}</td><td><span class="badge ${getBadge(t.status)}">${t.status}</span></td><td>${t.pilgrims}</td></tr>
+        `).join('');
+    }
+
+    function renderRefunds() {
+        document.getElementById('refunds-body').innerHTML = state.refunds.map(r => {
+            const cust = state.customers.find(c => c.id === r.customerId);
+            return `<tr><td class="font-medium">${cust ? cust.name : 'Unknown'}</td><td class="font-bold">₦${r.amount.toLocaleString()}</td><td>${r.reason}</td><td><span class="badge ${getBadge(r.status)}">${r.status}</span></td><td><button onclick="approveRefund(${r.id})" class="text-green-600 hover:underline text-xs font-medium">Approve</button></td></tr>`;
+        }).join('');
+    }
+
+    function renderReports() {
+        const fGroup = document.getElementById('report-group').value;
+        const fPackage = document.getElementById('report-package').value;
+        const fVisa = document.getElementById('report-visa').value;
+        let filtered = state.customers;
+        if(fGroup !== 'All') filtered = filtered.filter(c => c.group === fGroup);
+        if(fPackage !== 'All') filtered = filtered.filter(c => c.package === fPackage);
+        if(fVisa !== 'All') filtered = filtered.filter(c => c.visaStatus === fVisa);
+        document.getElementById('reports-body').innerHTML = filtered.map(c => `
+            <tr><td class="font-medium">${c.name}</td><td>${c.group}</td><td>${c.package}</td><td><span class="badge ${getBadge(c.visaStatus)}">${c.visaStatus}</span></td><td>₦${c.paid.toLocaleString()}</td><td class="text-red-600 font-medium">₦${c.balance.toLocaleString()}</td></tr>
+        `).join('');
+    }
+
+    function renderDrawer() {
+        const search = document.getElementById('drawer-search').value.toLowerCase();
+        let filtered = state.customers.filter(c => c.group === currentGroup);
+        if(search) filtered = filtered.filter(c => c.name.toLowerCase().includes(search) || c.phone.includes(search));
+        document.getElementById('drawer-body').innerHTML = filtered.map(c => `
+            <tr><td class="text-xs font-mono text-gray-500">${c.id}</td><td class="font-medium whitespace-nowrap">${c.name}</td><td class="text-xs">${c.group}</td><td>${c.package}</td><td><span class="badge ${getBadge(c.visaStatus)}">${c.visaStatus}</span></td><td class="text-green-600">₦${c.paid.toLocaleString()}</td><td class="text-red-600">₦${c.balance.toLocaleString()}</td></tr>
+        `).join('');
+    }
+
+    function savePricing() {
+        state.packages.push({ id: Date.now(), name: document.getElementById('pm-name').value || 'New Package', economy: Number(document.getElementById('pm-eco').value) || 0, standard: Number(document.getElementById('pm-std').value) || 0, vip: Number(document.getElementById('pm-vip').value) || 0, visa: Number(document.getElementById('pm-visa').value) || 0, flight: Number(document.getElementById('pm-flight').value) || 0, visaInc: document.getElementById('pm-vinc').checked, flightInc: document.getElementById('pm-finc').checked });
+        renderPricing(); closeModal('pricing-modal');
+    }
+
+    function saveRegistration() {
+        const newCust = { id: 'CUST-' + String(state.customers.length + 1).padStart(3, '0'), name: document.getElementById('rm-name').value || 'Unnamed', phone: document.getElementById('rm-phone').value || '', group: document.getElementById('rm-group').value || 'Unassigned', package: document.getElementById('rm-package').value, mode: document.getElementById('rm-mode').value, visaStatus: 'Not Started', paid: 0, balance: 2500000 };
+        state.customers.push(newCust);
+        if(!state.groups.includes(newCust.group)) state.groups.push(newCust.group);
+        renderAll(); closeModal('reg-modal');
+    }
+
+    function saveCustomer() {
+        const newCust = { id: 'CUST-' + String(state.customers.length + 1).padStart(3, '0'), name: document.getElementById('cm-name').value || 'Unnamed', phone: document.getElementById('cm-phone').value || '', group: document.getElementById('cm-group').value || 'Unassigned', package: document.getElementById('cm-package').value, mode: 'Full Package', visaStatus: 'Not Started', paid: 0, balance: 2500000 };
+        state.customers.push(newCust);
+        if(!state.groups.includes(newCust.group)) state.groups.push(newCust.group);
+        renderAll(); closeModal('customer-modal');
+    }
+
+    function savePayment() {
+        const custId = document.getElementById('pay-customer').value;
+        const amount = Number(document.getElementById('pay-amount').value);
+        state.payments.push({ id: 'REC-' + String(state.payments.length + 1).padStart(3, '0'), customerId: custId, amount: amount, date: new Date().toISOString().split('T')[0], method: document.getElementById('pay-method').value });
+        const cust = state.customers.find(c => c.id === custId);
+        if(cust) { cust.paid += amount; cust.balance = Math.max(0, cust.balance - amount); }
+        renderAll(); closeModal('payment-modal');
+    }
+
+    function saveVisa() {
+        const custId = document.getElementById('visa-customer').value;
+        const cust = state.customers.find(c => c.id === custId);
+        if(cust) cust.visaStatus = document.getElementById('visa-status').value;
+        renderAll(); closeModal('visa-modal');
+    }
+
+    function saveStaff() {
+        state.staff.push({ id: Date.now(), name: document.getElementById('st-name').value || 'Unnamed', phone: document.getElementById('st-phone').value || '', role: document.getElementById('st-role').value, branch: document.getElementById('st-branch').value });
+        renderStaff(); closeModal('staff-modal');
+    }
+
+    function saveAccom() {
+        state.accommodation.push({ id: Date.now(), hotel: document.getElementById('ac-hotel').value || 'Unnamed Hotel', room: document.getElementById('ac-room').value || 'TBD', group: document.getElementById('ac-group').value, occupants: Number(document.getElementById('ac-occ').value) });
+        renderAccommodation(); closeModal('accom-modal');
+    }
+
+    function saveExpense() {
+        state.expenses.push({ id: Date.now(), date: new Date().toISOString().split('T')[0], category: document.getElementById('ex-cat').value, desc: document.getElementById('ex-desc').value || 'Misc', amount: Number(document.getElementById('ex-amount').value) || 0 });
+        renderExpenses(); closeModal('expense-modal');
+    }
+
+    function saveTransport() {
+        state.transport.push({ id: Date.now(), route: document.getElementById('tr-route').value || 'Local', date: document.getElementById('tr-date').value || new Date().toISOString().split('T')[0], type: document.getElementById('tr-type').value, status: document.getElementById('tr-status').value, pilgrims: 0 });
+        renderTransport(); closeModal('transport-modal');
+    }
+
+    function saveRefund() {
+        state.refunds.push({ id: Date.now(), customerId: document.getElementById('rf-customer').value, amount: Number(document.getElementById('rf-amount').value) || 0, reason: document.getElementById('rf-reason').value || 'Request', status: 'Pending' });
+        renderRefunds(); closeModal('refund-modal');
+    }
+
+    function updateVisaStatus(custId) {
+        const statuses = ['Not Started', 'Documents Pending', 'Submitted', 'Approved', 'Rejected'];
+        const cust = state.customers.find(c => c.id === custId);
+        if(cust) { cust.visaStatus = statuses[(statuses.indexOf(cust.visaStatus) + 1) % statuses.length]; renderAll(); }
+    }
+
+    function approveRefund(id) {
+        const ref = state.refunds.find(r => r.id === id);
+        if(ref) { ref.status = 'Approved'; renderRefunds(); }
+    }
+
+    function handleGlobalSearch() {
+        const val = document.getElementById('global-search').value.toLowerCase();
+        if(!val) return;
+        const found = state.customers.filter(c => c.name.toLowerCase().includes(val) || c.phone.includes(val));
+        if(found.length > 0) { openDrawer(found[0].group); document.getElementById('drawer-search').value = val; renderDrawer(); }
+    }
+
+    function exportCSV() {
+        let csv = 'Customer ID,Name,Group,Package,Visa Status,Payment,Balance\n';
+        state.customers.forEach(c => { csv += `${c.id},${c.name},${c.group},${c.package},${c.visaStatus},${c.paid},${c.balance}\n`; });
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.setAttribute('href', url); a.setAttribute('download', 'ramco_report.csv'); a.click();
+    }
+</script>
+</body>
+</html>
