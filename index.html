@@ -192,55 +192,49 @@
 </head>
 <body class="min-h-screen md:h-screen md:overflow-hidden flex flex-col md:flex-row">
 
-<!-- ==================== WEWEB-STYLE LOGIN SCREEN ==================== -->
-<div id="login-screen" class="fixed inset-0 z-[100] flex items-center justify-center bg-[#F7F5F0] px-4 overflow-y-auto py-6">
-    <div class="card rounded-2xl px-6 py-8 sm:px-10 sm:py-10 w-full max-w-md shadow-[0_14px_34px_rgba(45,27,17,0.12)]">
+<!-- ==================== LOGIN SCREEN ==================== -->
+<div id="login-screen" class="fixed inset-0 z-[100] flex items-center justify-center bg-[#F7F6F2] px-4 overflow-y-auto py-8">
+    <div class="bg-white rounded-2xl border border-[#ECE7E1] px-6 py-9 sm:px-9 sm:py-10 w-full max-w-[420px] shadow-[0_12px_32px_rgba(45,27,17,0.06)]">
         <div class="text-center mb-7">
-            <div class="w-24 h-24 bg-gradient-to-b from-white to-[#F3ECE3] rounded-full flex items-center justify-center mx-auto mb-4 border-2 border-[#D49A7E] p-3 shadow-inner">
+            <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto mb-4 border-[1.5px] border-[#D8A88E] p-2.5 shadow-[0_2px_8px_rgba(45,27,17,0.05)]">
                 <img src="logo.png" alt="RAMCO Global Travel" class="w-full h-full object-contain"
                      onerror="this.outerHTML='<div class=\'text-center leading-tight\'><div class=\'text-sm font-extrabold tracking-tight text-[#2d1b11]\'>RAMCO</div><div class=\'text-[8px] font-semibold tracking-wider text-[#8C7A6B] uppercase\'>Global Travel Ltd</div></div>'">
             </div>
-            <h1 class="text-xl sm:text-2xl font-bold text-[#1f1612] tracking-tight">RAMCO Global Travel Ltd</h1>
-            <p class="text-sm text-[#7A6A5E] mt-1">Internal Staff Portal Sign In</p>
+            <h1 class="text-xl sm:text-[22px] font-bold text-[#141414] tracking-tight">RAMCO Global Travel Ltd</h1>
+            <p class="text-[13px] text-[#78716C] mt-1">Internal Staff Portal Sign In</p>
         </div>
 
         <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
             <div>
-                <label for="login-email" class="block text-sm font-medium text-[#2d1b11] mb-1.5">Work Email</label>
+                <label for="login-email" class="block text-xs font-medium text-[#1F1A17] mb-1.5">Work Email</label>
                 <input
                     type="email"
                     id="login-email"
                     placeholder="staff@ramcoglobal.com"
                     required
-                    class="w-full px-4 py-2.5 recessed-input rounded-lg text-sm text-[#2d1b11] placeholder-[#A3968B] focus:outline-none focus:border-[#B86140] focus:ring-2 focus:ring-[#B86140]/15"
+                    class="w-full px-3.5 py-2.5 bg-white border border-[#E2DDD5] rounded-lg text-sm text-[#1F1A17] placeholder-[#A8A29E] focus:outline-none focus:border-[#C27856] focus:ring-2 focus:ring-[#C27856]/15 transition"
                 >
             </div>
 
             <div>
-                <label for="login-password" class="block text-sm font-medium text-[#2d1b11] mb-1.5">Password</label>
+                <label for="login-password" class="block text-xs font-medium text-[#1F1A17] mb-1.5">Password</label>
                 <input
                     type="password"
                     id="login-password"
                     placeholder="Enter your password"
                     required
-                    class="w-full px-4 py-2.5 recessed-input rounded-lg text-sm text-[#2d1b11] placeholder-[#A3968B] focus:outline-none focus:border-[#B86140] focus:ring-2 focus:ring-[#B86140]/15"
+                    class="w-full px-3.5 py-2.5 bg-white border border-[#E2DDD5] rounded-lg text-sm text-[#1F1A17] placeholder-[#A8A29E] focus:outline-none focus:border-[#C27856] focus:ring-2 focus:ring-[#C27856]/15 transition"
                 >
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#7A6A5E] pt-0.5">
-                <label class="flex items-center gap-2 cursor-pointer">
-                    <input type="checkbox" id="login-visa-role" class="rounded border-[#D7C9BF] text-[#B86140]">
-                    <span>Sign in as Visa role (Kano)</span>
-                </label>
-                <span class="text-[#A3968B]">Kano Branch</span>
+            <div class="pt-1">
+                <button
+                    type="submit"
+                    class="w-full py-2.5 rounded-lg text-sm font-semibold text-white bg-gradient-to-b from-[#CF7D5B] to-[#B56343] hover:from-[#C77250] hover:to-[#A75738] active:translate-y-[0.5px] shadow-[0_3px_8px_rgba(181,99,67,0.28)] transition cursor-pointer"
+                >
+                    Login
+                </button>
             </div>
-
-            <button
-                type="submit"
-                class="w-full btn-primary py-3 mt-2 rounded-lg text-sm font-semibold cursor-pointer"
-            >
-                Login
-            </button>
         </form>
     </div>
 </div>
@@ -589,7 +583,8 @@
 
     function handleLoginSubmit(event) {
         event.preventDefault();
-        const isVisa = document.getElementById('login-visa-role').checked;
+        const email = document.getElementById('login-email').value.trim().toLowerCase();
+        const isVisa = email.includes('visa');
         login(isVisa ? 'Visa' : 'Admin');
     }
 
