@@ -61,13 +61,29 @@
         }
         .card {
             background: linear-gradient(180deg, #FFFFFF 0%, #FAF7F2 100%);
-            border-radius: 14px;
-            border: 1px solid #DFD4C8;
+            border-radius: 16px;
+            border: 1px solid #E3D8CC;
             box-shadow:
-                inset 0 1px 0 rgba(255, 255, 255, 0.9),
+                inset 0 1px 0 rgba(255, 255, 255, 0.92),
                 inset 0 -1px 0 rgba(184, 97, 64, 0.07),
-                0 3px 8px rgba(45, 27, 17, 0.06),
+                0 4px 10px rgba(45, 27, 17, 0.06),
                 0 1px 2px rgba(45, 27, 17, 0.04);
+        }
+        .group-card {
+            background: linear-gradient(180deg, #FFFFFF 0%, #FAF7F2 100%);
+            border-radius: 18px;
+            border: 1px solid #E3D8CC;
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.95),
+                0 5px 14px rgba(45, 27, 17, 0.07);
+            transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+        }
+        .group-card:hover {
+            transform: translateY(-1px);
+            border-color: #C76D4B;
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.95),
+                0 8px 18px rgba(45, 27, 17, 0.11);
         }
         .recessed-input {
             background: linear-gradient(180deg, #EFE9E1 0%, #FAF7F2 100%);
@@ -143,20 +159,32 @@
             table th, table td { padding: 12px 16px; }
         }
         table tbody tr:hover { background-color: rgba(184, 97, 64, 0.05); }
-        .nav-link { color: #F3E8E3; border-radius: 9px; margin-bottom: 4px; transition: all 0.15s ease; }
-        .nav-link:hover:not(.active) { background-color: rgba(255,255,255,0.12); color: white; }
+        .nav-link {
+            color: #2d1b11;
+            background: rgba(66, 33, 18, 0.16);
+            border: 1px solid rgba(45, 27, 17, 0.12);
+            border-radius: 10px;
+            margin-bottom: 6px;
+            font-weight: 500;
+            transition: all 0.15s ease;
+        }
+        .nav-link:hover:not(.active) {
+            background-color: rgba(255, 255, 255, 0.22);
+            color: #1f1612;
+        }
         .nav-link.active {
-            background: linear-gradient(180deg, #FFFFFF 0%, #F3ECE3 100%);
-            color: #B86140;
+            background: linear-gradient(180deg, #FFFFFF 0%, #F4EEE6 100%);
+            color: #2d1b11;
             font-weight: 700;
-            box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 5px rgba(45, 27, 17, 0.22);
+            border-color: rgba(255, 255, 255, 0.85);
+            box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 6px rgba(45, 27, 17, 0.2);
         }
         .logo-box {
             background: linear-gradient(180deg, #FFFFFF 0%, #F6F1EA 100%);
-            padding: 4px 10px;
+            padding: 8px 12px;
             border-radius: 6px;
             border: 1px solid rgba(45, 27, 17, 0.14);
-            box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 4px rgba(45, 27, 17, 0.16);
+            box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 5px rgba(45, 27, 17, 0.16);
             display: inline-block;
         }
     </style>
@@ -221,35 +249,38 @@
 
 <!-- ==================== SIDEBAR ==================== -->
 <aside id="sidebar" class="fixed md:static inset-y-0 left-0 w-64 sidebar-bg text-white flex flex-col h-full shrink-0 z-40 transform -translate-x-full md:translate-x-0 transition-transform duration-200 ease-out">
-    <div class="h-24 md:h-28 flex items-center justify-between px-4 md:px-6 border-b border-white/15">
-        <div class="flex flex-col gap-2 w-full">
-            <div class="logo-box w-full flex justify-center py-1">
-                <img src="logo.png" alt="RAMCO" class="h-9 md:h-10 object-contain" onerror="this.outerHTML='<span class=\'text-sm font-extrabold text-[#2d1b11] tracking-wide\'>RAMCO GLOBAL TRAVEL</span>'">
+    <div class="px-4 md:px-5 pt-5 pb-4 border-b border-white/15">
+        <div class="flex items-start justify-between gap-2">
+            <div class="w-full">
+                <div class="logo-box w-full flex justify-center py-2.5 mb-2.5">
+                    <img src="logo.png" alt="RAMCO Global Travel" class="h-10 md:h-11 object-contain" onerror="this.outerHTML='<div class=\'text-center leading-tight\'><div class=\'text-sm font-extrabold text-[#2d1b11] tracking-wide\'>RAMCO</div><div class=\'text-[8px] font-semibold tracking-wider text-[#8C7A6B] uppercase\'>Global Travel Ltd</div></div>'">
+                </div>
+                <div class="text-sm font-bold text-white leading-tight">RAMCO Global Travel</div>
+                <div class="text-[10px] uppercase tracking-widest font-semibold text-white/80 mt-0.5">DAGASH SOLUTIONS</div>
             </div>
-            <div class="text-[10px] uppercase tracking-widest font-semibold text-white/85 text-center">DAGASH SOLUTIONS</div>
+            <button onclick="closeSidebar()" aria-label="Close menu" class="md:hidden w-8 h-8 rounded-lg hover:bg-white/10 flex items-center justify-center text-white shrink-0">
+                <i class="fa-solid fa-times"></i>
+            </button>
         </div>
-        <button onclick="closeSidebar()" aria-label="Close menu" class="md:hidden ml-2 w-8 h-8 rounded-lg hover:bg-white/10 flex items-center justify-center text-white">
-            <i class="fa-solid fa-times"></i>
-        </button>
     </div>
-    <div class="px-4 md:px-6 py-3 border-b border-white/15 flex items-center justify-between bg-black/10">
-        <div class="text-xs text-white/80">Role: <span id="current-role" class="text-white font-bold">Admin • Kano</span></div>
-        <button onclick="logout()" aria-label="Logout" class="text-xs text-white/80 hover:text-white font-medium"><i class="fa-solid fa-right-from-bracket"></i></button>
+    <div class="px-4 md:px-5 py-2.5 border-b border-white/15 flex items-center justify-between bg-black/10">
+        <div class="text-xs text-white/85">Role: <span id="current-role" class="text-white font-bold">Admin • Kano</span></div>
+        <button onclick="logout()" aria-label="Logout" title="Logout" class="text-xs text-white/85 hover:text-white font-medium"><i class="fa-solid fa-right-from-bracket"></i></button>
     </div>
-    <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1 text-sm">
-        <a href="#" onclick="showPage('dashboard', this)" class="nav-link active flex items-center px-3 py-2.5"><i class="fa-solid fa-gauge w-5 mr-3"></i> Dashboard</a>
-        <a href="#" onclick="showPage('pricing', this)" class="nav-link flex items-center px-3 py-2.5"><i class="fa-solid fa-tags w-5 mr-3"></i> Package Pricing</a>
-        <a href="#" onclick="showPage('registrations', this)" class="nav-link flex items-center px-3 py-2.5"><i class="fa-solid fa-clipboard-list w-5 mr-3"></i> Registrations</a>
-        <a href="#" onclick="showPage('customers', this)" class="nav-link flex items-center px-3 py-2.5"><i class="fa-solid fa-users w-5 mr-3"></i> Customers</a>
-        <a href="#" onclick="showPage('payments', this)" class="nav-link flex items-center px-3 py-2.5"><i class="fa-solid fa-money-bill-wave w-5 mr-3"></i> Payments</a>
-        <a href="#" onclick="showPage('visa', this)" class="nav-link flex items-center px-3 py-2.5"><i class="fa-solid fa-passport w-5 mr-3"></i> Visa Applications</a>
-        <a href="#" onclick="showPage('groups', this)" class="nav-link flex items-center px-3 py-2.5"><i class="fa-solid fa-layer-group w-5 mr-3"></i> Travel Groups</a>
-        <a href="#" onclick="showPage('staff', this)" class="nav-link flex items-center px-3 py-2.5"><i class="fa-solid fa-user-tie w-5 mr-3"></i> Staff</a>
-        <a href="#" onclick="showPage('accommodation', this)" class="nav-link flex items-center px-3 py-2.5"><i class="fa-solid fa-hotel w-5 mr-3"></i> Accommodation</a>
-        <a href="#" onclick="showPage('expenses', this)" class="nav-link flex items-center px-3 py-2.5"><i class="fa-solid fa-receipt w-5 mr-3"></i> Expenses</a>
-        <a href="#" onclick="showPage('transport', this)" class="nav-link flex items-center px-3 py-2.5"><i class="fa-solid fa-bus w-5 mr-3"></i> Transportation</a>
-        <a href="#" onclick="showPage('refunds', this)" class="nav-link flex items-center px-3 py-2.5"><i class="fa-solid fa-rotate-left w-5 mr-3"></i> Refunds</a>
-        <a href="#" onclick="showPage('reports', this)" class="nav-link flex items-center px-3 py-2.5"><i class="fa-solid fa-chart-line w-5 mr-3"></i> Custom Reports</a>
+    <nav class="flex-1 overflow-y-auto py-3 px-3 text-sm">
+        <a href="#" onclick="showPage('dashboard', this)" class="nav-link active flex items-center px-3.5 py-2.5"><i class="fa-solid fa-table-cells-large w-5 mr-3"></i> Dashboard</a>
+        <a href="#" onclick="showPage('pricing', this)" class="nav-link flex items-center px-3.5 py-2.5"><i class="fa-solid fa-cube w-5 mr-3"></i> Package Pricing</a>
+        <a href="#" onclick="showPage('registrations', this)" class="nav-link flex items-center px-3.5 py-2.5"><i class="fa-solid fa-clipboard-list w-5 mr-3"></i> Registrations</a>
+        <a href="#" onclick="showPage('customers', this)" class="nav-link flex items-center px-3.5 py-2.5"><i class="fa-solid fa-users w-5 mr-3"></i> Customers</a>
+        <a href="#" onclick="showPage('payments', this)" class="nav-link flex items-center px-3.5 py-2.5"><i class="fa-solid fa-wallet w-5 mr-3"></i> Payments</a>
+        <a href="#" onclick="showPage('visa', this)" class="nav-link flex items-center px-3.5 py-2.5"><i class="fa-solid fa-passport w-5 mr-3"></i> Visa Applications</a>
+        <a href="#" onclick="showPage('groups', this)" class="nav-link flex items-center px-3.5 py-2.5"><i class="fa-solid fa-plane-departure w-5 mr-3"></i> Travel Groups</a>
+        <a href="#" onclick="showPage('staff', this)" class="nav-link flex items-center px-3.5 py-2.5"><i class="fa-solid fa-user-check w-5 mr-3"></i> Staff</a>
+        <a href="#" onclick="showPage('accommodation', this)" class="nav-link flex items-center px-3.5 py-2.5"><i class="fa-solid fa-hotel w-5 mr-3"></i> Accommodation</a>
+        <a href="#" onclick="showPage('expenses', this)" class="nav-link flex items-center px-3.5 py-2.5"><i class="fa-solid fa-receipt w-5 mr-3"></i> Expenses</a>
+        <a href="#" onclick="showPage('transport', this)" class="nav-link flex items-center px-3.5 py-2.5"><i class="fa-solid fa-bus w-5 mr-3"></i> Transportation</a>
+        <a href="#" onclick="showPage('refunds', this)" class="nav-link flex items-center px-3.5 py-2.5"><i class="fa-solid fa-rotate-left w-5 mr-3"></i> Refunds</a>
+        <a href="#" onclick="showPage('reports', this)" class="nav-link flex items-center px-3.5 py-2.5"><i class="fa-solid fa-chart-line w-5 mr-3"></i> Custom Reports</a>
     </nav>
 </aside>
 
@@ -262,7 +293,7 @@
             </button>
             <div class="flex flex-wrap items-center gap-2 min-w-0">
                 <h1 id="page-title" class="text-lg sm:text-xl font-bold text-gray-900 truncate">Operations Overview</h1>
-                <span class="text-[11px] bg-[#F7F5F0] text-[#8C7A6B] px-2 py-0.5 rounded font-medium border border-[#DFD4C8] shadow-inner">RAMCO GLOBAL TRAVEL • Kano Branch</span>
+                <span class="text-[11px] bg-[#F7F5F0] text-[#8C7A6B] px-2.5 py-0.5 rounded-full font-medium border border-[#DFD4C8] shadow-inner">RAMCO GLOBAL TRAVEL • Kano Branch</span>
             </div>
         </div>
         <div class="flex flex-wrap items-center gap-2 sm:gap-3 w-full sm:w-auto justify-end">
@@ -280,37 +311,100 @@
     <div class="flex-1 md:overflow-y-auto p-4 sm:p-6 lg:p-8" id="workspace">
 
         <!-- DASHBOARD -->
-        <div id="page-dashboard" class="page-view">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-                <div class="card p-4 sm:p-5"><div class="text-xs text-[#8C7A6B] font-medium uppercase mb-1">Active Groups</div><div id="kpi-groups-count" class="text-xl sm:text-2xl font-bold">5</div></div>
-                <div class="card p-4 sm:p-5"><div class="text-xs text-[#8C7A6B] font-medium uppercase mb-1">Total Package Value</div><div class="text-xl sm:text-2xl font-bold">₦23,400,000</div></div>
-                <div class="card p-4 sm:p-5"><div class="text-xs text-[#8C7A6B] font-medium uppercase mb-1">Collected</div><div class="text-xl sm:text-2xl font-bold text-green-600">₦11,200,000</div></div>
-                <div class="card p-4 sm:p-5"><div class="text-xs text-[#8C7A6B] font-medium uppercase mb-1">Outstanding Balance</div><div class="text-xl sm:text-2xl font-bold text-[#B86140]">₦12,200,000</div></div>
-            </div>
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-                <div class="lg:col-span-1 card p-4 sm:p-5">
-                    <h3 class="font-bold text-sm mb-3">Quick Actions</h3>
-                    <div class="space-y-2">
-                        <button onclick="showPage('registrations', document.querySelectorAll('.nav-link')[2])" class="w-full text-left px-3 py-2 text-sm btn-outline rounded-lg flex items-center gap-2"><i class="fa-solid fa-plus text-[#B86140]"></i> Create booking</button>
-                        <button onclick="showPage('customers', document.querySelectorAll('.nav-link')[3])" class="w-full text-left px-3 py-2 text-sm btn-outline rounded-lg flex items-center gap-2"><i class="fa-solid fa-user-plus text-[#B86140]"></i> Add customer</button>
-                        <button onclick="showPage('payments', document.querySelectorAll('.nav-link')[4])" class="w-full text-left px-3 py-2 text-sm btn-outline rounded-lg flex items-center gap-2"><i class="fa-solid fa-money-bill text-[#B86140]"></i> Record payment</button>
+        <div id="page-dashboard" class="page-view space-y-6">
+            <!-- 4 KPI Cards matching screenshot layout -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="card p-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[11px] text-[#7A6A5E] font-bold uppercase tracking-wider">Active Groups</span>
+                        <span class="w-7 h-7 rounded-full bg-[#FAF2EC] border border-[#E6D3C4] flex items-center justify-center text-[#B86140] text-xs"><i class="fa-solid fa-users"></i></span>
                     </div>
+                    <div id="kpi-groups-count" class="text-2xl sm:text-3xl font-extrabold text-[#1f1612]">5</div>
+                    <div class="text-xs text-[#8C7A6B] mt-1.5">10 / 70 pilgrims enrolled</div>
                 </div>
-                <div class="lg:col-span-2 card p-4 sm:p-5">
-                    <h3 class="font-bold text-sm mb-3">Group Occupancy & Financials</h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div onclick="openDrawer('jan2026', 'group')" class="p-3 btn-outline rounded-lg cursor-pointer"><div class="text-xs font-semibold text-[#B86140]">jan2026</div><div class="text-xs text-gray-500">42 pilgrims</div></div>
-                        <div onclick="openDrawer('TEST3', 'group')" class="p-3 btn-outline rounded-lg cursor-pointer"><div class="text-xs font-semibold text-[#B86140]">TEST3</div><div class="text-xs text-gray-500">18 pilgrims</div></div>
-                        <div onclick="openDrawer('Batch A - Dec 2026', 'group')" class="p-3 btn-outline rounded-lg cursor-pointer"><div class="text-xs font-semibold text-[#B86140]">Batch A - Dec 2026</div><div class="text-xs text-gray-500">32 pilgrims</div></div>
-                        <div onclick="openDrawer('QA Batch B - Mixed Status', 'group')" class="p-3 btn-outline rounded-lg cursor-pointer"><div class="text-xs font-semibold text-[#B86140]">QA Batch B - Mixed Status</div><div class="text-xs text-gray-500">15 pilgrims</div></div>
-                        <div onclick="openDrawer('QA Batch C - Mixed Status', 'group')" class="p-3 btn-outline rounded-lg cursor-pointer"><div class="text-xs font-semibold text-[#B86140]">QA Batch C - Mixed Status</div><div class="text-xs text-gray-500">22 pilgrims</div></div>
+
+                <div class="card p-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[11px] text-[#7A6A5E] font-bold uppercase tracking-wider">Total Package Value</span>
+                        <span class="w-7 h-7 rounded-full bg-[#FAF2EC] border border-[#E6D3C4] flex items-center justify-center text-[#B86140] text-xs"><i class="fa-solid fa-arrow-trend-up"></i></span>
                     </div>
+                    <div id="kpi-total-value" class="text-2xl sm:text-3xl font-extrabold text-[#1f1612]">₦23,400,000</div>
+                    <div class="text-xs text-[#8C7A6B] mt-1.5">Discounts: ₦0</div>
+                </div>
+
+                <div class="card p-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[11px] text-[#7A6A5E] font-bold uppercase tracking-wider">Total Collected</span>
+                        <span class="w-7 h-7 rounded-full bg-[#E8FBF2] border border-[#BCEBD4] flex items-center justify-center text-[#16A34A] text-xs"><i class="fa-regular fa-circle-check"></i></span>
+                    </div>
+                    <div id="kpi-collected" class="text-2xl sm:text-3xl font-extrabold text-[#16A34A]">₦11,200,000</div>
+                    <div class="text-xs text-[#8C7A6B] mt-1.5">48% collection rate</div>
+                </div>
+
+                <div class="card p-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[11px] text-[#7A6A5E] font-bold uppercase tracking-wider">Outstanding Balance</span>
+                        <span class="w-7 h-7 rounded-full bg-[#FAF2EC] border border-[#E6D3C4] flex items-center justify-center text-[#B86140] text-xs"><i class="fa-solid fa-circle-exclamation"></i></span>
+                    </div>
+                    <div id="kpi-outstanding" class="text-2xl sm:text-3xl font-extrabold text-[#B86140]">₦12,200,000</div>
+                    <div class="text-xs text-[#8C7A6B] mt-1.5">60 seats still available</div>
                 </div>
             </div>
-            <div class="card p-4 sm:p-5">
-                <h3 class="font-bold text-sm mb-3">Recent Pilgrim Financials</h3>
-                <div class="table-wrap">
-                    <table class="w-full"><thead><tr><th>Name</th><th>Group</th><th>Package</th><th>Paid</th><th>Balance</th></tr></thead><tbody id="dashboard-recent-body"></tbody></table>
+
+            <!-- Quick Actions Card matching screenshot -->
+            <div class="card p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-[#2d1b11]">Quick Actions</div>
+                    <div class="text-xs text-[#8C7A6B]">Open the operational modules to add customers, travel bookings and payments.</div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <button onclick="openModal('reg-modal')" class="btn-outline px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-2.5 text-left">
+                        <i class="fa-regular fa-calendar-plus text-[#B86140]"></i>
+                        <span>Create booking</span>
+                    </button>
+                    <button onclick="openModal('customer-modal')" class="btn-outline px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-2.5 text-left">
+                        <i class="fa-solid fa-user-plus text-[#B86140]"></i>
+                        <span>Add customer</span>
+                    </button>
+                    <button onclick="openModal('payment-modal')" class="btn-outline px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-2.5 text-left">
+                        <i class="fa-solid fa-file-invoice-dollar text-[#B86140]"></i>
+                        <span>Record payment</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Group Occupancy & Financials Section matching screenshots -->
+            <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-lg sm:text-xl font-extrabold text-[#1f1612]">Group Occupancy &amp; Financials</h2>
+                    <span id="dashboard-group-count-pill" class="badge badge-yellow">5 groups</span>
+                </div>
+                <div id="dashboard-group-cards" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+            </div>
+
+            <!-- Recent Pilgrim Financials Table matching screenshot -->
+            <div class="space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-lg sm:text-xl font-extrabold text-[#1f1612]">Recent Pilgrim Financials</h2>
+                    <span class="text-xs text-[#8C7A6B]">Latest 20 registrations ordered by date</span>
+                </div>
+                <div class="card overflow-hidden">
+                    <div class="table-wrap">
+                        <table class="w-full">
+                            <thead>
+                                <tr>
+                                    <th>Pilgrim</th>
+                                    <th>Group / Pkg</th>
+                                    <th>Price</th>
+                                    <th>Paid</th>
+                                    <th>Balance</th>
+                                    <th>Payment</th>
+                                    <th>Visa</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashboard-recent-body"></tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
@@ -348,7 +442,7 @@
         <!-- GROUPS -->
         <div id="page-groups" class="page-view hidden">
             <p class="text-sm text-[#8C7A6B] mb-6">Travel groups and batches.</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="groups-grid"></div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4" id="groups-grid"></div>
         </div>
 
         <!-- STAFF -->
@@ -433,12 +527,24 @@
             { id: 1, name: 'Umrah Basic', economy: 1500000, standard: 2500000, vip: 4500000, visa: 300000, flight: 800000, visaInc: true, flightInc: false },
             { id: 2, name: 'Hajj Premium', economy: 4500000, standard: 6500000, vip: 9500000, visa: 500000, flight: 1200000, visaInc: true, flightInc: true },
         ],
+        groupMeta: [
+            { name: 'jan2026', code: 'jan2026A', tier: 'Standard', startDate: '2026-01-07', endDate: '2026-12-17', capacity: 18, status: 'Planning', pkgValue: 0, collected: 0, outstanding: 0 },
+            { name: 'TEST3', code: 'GRP-MXDNWPLA', tier: 'Standard', startDate: '2026-12-10', endDate: '2026-12-23', capacity: 42, status: 'Planning', pkgValue: 0, collected: 0, outstanding: 0 },
+            { name: 'Batch A - Dec 2026', code: 'RGT-DEC26-A', tier: 'Standard', startDate: '2026-12-15', endDate: '2026-12-28', capacity: 5, status: 'Open', pkgValue: 11600000, collected: 7200000, outstanding: 4400000 },
+            { name: 'QA Batch B - Mixed Status', code: 'QA-BATCH-B-2027', tier: 'Standard', startDate: '2027-01-15', endDate: '2027-01-29', capacity: 3, status: 'Open', pkgValue: 8000000, collected: 3300000, outstanding: 4700000 },
+            { name: 'QA Batch C - Mixed Status', code: 'QA-BATCH-C-2027', tier: 'Economy', startDate: '2027-02-10', endDate: '2027-02-24', capacity: 2, status: 'Open', pkgValue: 3800000, collected: 700000, outstanding: 3100000 }
+        ],
         customers: [
-            { id: 'CUST-001', name: 'Ahmad Musa', phone: '08012345678', group: 'jan2026', package: 'Standard', visaStatus: 'Approved', paid: 2500000, balance: 0, mode: 'Full Package', comment: '' },
-            { id: 'CUST-002', name: 'Fatima Bello', phone: '09098765432', group: 'jan2026', package: 'Economy', visaStatus: 'Documents Pending', paid: 1000000, balance: 500000, mode: 'Visa Exclude', comment: 'Has valid visa' },
-            { id: 'CUST-003', name: 'Yusuf Ibrahim', phone: '07055551234', group: 'Batch A - Dec 2026', package: 'VIP', visaStatus: 'Submitted', paid: 5000000, balance: 4000000, mode: 'Full Package', comment: '' },
-            { id: 'CUST-004', name: 'Zainab Abubakar', phone: '08133334444', group: 'TEST3', package: 'Standard', visaStatus: 'Not Started', paid: 0, balance: 2500000, mode: 'Visa Include', comment: '' },
-            { id: 'CUST-005', name: 'Aliyu Umar', phone: '08077778888', group: 'QA Batch B - Mixed Status', package: 'Economy', visaStatus: 'Rejected', paid: 500000, balance: 1000000, mode: 'Full Package', comment: '' },
+            { id: 'REG-0024', name: 'QA TEST - BATCH C - UNPAID', phone: '08030000024', branch: 'Kano', group: 'QA Batch C - Mixed Status', shortGroup: 'Group C', package: 'Economy', visaStatus: 'Pending', paid: 0, balance: 1900000, mode: 'Full Package', comment: '' },
+            { id: 'CUST-001', name: 'Ahmad Musa', phone: '08012345678', branch: 'Kano', group: 'Batch A - Dec 2026', shortGroup: 'Batch A', package: 'Standard', visaStatus: 'Approved', paid: 2500000, balance: 0, mode: 'Full Package', comment: '' },
+            { id: 'CUST-002', name: 'Fatima Bello', phone: '09098765432', branch: 'Kano', group: 'Batch A - Dec 2026', shortGroup: 'Batch A', package: 'Economy', visaStatus: 'Documents Pending', paid: 1000000, balance: 500000, mode: 'Visa Exclude', comment: 'Has valid visa' },
+            { id: 'CUST-003', name: 'Yusuf Ibrahim', phone: '07055551234', branch: 'Kano', group: 'Batch A - Dec 2026', shortGroup: 'Batch A', package: 'VIP', visaStatus: 'Submitted', paid: 3700000, balance: 3900000, mode: 'Full Package', comment: '' },
+            { id: 'CUST-004', name: 'Zainab Abubakar', phone: '08133334444', branch: 'Kano', group: 'QA Batch B - Mixed Status', shortGroup: 'Batch B', package: 'Standard', visaStatus: 'Not Started', paid: 1500000, balance: 1000000, mode: 'Visa Include', comment: '' },
+            { id: 'CUST-005', name: 'Aliyu Umar', phone: '08077778888', branch: 'Kano', group: 'QA Batch B - Mixed Status', shortGroup: 'Batch B', package: 'Economy', visaStatus: 'Rejected', paid: 800000, balance: 1700000, mode: 'Full Package', comment: '' },
+            { id: 'CUST-006', name: 'Hauwa Sani', phone: '08022223333', branch: 'Kano', group: 'QA Batch B - Mixed Status', shortGroup: 'Batch B', package: 'Standard', visaStatus: 'Approved', paid: 1000000, balance: 2000000, mode: 'Full Package', comment: '' },
+            { id: 'CUST-007', name: 'Ibrahim Danjuma', phone: '08044445555', branch: 'Kano', group: 'QA Batch C - Mixed Status', shortGroup: 'Group C', package: 'Economy', visaStatus: 'Submitted', paid: 700000, balance: 1200000, mode: 'Full Package', comment: '' },
+            { id: 'CUST-008', name: 'Amina Garba', phone: '08066667777', branch: 'Kano', group: 'Batch A - Dec 2026', shortGroup: 'Batch A', package: 'Standard', visaStatus: 'Approved', paid: 0, balance: 0, mode: 'Visa Exclude', comment: 'Has own visa' },
+            { id: 'CUST-009', name: 'Sadiq Lawal', phone: '08088889999', branch: 'Kano', group: 'Batch A - Dec 2026', shortGroup: 'Batch A', package: 'Standard', visaStatus: 'Pending', paid: 0, balance: 0, mode: 'Full Package', comment: '' }
         ],
         payments: [
             { id: 'REC-001', customerId: 'CUST-001', amount: 2500000, date: '2026-12-01', method: 'Bank Transfer' },
@@ -462,6 +568,7 @@
     }
 
     function getPaymentStatus(c) {
+        if (Number(c.paid) <= 0 && Number(c.balance) > 0) return 'Unpaid';
         return Number(c.balance) <= 0 ? 'Full' : 'Partial';
     }
 
@@ -541,11 +648,79 @@
     }
 
     function getBadge(status) {
-        if(['Approved', 'Full Package', 'Visa Include', 'Arrived', 'Full'].includes(status)) return 'badge-green';
+        if(['Approved', 'Full Package', 'Visa Include', 'Arrived', 'Full', 'Open'].includes(status)) return 'badge-green';
         if(['Not Started', 'Scheduled'].includes(status)) return 'badge-gray';
-        if(['Documents Pending', 'Submitted', 'Pending', 'Visa Exclude', 'Partial'].includes(status)) return 'badge-yellow';
-        if(['Rejected', 'Overdue'].includes(status)) return 'badge-red';
+        if(['Documents Pending', 'Submitted', 'Pending', 'Visa Exclude', 'Partial', 'Planning'].includes(status)) return 'badge-yellow';
+        if(['Rejected', 'Overdue', 'Unpaid'].includes(status)) return 'badge-red';
         return 'badge-blue';
+    }
+
+    function buildGroupCardHtml(gName) {
+        const meta = state.groupMeta.find(m => m.name === gName) || {
+            name: gName,
+            code: gName.toUpperCase().replace(/\s+/g, '-'),
+            tier: 'Standard',
+            startDate: '2026-12-01',
+            endDate: '2026-12-15',
+            capacity: 20,
+            status: 'Planning',
+            pkgValue: 0,
+            collected: 0,
+            outstanding: 0
+        };
+        const visibleInGroup = getVisibleCustomers().filter(c => c.group === gName);
+        const enrolled = visibleInGroup.length;
+        const seatsLeft = Math.max(0, meta.capacity - enrolled);
+        const fillPct = meta.capacity > 0 ? Math.min(100, Math.round((enrolled / meta.capacity) * 100)) : 0;
+        const letter = meta.name.charAt(0).toUpperCase();
+        const subMeta = meta.status === 'Open' ? `${meta.code} • ${meta.tier}` : meta.code;
+
+        return `
+            <div onclick="openDrawer('${meta.name}', 'group')" class="group-card p-5 cursor-pointer flex flex-col justify-between gap-4">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 rounded-xl bg-[#F5EDE6] border border-[#E4D3C5] flex items-center justify-center font-bold text-sm text-[#B86140] shrink-0 shadow-inner">
+                            ${letter}
+                        </div>
+                        <div class="min-w-0">
+                            <div class="font-bold text-base text-[#1f1612] truncate">${meta.name}</div>
+                            <div class="text-xs text-[#8C7A6B] truncate">${subMeta}</div>
+                        </div>
+                    </div>
+                    <span class="badge ${getBadge(meta.status)}">${meta.status}</span>
+                </div>
+
+                <div class="text-xs text-[#7A6A5E] flex items-center gap-2">
+                    <i class="fa-regular fa-calendar text-[#9C8B7E]"></i>
+                    <span>${meta.startDate} &rarr; ${meta.endDate}</span>
+                </div>
+
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between text-xs font-semibold">
+                        <span class="text-[#2d1b11]">${enrolled} / ${meta.capacity} pilgrims</span>
+                        <span class="text-[#8C7A6B] font-normal">${seatsLeft} seats left</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-[#ECE5DC] overflow-hidden shadow-inner">
+                        <div class="h-full rounded-full bg-gradient-to-r from-[#C76D4B] to-[#9E4B2D]" style="width: ${fillPct}%"></div>
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t border-[#ECE5DC] grid grid-cols-3 gap-2 text-xs">
+                    <div>
+                        <div class="text-[#8C7A6B] text-[11px]">Package Value</div>
+                        <div class="font-bold text-[#1f1612] mt-0.5">₦${meta.pkgValue.toLocaleString()}</div>
+                    </div>
+                    <div>
+                        <div class="text-[#8C7A6B] text-[11px]">Collected</div>
+                        <div class="font-bold text-[#16A34A] mt-0.5">₦${meta.collected.toLocaleString()}</div>
+                    </div>
+                    <div>
+                        <div class="text-[#8C7A6B] text-[11px]">Outstanding</div>
+                        <div class="font-bold text-[#B86140] mt-0.5">₦${meta.outstanding.toLocaleString()}</div>
+                    </div>
+                </div>
+            </div>
+        `;
     }
 
     function renderAll() {
@@ -553,12 +728,33 @@
         const rg = document.getElementById('report-group');
         rg.innerHTML = '<option value="All">All Groups</option>' + state.groups.map(g => `<option value="${g}">${g}</option>`).join('');
         document.getElementById('kpi-groups-count').innerText = state.groups.length;
+        document.getElementById('dashboard-group-count-pill').innerText = `${state.groups.length} groups`;
     }
 
     function renderDashboard() {
-        document.getElementById('dashboard-recent-body').innerHTML = state.customers.slice(0, 5).map(c => `
-            <tr><td class="font-medium">${c.name}</td><td>${c.group}</td><td><span onclick="openDrawer('${c.package}', 'package')" class="badge ${getBadge(c.package)} cursor-pointer">${c.package}</span></td><td>₦${c.paid.toLocaleString()}</td><td class="text-red-600 font-medium">₦${c.balance.toLocaleString()}</td></tr>
-        `).join('');
+        document.getElementById('dashboard-group-cards').innerHTML = state.groups.map(g => buildGroupCardHtml(g)).join('');
+        const recent = getVisibleCustomers().slice(0, 6);
+        document.getElementById('dashboard-recent-body').innerHTML = recent.map(c => {
+            const totalPrice = Number(c.paid || 0) + Number(c.balance || 0);
+            const payStatus = getPaymentStatus(c);
+            return `
+                <tr>
+                    <td>
+                        <div class="font-bold text-[#1f1612]">${c.name}</div>
+                        <div class="text-[11px] text-[#8C7A6B]">${c.id} • ${c.branch || 'Kano'}</div>
+                    </td>
+                    <td>
+                        <div class="font-semibold text-[#2d1b11]">${c.shortGroup || c.group}</div>
+                        <div class="text-[11px] text-[#8C7A6B]">${c.package}</div>
+                    </td>
+                    <td class="font-semibold">₦${totalPrice.toLocaleString()}</td>
+                    <td class="text-green-600 font-semibold">₦${Number(c.paid || 0).toLocaleString()}</td>
+                    <td class="text-[#B86140] font-semibold">₦${Number(c.balance || 0).toLocaleString()}</td>
+                    <td><span class="badge ${getBadge(payStatus)}">${payStatus}</span></td>
+                    <td><span class="badge ${getBadge(c.visaStatus)}">${c.visaStatus}</span></td>
+                </tr>
+            `;
+        }).join('');
     }
 
     function renderPricing() {
@@ -624,10 +820,7 @@
     }
 
     function renderGroups() {
-        document.getElementById('groups-grid').innerHTML = state.groups.map(g => {
-            const count = getVisibleCustomers().filter(c => c.group === g).length;
-            return `<div class="card p-5 cursor-pointer hover:border-[#B86140] transition-colors" onclick="openDrawer('${g}', 'group')"><div class="flex justify-between items-start mb-2"><h3 class="font-bold text-[#B86140]">${g}</h3><i class="fa-solid fa-users text-gray-400"></i></div><p class="text-sm text-gray-500">${count} Pilgrims registered</p><button class="mt-4 text-xs font-medium text-[#B86140] hover:underline">View Customers <i class="fa-solid fa-arrow-right ml-1"></i></button></div>`;
-        }).join('');
+        document.getElementById('groups-grid').innerHTML = state.groups.map(g => buildGroupCardHtml(g)).join('');
     }
 
     function renderStaff() {
@@ -723,11 +916,14 @@
         const pkg = document.getElementById('rm-package').value;
         const latestPkg = state.packages[state.packages.length - 1] || { economy: 1500000, standard: 2500000, vip: 4500000 };
         const tierPrice = pkg === 'Economy' ? latestPkg.economy : pkg === 'VIP' ? latestPkg.vip : latestPkg.standard;
+        const grp = document.getElementById('rm-group').value || 'Unassigned';
         const newCust = {
-            id: 'CUST-' + String(state.customers.length + 1).padStart(3, '0'),
+            id: 'REG-' + String(24 + state.customers.length + 1).padStart(4, '0'),
             name: document.getElementById('rm-name').value || 'Unnamed',
             phone: document.getElementById('rm-phone').value || '',
-            group: document.getElementById('rm-group').value || 'Unassigned',
+            branch: 'Kano',
+            group: grp,
+            shortGroup: grp,
             package: pkg,
             mode: document.getElementById('rm-mode').value,
             comment: document.getElementById('rm-comment').value.trim(),
@@ -735,7 +931,7 @@
             paid: 0,
             balance: Number(tierPrice) || 2500000
         };
-        state.customers.push(newCust);
+        state.customers.unshift(newCust);
         if(!state.groups.includes(newCust.group)) state.groups.push(newCust.group);
         document.getElementById('rm-name').value = '';
         document.getElementById('rm-phone').value = '';
@@ -747,11 +943,14 @@
         const pkg = document.getElementById('cm-package').value;
         const latestPkg = state.packages[state.packages.length - 1] || { economy: 1500000, standard: 2500000, vip: 4500000 };
         const tierPrice = pkg === 'Economy' ? latestPkg.economy : pkg === 'VIP' ? latestPkg.vip : latestPkg.standard;
+        const grp = document.getElementById('cm-group').value || 'Unassigned';
         const newCust = {
             id: 'CUST-' + String(state.customers.length + 1).padStart(3, '0'),
             name: document.getElementById('cm-name').value || 'Unnamed',
             phone: document.getElementById('cm-phone').value || '',
-            group: document.getElementById('cm-group').value || 'Unassigned',
+            branch: 'Kano',
+            group: grp,
+            shortGroup: grp,
             package: pkg,
             mode: 'Full Package',
             comment: '',
@@ -759,7 +958,7 @@
             paid: 0,
             balance: Number(tierPrice) || 2500000
         };
-        state.customers.push(newCust);
+        state.customers.unshift(newCust);
         if(!state.groups.includes(newCust.group)) state.groups.push(newCust.group);
         renderAll(); closeModal('customer-modal');
     }
