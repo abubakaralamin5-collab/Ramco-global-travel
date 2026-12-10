@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RAMCO Global Travel • DAGASH SOLUTIONS</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -518,6 +519,10 @@
 <div class="modal-overlay" id="transport-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">Add Trip</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div><label class="text-xs font-medium">Route</label><input type="text" id="tr-route" class="w-full recessed-input rounded px-3 py-2 text-sm" placeholder="Kano to Jeddah"></div><div><label class="text-xs font-medium">Date</label><input type="date" id="tr-date" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Type</label><select id="tr-type" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Flight</option><option>Bus</option><option>Transfer</option></select></div><div><label class="text-xs font-medium">Status</label><select id="tr-status" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Scheduled</option><option>Departed</option><option>Arrived</option></select></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('transport-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveTransport()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Trip</button></div></div></div>
 
 <script>
+    const SUPABASE_URL = 'https://gdpdxubygyvvtekatfml.supabase.co';
+    const SUPABASE_ANON_KEY = 'PASTE_YOUR_SUPABASE_ANON_KEY_HERE';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
     let currentRole = 'Admin';
     let currentDrawerFilter = '';
     let currentDrawerType = 'group';
