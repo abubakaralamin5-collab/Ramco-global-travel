@@ -532,6 +532,7 @@
                 <div class="flex justify-between"><span class="text-[#8C7A6B]">Phone:</span><span id="rc-phone" class="text-[#1f1612]">-</span></div>
                 <div class="flex justify-between"><span class="text-[#8C7A6B]">Group / Pkg:</span><span id="rc-group-pkg" class="text-[#1f1612]">-</span></div>
                 <div class="flex justify-between"><span class="text-[#8C7A6B]">Payment Method:</span><span id="rc-method" class="font-medium text-[#1f1612]">-</span></div>
+                <div class="flex justify-between"><span class="text-[#8C7A6B]">Issued By:</span><span id="rc-issued-by" class="font-medium text-[#1f1612]">-</span></div>
                 <div class="border-t border-dashed border-[#CFC0B2] pt-3 mt-3 flex justify-between items-center">
                     <span class="font-bold text-[#2d1b11]">Amount Paid:</span>
                     <span id="rc-amount" class="text-lg font-extrabold text-green-700">₦0</span>
@@ -707,8 +708,15 @@
     };
 
     let currentRole = 'Admin';
+    let currentUserLabel = 'Admin • Kano';
     let currentDrawerFilter = '';
     let currentDrawerType = 'group';
+
+    function getIssuerLabel(recordedBy = '') {
+        const cleaned = String(recordedBy || '').trim();
+        if (cleaned) return cleaned;
+        return currentUserLabel || `${currentRole} • Kano`;
+    }
 
     const state = {
         packages: [
@@ -735,8 +743,8 @@
             { id: 'CUST-009', name: 'Sadiq Lawal', phone: '08088889999', branch: 'Kano', group: 'Batch A - Dec 2026', shortGroup: 'Batch A', package: 'Standard', visaStatus: 'Pending', paid: 0, balance: 0, mode: 'Full Package', comment: '' }
         ],
         payments: [
-            { id: 'REC-001', customerId: 'CUST-001', amount: 2500000, date: '2026-12-01', method: 'Bank Transfer' },
-            { id: 'REC-002', customerId: 'CUST-002', amount: 1000000, date: '2026-12-02', method: 'Cash' },
+            { id: 'REC-001', customerId: 'CUST-001', amount: 2500000, date: '2026-12-01', method: 'Bank Transfer', recordedBy: 'Admin • Kano' },
+            { id: 'REC-002', customerId: 'CUST-002', amount: 1000000, date: '2026-12-02', method: 'Cash', recordedBy: 'Admin • Kano' },
         ],
         staff: [
             { id: 1, name: 'Malam Dagash', role: 'Admin', branch: 'Kano', phone: '08011112222' },
@@ -872,7 +880,8 @@
                     packageType: String(p.packageType || 'Standard'),
                     amount: Number(p.amount) || 0,
                     date: String(p.date || new Date().toISOString().split('T')[0]),
-                    method: String(p.method || 'Bank Transfer')
+                    method: String(p.method || 'Bank Transfer'),
+                    recordedBy: getIssuerLabel()
                 }));
         }
 
@@ -969,18 +978,23 @@
         const password = document.getElementById('login-password').value;
 
         const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-        const activeEmail = (data?.user?.email || email).toLowerCase();
-        const role = activeEmail.includes('visa') ? 'Visa' : 'Admin';
+        const activeEmail = String(data?.user?.email || email || '').trim();
+        const role = activeEmail.toLowerCase().includes('visa') ? 'Visa' : 'Admin';
+        const matchedStaff = state.staff.find(s => String(s.email || '').toLowerCase() === activeEmail.toLowerCase());
+        const userName = matchedStaff?.name || data?.user?.user_metadata?.full_name || activeEmail || `${role} • Kano`;
 
         if (error) {
             console.warn('Supabase Auth sign-in fallback:', error.message);
         }
 
-        login(role);
+        login(role, userName);
     }
 
-    function login(role) {
+    function login(role, userName = '') {
         currentRole = role;
+        currentUserLabel = String(userName || '').trim()
+            ? `${String(userName).trim()} (${role})`
+            : `${role} • Kano`;
         document.getElementById('login-screen').style.display = 'none';
         document.getElementById('current-role').innerText = `${role} • Kano`;
         document.getElementById('visa-role-note').innerText = role === 'Visa' ? '(Filtering out Visa Exclude)' : '';
@@ -992,6 +1006,7 @@
 
     async function logout() {
         closeSidebar();
+        currentUserLabel = 'Admin • Kano';
         await supabaseClient.auth.signOut().catch(() => {});
         document.getElementById('login-screen').style.display = 'flex';
     }
@@ -1028,6 +1043,7 @@
         document.getElementById('rc-phone').innerText = cust && cust.phone ? cust.phone : '-';
         document.getElementById('rc-group-pkg').innerText = cust ? `${cust.shortGroup || cust.group} • ${cust.package}` : (p.packageType || '-');
         document.getElementById('rc-method').innerText = p.method || '-';
+        document.getElementById('rc-issued-by').innerText = getIssuerLabel(p.recordedBy);
         document.getElementById('rc-amount').innerText = `₦${Number(p.amount || 0).toLocaleString()}`;
         document.getElementById('rc-balance').innerText = cust ? `₦${Number(cust.balance || 0).toLocaleString()}` : '₦0';
         openModal('receipt-modal');
@@ -1414,6 +1430,7 @@
         const recNo = 'REC-' + String(state.payments.length + 1).padStart(3, '0');
         const payDate = new Date().toISOString().split('T')[0];
         const method = document.getElementById('pay-method').value;
+        const recordedBy = getIssuerLabel();
         const totalPkgPrice = cust ? Number(cust.paid || 0) + Number(cust.balance || 0) : amount;
         const paymentObj = {
             id: recNo,
@@ -1426,6 +1443,7 @@
             amount,
             date: payDate,
             method,
+            recordedBy,
             paymentType: 'Installment',
             status: 'Paid',
             notes: ''
