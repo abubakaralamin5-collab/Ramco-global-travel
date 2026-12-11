@@ -546,8 +546,9 @@
                 Thank you for traveling with RAMCO Global Travel Ltd.
             </div>
         </div>
-        <div class="flex justify-end gap-2 mt-4">
+        <div class="flex flex-wrap justify-end gap-2 mt-4">
             <button onclick="closeModal('receipt-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Close</button>
+            <button onclick="sendReceiptToCustomer()" class="btn-outline px-4 py-2 rounded-lg text-sm font-medium"><i class="fa-solid fa-paper-plane mr-2 text-[#B86140]"></i>Send to Customer</button>
             <button onclick="window.print()" class="btn-primary px-4 py-2 rounded-lg text-sm"><i class="fa-solid fa-print mr-2"></i>Print Receipt</button>
         </div>
     </div>
@@ -1047,6 +1048,50 @@
         document.getElementById('rc-amount').innerText = `₦${Number(p.amount || 0).toLocaleString()}`;
         document.getElementById('rc-balance').innerText = cust ? `₦${Number(cust.balance || 0).toLocaleString()}` : '₦0';
         openModal('receipt-modal');
+    }
+
+    function sendReceiptToCustomer() {
+        const receiptNo = document.getElementById('rc-id').innerText;
+        const date = document.getElementById('rc-date').innerText;
+        const customer = document.getElementById('rc-customer').innerText;
+        const custId = document.getElementById('rc-cust-id').innerText;
+        const phone = document.getElementById('rc-phone').innerText;
+        const groupPkg = document.getElementById('rc-group-pkg').innerText;
+        const method = document.getElementById('rc-method').innerText;
+        const issuedBy = document.getElementById('rc-issued-by').innerText;
+        const amount = document.getElementById('rc-amount').innerText;
+        const balance = document.getElementById('rc-balance').innerText;
+
+        const message = [
+            'RAMCO GLOBAL TRAVEL LTD (Kano Branch)',
+            'PAYMENT RECEIPT',
+            `Receipt No: ${receiptNo}`,
+            `Date: ${date}`,
+            `Customer: ${customer} (${custId})`,
+            `Group / Pkg: ${groupPkg}`,
+            `Method: ${method}`,
+            `Amount Paid: ${amount}`,
+            `Remaining Balance: ${balance}`,
+            `Issued By: ${issuedBy}`,
+            'Thank you for traveling with RAMCO Global Travel Ltd.'
+        ].join('\n');
+
+        let digits = String(phone || '').replace(/\D/g, '');
+        if (digits.startsWith('0') && digits.length === 11) {
+            digits = '234' + digits.slice(1);
+        }
+
+        if (digits.length >= 10) {
+            window.open(`https://wa.me/${digits}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(message).then(() => {
+                alert('Customer phone not found. Receipt details copied to clipboard.');
+            }).catch(() => {
+                alert(message);
+            });
+        } else {
+            alert(message);
+        }
     }
 
     function openDrawer(filterValue, type = 'group') {
