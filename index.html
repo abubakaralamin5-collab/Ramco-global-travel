@@ -298,7 +298,7 @@
                     <i class="fa-solid fa-search text-xs"></i>
                 </button>
             </div>
-            <button onclick="renderAll()" class="btn-outline px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs sm:text-sm font-medium">Refresh Data</button>
+            <button onclick="loadFromSupabase()" class="btn-outline px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs sm:text-sm font-medium">Refresh Data</button>
             <button onclick="logout()" class="btn-primary px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs sm:text-sm font-medium">Logout</button>
         </div>
     </header>
@@ -307,7 +307,6 @@
 
         <!-- DASHBOARD -->
         <div id="page-dashboard" class="page-view space-y-6">
-            <!-- 4 KPI Cards matching screenshot layout -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div class="card p-5">
                     <div class="flex items-center justify-between mb-2">
@@ -346,7 +345,6 @@
                 </div>
             </div>
 
-            <!-- Quick Actions Card matching screenshot -->
             <div class="card p-5">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
                     <div class="text-xs font-extrabold uppercase tracking-wider text-[#2d1b11]">Quick Actions</div>
@@ -368,7 +366,6 @@
                 </div>
             </div>
 
-            <!-- Group Occupancy & Financials Section matching screenshots -->
             <div class="space-y-4">
                 <div class="flex items-center justify-between">
                     <h2 class="text-lg sm:text-xl font-extrabold text-[#1f1612]">Group Occupancy &amp; Financials</h2>
@@ -377,7 +374,6 @@
                 <div id="dashboard-group-cards" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
             </div>
 
-            <!-- Recent Pilgrim Financials Table matching screenshot -->
             <div class="space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <h2 class="text-lg sm:text-xl font-extrabold text-[#1f1612]">Recent Pilgrim Financials</h2>
@@ -514,8 +510,47 @@
 
 <script>
     const SUPABASE_URL = 'https://gdpdxubygyvvtekatfml.supabase.co';
-    const SUPABASE_ANON_KEY = 'PASTE_YOUR_SUPABASE_ANON_KEY_HERE';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdkcGR4dWJ5Z3l2dnRla2F0Zm1sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwMzAwNDgsImV4cCI6MjExMDYwNjA0OH0.c-3q-1g39zzXHjP4H5KebZpk91ML9xNwoLo_jKQ8HAw';
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const DB_MAP = {
+        packages: {
+            table: 'packages',
+            cols: { id: 'id', name: 'name', economy: 'economy', standard: 'standard', vip: 'vip', visa: 'visa', flight: 'flight', visaInc: 'visa_inc', flightInc: 'flight_inc' }
+        },
+        groups: {
+            table: 'groups',
+            cols: { name: 'name', code: 'code', tier: 'tier', startDate: 'start_date', endDate: 'end_date', capacity: 'capacity', status: 'status', pkgValue: 'pkg_value', collected: 'collected', outstanding: 'outstanding' }
+        },
+        customers: {
+            table: 'customers',
+            cols: { id: 'id', name: 'name', phone: 'phone', branch: 'branch', group: 'group_name', shortGroup: 'short_group', package: 'package', passport: 'passport', visaStatus: 'visa_status', paid: 'paid', balance: 'balance', mode: 'mode', comment: 'comment' }
+        },
+        payments: {
+            table: 'payments',
+            cols: { id: 'id', customerId: 'customer_id', amount: 'amount', date: 'date', method: 'method' }
+        },
+        staff: {
+            table: 'profiles',
+            cols: { id: 'id', name: 'full_name', role: 'role', branch: 'branch', phone: 'phone' }
+        },
+        accommodation: {
+            table: 'accommodation_bookings',
+            cols: { id: 'id', hotel: 'hotel', room: 'room', group: 'group_name', occupants: 'occupants' }
+        },
+        expenses: {
+            table: 'expenses',
+            cols: { id: 'id', date: 'date', category: 'category', desc: 'desc', amount: 'amount' }
+        },
+        transport: {
+            table: 'transport',
+            cols: { id: 'id', route: 'route', date: 'date', type: 'type', status: 'status', pilgrims: 'pilgrims' }
+        },
+        refunds: {
+            table: 'refunds',
+            cols: { id: 'id', customerId: 'customer_id', amount: 'amount', reason: 'reason', status: 'status' }
+        }
+    };
 
     let currentRole = 'Admin';
     let currentDrawerFilter = '';
@@ -560,6 +595,161 @@
         groups: ['jan2026', 'TEST3', 'Batch A - Dec 2026', 'QA Batch B - Mixed Status', 'QA Batch C - Mixed Status']
     };
 
+    function mapRowToObj(row, colMap) {
+        const out = {};
+        for (const [appKey, dbCol] of Object.entries(colMap)) {
+            out[appKey] = row[dbCol];
+        }
+        return out;
+    }
+
+    function mapObjToRow(obj, colMap, keysToInclude = null) {
+        const out = {};
+        for (const [appKey, dbCol] of Object.entries(colMap)) {
+            if (keysToInclude && !keysToInclude.includes(appKey)) continue;
+            if (obj[appKey] !== undefined) out[dbCol] = obj[appKey];
+        }
+        return out;
+    }
+
+    async function fetchTableMapped(sectionKey) {
+        const cfg = DB_MAP[sectionKey];
+        const { data, error } = await supabaseClient.from(cfg.table).select('*');
+        if (error) {
+            console.warn(`Supabase fetch warning for ${cfg.table}:`, error.message);
+            return null;
+        }
+        return (data || []).map(row => mapRowToObj(row, cfg.cols));
+    }
+
+    async function loadFromSupabase() {
+        const [pkgs, grps, custs, pays, stf, accom, exps, trns, rfnds] = await Promise.all([
+            fetchTableMapped('packages'),
+            fetchTableMapped('groups'),
+            fetchTableMapped('customers'),
+            fetchTableMapped('payments'),
+            fetchTableMapped('staff'),
+            fetchTableMapped('accommodation'),
+            fetchTableMapped('expenses'),
+            fetchTableMapped('transport'),
+            fetchTableMapped('refunds')
+        ]);
+
+        if (pkgs && pkgs.length) {
+            state.packages = pkgs.map((p, idx) => ({
+                id: p.id ?? idx + 1,
+                name: p.name || 'Package',
+                economy: Number(p.economy) || 0,
+                standard: Number(p.standard) || 0,
+                vip: Number(p.vip) || 0,
+                visa: Number(p.visa) || 0,
+                flight: Number(p.flight) || 0,
+                visaInc: Boolean(p.visaInc),
+                flightInc: Boolean(p.flightInc)
+            }));
+        }
+
+        if (grps && grps.length) {
+            state.groupMeta = grps.map(g => ({
+                name: g.name,
+                code: g.code || g.name,
+                tier: g.tier || 'Standard',
+                startDate: g.startDate || '2026-12-01',
+                endDate: g.endDate || '2026-12-15',
+                capacity: Number(g.capacity) || 20,
+                status: g.status || 'Planning',
+                pkgValue: Number(g.pkgValue) || 0,
+                collected: Number(g.collected) || 0,
+                outstanding: Number(g.outstanding) || 0
+            }));
+            state.groups = state.groupMeta.map(g => g.name);
+        }
+
+        if (custs && custs.length) {
+            state.customers = custs.map(c => ({
+                id: c.id,
+                name: c.name || 'Unnamed',
+                phone: c.phone || '',
+                branch: c.branch || 'Kano',
+                group: c.group || 'Unassigned',
+                shortGroup: c.shortGroup || c.group || 'Unassigned',
+                package: c.package || 'Standard',
+                passport: c.passport || '',
+                visaStatus: c.visaStatus || 'Not Started',
+                paid: Number(c.paid) || 0,
+                balance: Number(c.balance) || 0,
+                mode: c.mode || 'Full Package',
+                comment: c.comment || ''
+            }));
+            state.customers.forEach(c => {
+                if (c.group && !state.groups.includes(c.group)) state.groups.push(c.group);
+            });
+        }
+
+        if (pays && pays.length) {
+            state.payments = pays.map(p => ({
+                id: p.id,
+                customerId: p.customerId,
+                amount: Number(p.amount) || 0,
+                date: p.date,
+                method: p.method || 'Bank Transfer'
+            }));
+        }
+
+        if (stf && stf.length) {
+            state.staff = stf.map((s, idx) => ({
+                id: s.id ?? idx + 1,
+                name: s.name || 'Staff Member',
+                role: s.role || 'Admin',
+                branch: s.branch || 'Kano',
+                phone: s.phone || ''
+            }));
+        }
+
+        if (accom && accom.length) {
+            state.accommodation = accom.map(a => ({
+                id: a.id,
+                hotel: a.hotel,
+                room: a.room,
+                group: a.group,
+                occupants: Number(a.occupants) || 1
+            }));
+        }
+
+        if (exps && exps.length) {
+            state.expenses = exps.map(e => ({
+                id: e.id,
+                date: e.date,
+                category: e.category,
+                desc: e.desc,
+                amount: Number(e.amount) || 0
+            }));
+        }
+
+        if (trns && trns.length) {
+            state.transport = trns.map(t => ({
+                id: t.id,
+                route: t.route,
+                date: t.date,
+                type: t.type,
+                status: t.status,
+                pilgrims: Number(t.pilgrims) || 0
+            }));
+        }
+
+        if (rfnds && rfnds.length) {
+            state.refunds = rfnds.map(r => ({
+                id: r.id,
+                customerId: r.customerId,
+                amount: Number(r.amount) || 0,
+                reason: r.reason || '',
+                status: r.status || 'Pending'
+            }));
+        }
+
+        renderAll();
+    }
+
     function getVisibleCustomers() {
         return currentRole === 'Visa'
             ? state.customers.filter(c => c.mode !== 'Visa Exclude')
@@ -581,11 +771,20 @@
         document.getElementById('sidebar-backdrop').classList.remove('open');
     }
 
-    function handleLoginSubmit(event) {
+    async function handleLoginSubmit(event) {
         event.preventDefault();
-        const email = document.getElementById('login-email').value.trim().toLowerCase();
-        const isVisa = email.includes('visa');
-        login(isVisa ? 'Visa' : 'Admin');
+        const email = document.getElementById('login-email').value.trim();
+        const password = document.getElementById('login-password').value;
+
+        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        const activeEmail = (data?.user?.email || email).toLowerCase();
+        const role = activeEmail.includes('visa') ? 'Visa' : 'Admin';
+
+        if (error) {
+            console.warn('Supabase Auth sign-in fallback:', error.message);
+        }
+
+        login(role);
     }
 
     function login(role) {
@@ -595,11 +794,13 @@
         document.getElementById('visa-role-note').innerText = role === 'Visa' ? '(Filtering out Visa Exclude)' : '';
         closeSidebar();
         renderAll();
+        loadFromSupabase();
         showPage('dashboard', document.querySelector('.nav-link'));
     }
 
-    function logout() {
+    async function logout() {
         closeSidebar();
+        await supabaseClient.auth.signOut().catch(() => {});
         document.getElementById('login-screen').style.display = 'flex';
     }
 
@@ -907,12 +1108,24 @@
         }).join('');
     }
 
-    function savePricing() {
-        state.packages.push({ id: Date.now(), name: document.getElementById('pm-name').value || 'New Package', economy: Number(document.getElementById('pm-eco').value) || 0, standard: Number(document.getElementById('pm-std').value) || 0, vip: Number(document.getElementById('pm-vip').value) || 0, visa: Number(document.getElementById('pm-visa').value) || 0, flight: Number(document.getElementById('pm-flight').value) || 0, visaInc: document.getElementById('pm-vinc').checked, flightInc: document.getElementById('pm-finc').checked });
+    async function savePricing() {
+        const newPkg = {
+            name: document.getElementById('pm-name').value || 'New Package',
+            economy: Number(document.getElementById('pm-eco').value) || 0,
+            standard: Number(document.getElementById('pm-std').value) || 0,
+            vip: Number(document.getElementById('pm-vip').value) || 0,
+            visa: Number(document.getElementById('pm-visa').value) || 0,
+            flight: Number(document.getElementById('pm-flight').value) || 0,
+            visaInc: document.getElementById('pm-vinc').checked,
+            flightInc: document.getElementById('pm-finc').checked
+        };
+        const { error } = await supabaseClient.from(DB_MAP.packages.table).insert(mapObjToRow(newPkg, DB_MAP.packages.cols));
+        if (error) console.warn('Supabase package save warning:', error.message);
+        state.packages.push({ id: Date.now(), ...newPkg });
         renderPricing(); closeModal('pricing-modal');
     }
 
-    function saveRegistration() {
+    async function saveRegistration() {
         const pkg = document.getElementById('rm-package').value;
         const latestPkg = state.packages[state.packages.length - 1] || { economy: 1500000, standard: 2500000, vip: 4500000 };
         const tierPrice = pkg === 'Economy' ? latestPkg.economy : pkg === 'VIP' ? latestPkg.vip : latestPkg.standard;
@@ -931,6 +1144,8 @@
             paid: 0,
             balance: Number(tierPrice) || 2500000
         };
+        const { error } = await supabaseClient.from(DB_MAP.customers.table).insert(mapObjToRow(newCust, DB_MAP.customers.cols));
+        if (error) console.warn('Supabase registration save warning:', error.message);
         state.customers.unshift(newCust);
         if(!state.groups.includes(newCust.group)) state.groups.push(newCust.group);
         document.getElementById('rm-name').value = '';
@@ -939,7 +1154,7 @@
         renderAll(); closeModal('reg-modal');
     }
 
-    function saveCustomer() {
+    async function saveCustomer() {
         const pkg = document.getElementById('cm-package').value;
         const latestPkg = state.packages[state.packages.length - 1] || { economy: 1500000, standard: 2500000, vip: 4500000 };
         const tierPrice = pkg === 'Economy' ? latestPkg.economy : pkg === 'VIP' ? latestPkg.vip : latestPkg.standard;
@@ -958,65 +1173,138 @@
             paid: 0,
             balance: Number(tierPrice) || 2500000
         };
+        const { error } = await supabaseClient.from(DB_MAP.customers.table).insert(mapObjToRow(newCust, DB_MAP.customers.cols));
+        if (error) console.warn('Supabase customer save warning:', error.message);
         state.customers.unshift(newCust);
         if(!state.groups.includes(newCust.group)) state.groups.push(newCust.group);
         renderAll(); closeModal('customer-modal');
     }
 
-    function savePayment() {
+    async function savePayment() {
         const custId = document.getElementById('pay-customer').value;
-        const amount = Number(document.getElementById('pay-amount').value);
-        state.payments.push({ id: 'REC-' + String(state.payments.length + 1).padStart(3, '0'), customerId: custId, amount: amount, date: new Date().toISOString().split('T')[0], method: document.getElementById('pay-method').value });
+        const amount = Number(document.getElementById('pay-amount').value) || 0;
+        const paymentObj = {
+            id: 'REC-' + String(state.payments.length + 1).padStart(3, '0'),
+            customerId: custId,
+            amount,
+            date: new Date().toISOString().split('T')[0],
+            method: document.getElementById('pay-method').value
+        };
+        const { error } = await supabaseClient.from(DB_MAP.payments.table).insert(mapObjToRow(paymentObj, DB_MAP.payments.cols));
+        if (error) console.warn('Supabase payment save warning:', error.message);
+        state.payments.push(paymentObj);
         const cust = state.customers.find(c => c.id === custId);
-        if(cust) { cust.paid += amount; cust.balance = Math.max(0, cust.balance - amount); }
+        if(cust) {
+            cust.paid += amount;
+            cust.balance = Math.max(0, cust.balance - amount);
+            await supabaseClient.from(DB_MAP.customers.table)
+                .update(mapObjToRow({ paid: cust.paid, balance: cust.balance }, DB_MAP.customers.cols, ['paid', 'balance']))
+                .eq(DB_MAP.customers.cols.id, custId);
+        }
         renderAll(); closeModal('payment-modal');
     }
 
-    function saveVisa() {
+    async function saveVisa() {
         const custId = document.getElementById('visa-customer').value;
         const cust = state.customers.find(c => c.id === custId);
         if(cust) {
             cust.visaStatus = document.getElementById('visa-status').value;
             const passInput = document.getElementById('visa-passport').value.trim();
             if (passInput) cust.passport = passInput;
+            await supabaseClient.from(DB_MAP.customers.table)
+                .update(mapObjToRow({ visaStatus: cust.visaStatus, passport: cust.passport }, DB_MAP.customers.cols, ['visaStatus', 'passport']))
+                .eq(DB_MAP.customers.cols.id, custId);
         }
         renderAll(); closeModal('visa-modal');
     }
 
-    function saveStaff() {
-        state.staff.push({ id: Date.now(), name: document.getElementById('st-name').value || 'Unnamed', phone: document.getElementById('st-phone').value || '', role: document.getElementById('st-role').value, branch: document.getElementById('st-branch').value });
+    async function saveStaff() {
+        const staffObj = {
+            name: document.getElementById('st-name').value || 'Unnamed',
+            phone: document.getElementById('st-phone').value || '',
+            role: document.getElementById('st-role').value,
+            branch: document.getElementById('st-branch').value
+        };
+        const { error } = await supabaseClient.from(DB_MAP.staff.table).insert(mapObjToRow(staffObj, DB_MAP.staff.cols));
+        if (error) console.warn('Supabase staff save warning:', error.message);
+        state.staff.push({ id: Date.now(), ...staffObj });
         renderStaff(); closeModal('staff-modal');
     }
 
-    function saveAccom() {
-        state.accommodation.push({ id: Date.now(), hotel: document.getElementById('ac-hotel').value || 'Unnamed Hotel', room: document.getElementById('ac-room').value || 'TBD', group: document.getElementById('ac-group').value, occupants: Number(document.getElementById('ac-occ').value) });
+    async function saveAccom() {
+        const accomObj = {
+            hotel: document.getElementById('ac-hotel').value || 'Unnamed Hotel',
+            room: document.getElementById('ac-room').value || 'TBD',
+            group: document.getElementById('ac-group').value,
+            occupants: Number(document.getElementById('ac-occ').value)
+        };
+        const { error } = await supabaseClient.from(DB_MAP.accommodation.table).insert(mapObjToRow(accomObj, DB_MAP.accommodation.cols));
+        if (error) console.warn('Supabase accommodation save warning:', error.message);
+        state.accommodation.push({ id: Date.now(), ...accomObj });
         renderAccommodation(); closeModal('accom-modal');
     }
 
-    function saveExpense() {
-        state.expenses.push({ id: Date.now(), date: new Date().toISOString().split('T')[0], category: document.getElementById('ex-cat').value, desc: document.getElementById('ex-desc').value || 'Misc', amount: Number(document.getElementById('ex-amount').value) || 0 });
+    async function saveExpense() {
+        const expObj = {
+            date: new Date().toISOString().split('T')[0],
+            category: document.getElementById('ex-cat').value,
+            desc: document.getElementById('ex-desc').value || 'Misc',
+            amount: Number(document.getElementById('ex-amount').value) || 0
+        };
+        const { error } = await supabaseClient.from(DB_MAP.expenses.table).insert(mapObjToRow(expObj, DB_MAP.expenses.cols));
+        if (error) console.warn('Supabase expense save warning:', error.message);
+        state.expenses.push({ id: Date.now(), ...expObj });
         renderExpenses(); closeModal('expense-modal');
     }
 
-    function saveTransport() {
-        state.transport.push({ id: Date.now(), route: document.getElementById('tr-route').value || 'Local', date: document.getElementById('tr-date').value || new Date().toISOString().split('T')[0], type: document.getElementById('tr-type').value, status: document.getElementById('tr-status').value, pilgrims: 0 });
+    async function saveTransport() {
+        const trObj = {
+            route: document.getElementById('tr-route').value || 'Local',
+            date: document.getElementById('tr-date').value || new Date().toISOString().split('T')[0],
+            type: document.getElementById('tr-type').value,
+            status: document.getElementById('tr-status').value,
+            pilgrims: 0
+        };
+        const { error } = await supabaseClient.from(DB_MAP.transport.table).insert(mapObjToRow(trObj, DB_MAP.transport.cols));
+        if (error) console.warn('Supabase transport save warning:', error.message);
+        state.transport.push({ id: Date.now(), ...trObj });
         renderTransport(); closeModal('transport-modal');
     }
 
-    function saveRefund() {
-        state.refunds.push({ id: Date.now(), customerId: document.getElementById('rf-customer').value, amount: Number(document.getElementById('rf-amount').value) || 0, reason: document.getElementById('rf-reason').value || 'Request', status: 'Pending' });
+    async function saveRefund() {
+        const rfObj = {
+            customerId: document.getElementById('rf-customer').value,
+            amount: Number(document.getElementById('rf-amount').value) || 0,
+            reason: document.getElementById('rf-reason').value || 'Request',
+            status: 'Pending'
+        };
+        const { error } = await supabaseClient.from(DB_MAP.refunds.table).insert(mapObjToRow(rfObj, DB_MAP.refunds.cols));
+        if (error) console.warn('Supabase refund save warning:', error.message);
+        state.refunds.push({ id: Date.now(), ...rfObj });
         renderRefunds(); closeModal('refund-modal');
     }
 
-    function updateVisaStatus(custId) {
+    async function updateVisaStatus(custId) {
         const statuses = ['Not Started', 'Documents Pending', 'Submitted', 'Approved', 'Rejected'];
         const cust = state.customers.find(c => c.id === custId);
-        if(cust) { cust.visaStatus = statuses[(statuses.indexOf(cust.visaStatus) + 1) % statuses.length]; renderAll(); }
+        if(cust) {
+            cust.visaStatus = statuses[(statuses.indexOf(cust.visaStatus) + 1) % statuses.length];
+            await supabaseClient.from(DB_MAP.customers.table)
+                .update(mapObjToRow({ visaStatus: cust.visaStatus }, DB_MAP.customers.cols, ['visaStatus']))
+                .eq(DB_MAP.customers.cols.id, custId);
+            renderAll();
+        }
     }
 
-    function approveRefund(id) {
+    async function approveRefund(id) {
         const ref = state.refunds.find(r => r.id === id);
-        if(ref) { ref.status = 'Approved'; renderRefunds(); }
+        if(ref) {
+            ref.status = 'Approved';
+            await supabaseClient.from(DB_MAP.refunds.table)
+                .update(mapObjToRow({ status: 'Approved' }, DB_MAP.refunds.cols, ['status']))
+                .eq(DB_MAP.refunds.cols.id, id);
+            renderRefunds();
+        }
     }
 
     function handleGlobalSearch(fromButton = false) {
