@@ -567,39 +567,142 @@
     const DB_MAP = {
         packages: {
             table: 'packages',
-            cols: { id: 'id', name: 'name', economy: 'economy', standard: 'standard', vip: 'vip', visa: 'visa', flight: 'flight', visaInc: 'visa_inc', flightInc: 'flight_inc' }
+            cols: {
+                id: 'id',
+                companyId: 'company_id',
+                name: 'package_name',
+                packageType: 'package_type',
+                price: 'price',
+                economy: 'economy_price',
+                standard: 'standard_price',
+                vip: 'vip_price',
+                visa: 'visa_price',
+                flight: 'flight_ticket_price',
+                visaInc: 'visa_included',
+                flightInc: 'flight_ticket_included',
+                status: 'status',
+                notes: 'notes'
+            }
         },
         groups: {
             table: 'groups',
-            cols: { name: 'name', code: 'code', tier: 'tier', startDate: 'start_date', endDate: 'end_date', capacity: 'capacity', status: 'status', pkgValue: 'pkg_value', collected: 'collected', outstanding: 'outstanding' }
+            cols: {
+                id: 'id',
+                companyId: 'company_id',
+                groupId: 'group_id',
+                name: 'group_name',
+                code: 'trip_code',
+                tier: 'package_type',
+                startDate: 'departure_date',
+                endDate: 'return_date',
+                capacity: 'total_pilgrims',
+                status: 'status',
+                economyPrice: 'economy_price',
+                standardPrice: 'standard_price',
+                vipPrice: 'vip_price',
+                notes: 'notes'
+            }
         },
         customers: {
             table: 'customers',
-            cols: { id: 'id', name: 'name', phone: 'phone', branch: 'branch', group: 'group_name', shortGroup: 'short_group', package: 'package', passport: 'passport', visaStatus: 'visa_status', paid: 'paid', balance: 'balance', mode: 'mode', comment: 'comment' }
+            cols: {
+                id: 'id',
+                companyId: 'company_id',
+                customerId: 'customer_id',
+                name: 'full_name',
+                phone: 'phone',
+                passport: 'passport_no',
+                mode: 'registration_type',
+                status: 'status',
+                comment: 'notes'
+            }
         },
         payments: {
             table: 'payments',
-            cols: { id: 'id', customerId: 'customer_id', amount: 'amount', date: 'date', method: 'method' }
+            cols: {
+                id: 'receipt_no',
+                companyId: 'company_id',
+                customerId: 'customer_id',
+                fullName: 'full_name',
+                groupId: 'group_id',
+                packageType: 'package_type',
+                packagePrice: 'package_price',
+                amount: 'amount_paid',
+                date: 'payment_date',
+                method: 'payment_method',
+                paymentType: 'payment_type',
+                status: 'status',
+                notes: 'notes'
+            }
         },
         staff: {
             table: 'profiles',
-            cols: { id: 'id', name: 'full_name', role: 'role', branch: 'branch', phone: 'phone' }
+            cols: {
+                id: 'id',
+                companyId: 'company_id',
+                name: 'full_name',
+                role: 'role',
+                branch: 'branch',
+                email: 'email',
+                status: 'status'
+            }
         },
         accommodation: {
             table: 'accommodation_bookings',
-            cols: { id: 'id', hotel: 'hotel', room: 'room', group: 'group_name', occupants: 'occupants' }
+            cols: {
+                id: 'id',
+                companyId: 'company_id',
+                customerId: 'customer_id',
+                fullName: 'full_name',
+                groupId: 'group_id',
+                hotel: 'hotel_name',
+                room: 'room_no',
+                occupants: 'num_people',
+                status: 'status',
+                notes: 'notes'
+            }
         },
         expenses: {
             table: 'expenses',
-            cols: { id: 'id', date: 'date', category: 'category', desc: 'desc', amount: 'amount' }
+            cols: {
+                companyId: 'company_id',
+                expenseId: 'expense_id',
+                date: 'expense_date',
+                category: 'category',
+                desc: 'description',
+                groupId: 'group_id',
+                amount: 'amount',
+                method: 'payment_method',
+                branch: 'branch',
+                status: 'status',
+                notes: 'notes'
+            }
         },
         transport: {
             table: 'transport',
-            cols: { id: 'id', route: 'route', date: 'date', type: 'type', status: 'status', pilgrims: 'pilgrims' }
+            cols: {
+                route: 'route',
+                date: 'date',
+                type: 'type',
+                status: 'status',
+                pilgrims: 'pilgrims'
+            }
         },
         refunds: {
             table: 'refunds',
-            cols: { id: 'id', customerId: 'customer_id', amount: 'amount', reason: 'reason', status: 'status' }
+            cols: {
+                companyId: 'company_id',
+                refundId: 'refund_id',
+                date: 'refund_date',
+                customerId: 'customer_id',
+                fullName: 'full_name',
+                groupId: 'group_id',
+                amount: 'refund_amount',
+                netRefund: 'net_refund',
+                reason: 'reason',
+                status: 'status',
+                notes: 'notes'
+            }
         }
     };
 
@@ -687,115 +790,153 @@
         ]);
 
         if (pkgs && pkgs.length) {
-            state.packages = pkgs.map((p, idx) => ({
-                id: p.id ?? idx + 1,
-                name: p.name || 'Package',
-                economy: Number(p.economy) || 0,
-                standard: Number(p.standard) || 0,
-                vip: Number(p.vip) || 0,
-                visa: Number(p.visa) || 0,
-                flight: Number(p.flight) || 0,
-                visaInc: Boolean(p.visaInc),
-                flightInc: Boolean(p.flightInc)
-            }));
+            state.packages = pkgs
+                .filter(p => p && (p.name || p.packageType || p.economy || p.standard || p.vip))
+                .map((p, idx) => ({
+                    id: p.id ?? idx + 1,
+                    companyId: p.companyId ?? null,
+                    name: String(p.name || p.packageType || 'Package'),
+                    economy: Number(p.economy) || 0,
+                    standard: Number(p.standard) || 0,
+                    vip: Number(p.vip) || 0,
+                    visa: Number(p.visa) || 0,
+                    flight: Number(p.flight) || 0,
+                    visaInc: Boolean(p.visaInc),
+                    flightInc: Boolean(p.flightInc)
+                }));
         }
 
         if (grps && grps.length) {
-            state.groupMeta = grps.map(g => ({
-                name: g.name,
-                code: g.code || g.name,
-                tier: g.tier || 'Standard',
-                startDate: g.startDate || '2026-12-01',
-                endDate: g.endDate || '2026-12-15',
-                capacity: Number(g.capacity) || 20,
-                status: g.status || 'Planning',
-                pkgValue: Number(g.pkgValue) || 0,
-                collected: Number(g.collected) || 0,
-                outstanding: Number(g.outstanding) || 0
-            }));
-            state.groups = state.groupMeta.map(g => g.name);
+            const validGroups = grps.filter(g => g && String(g.name || '').trim() !== '');
+            if (validGroups.length) {
+                state.groupMeta = validGroups.map(g => {
+                    const gName = String(g.name).trim();
+                    const econ = Number(g.economyPrice) || 0;
+                    const std = Number(g.standardPrice) || 0;
+                    const vip = Number(g.vipPrice) || 0;
+                    return {
+                        id: g.id,
+                        groupId: g.groupId || gName,
+                        name: gName,
+                        code: String(g.code || gName),
+                        tier: String(g.tier || 'Standard'),
+                        startDate: String(g.startDate || '2026-12-01'),
+                        endDate: String(g.endDate || '2026-12-15'),
+                        capacity: Number(g.capacity) || 20,
+                        status: String(g.status || 'Planning'),
+                        pkgValue: econ || std || vip || 0,
+                        collected: 0,
+                        outstanding: 0
+                    };
+                });
+                state.groups = state.groupMeta.map(g => g.name);
+            }
         }
 
         if (custs && custs.length) {
-            state.customers = custs.map(c => ({
-                id: c.id,
-                name: c.name || 'Unnamed',
-                phone: c.phone || '',
-                branch: c.branch || 'Kano',
-                group: c.group || 'Unassigned',
-                shortGroup: c.shortGroup || c.group || 'Unassigned',
-                package: c.package || 'Standard',
-                passport: c.passport || '',
-                visaStatus: c.visaStatus || 'Not Started',
-                paid: Number(c.paid) || 0,
-                balance: Number(c.balance) || 0,
-                mode: c.mode || 'Full Package',
-                comment: c.comment || ''
-            }));
-            state.customers.forEach(c => {
-                if (c.group && !state.groups.includes(c.group)) state.groups.push(c.group);
-            });
+            const validCusts = custs.filter(c => c && (c.customerId || c.id || c.name));
+            if (validCusts.length) {
+                state.customers = validCusts.map((c, idx) => {
+                    const custCode = String(c.customerId || c.id || `CUST-${idx + 1}`);
+                    const rawNotes = String(c.comment || '');
+                    return {
+                        id: custCode,
+                        dbId: c.id,
+                        companyId: c.companyId ?? null,
+                        name: String(c.name || 'Unnamed'),
+                        phone: String(c.phone || ''),
+                        branch: 'Kano',
+                        group: state.groups[0] || 'Unassigned',
+                        shortGroup: state.groups[0] || 'Unassigned',
+                        package: 'Standard',
+                        passport: String(c.passport || ''),
+                        visaStatus: String(c.status || 'Not Started'),
+                        paid: 0,
+                        balance: 0,
+                        mode: String(c.mode || 'Full Package'),
+                        comment: rawNotes
+                    };
+                });
+            }
         }
 
         if (pays && pays.length) {
-            state.payments = pays.map(p => ({
-                id: p.id,
-                customerId: p.customerId,
-                amount: Number(p.amount) || 0,
-                date: p.date,
-                method: p.method || 'Bank Transfer'
-            }));
+            state.payments = pays
+                .filter(p => p && (p.id || p.customerId || p.amount))
+                .map((p, idx) => ({
+                    id: String(p.id || `REC-${idx + 1}`),
+                    companyId: p.companyId ?? null,
+                    customerId: String(p.customerId || ''),
+                    fullName: String(p.fullName || ''),
+                    groupId: String(p.groupId || ''),
+                    packageType: String(p.packageType || 'Standard'),
+                    amount: Number(p.amount) || 0,
+                    date: String(p.date || new Date().toISOString().split('T')[0]),
+                    method: String(p.method || 'Bank Transfer')
+                }));
         }
 
         if (stf && stf.length) {
-            state.staff = stf.map((s, idx) => ({
-                id: s.id ?? idx + 1,
-                name: s.name || 'Staff Member',
-                role: s.role || 'Admin',
-                branch: s.branch || 'Kano',
-                phone: s.phone || ''
-            }));
+            state.staff = stf
+                .filter(s => s && (s.name || s.email || s.id))
+                .map((s, idx) => ({
+                    id: s.id ?? idx + 1,
+                    name: String(s.name || s.email || 'Staff Member'),
+                    role: String(s.role || 'Admin'),
+                    branch: String(s.branch || 'Kano'),
+                    phone: String(s.phone || '')
+                }));
         }
 
         if (accom && accom.length) {
-            state.accommodation = accom.map(a => ({
-                id: a.id,
-                hotel: a.hotel,
-                room: a.room,
-                group: a.group,
-                occupants: Number(a.occupants) || 1
-            }));
+            state.accommodation = accom
+                .filter(a => a && (a.hotel || a.room || a.id))
+                .map((a, idx) => ({
+                    id: a.id ?? idx + 1,
+                    hotel: String(a.hotel || 'Unnamed Hotel'),
+                    room: String(a.room || 'TBD'),
+                    group: String(a.groupId || state.groups[0] || 'Unassigned'),
+                    occupants: Number(a.occupants) || 1
+                }));
         }
 
         if (exps && exps.length) {
-            state.expenses = exps.map(e => ({
-                id: e.id,
-                date: e.date,
-                category: e.category,
-                desc: e.desc,
-                amount: Number(e.amount) || 0
-            }));
+            state.expenses = exps
+                .filter(e => e && (e.desc || e.category || e.amount))
+                .map((e, idx) => ({
+                    id: e.id ?? idx + 1,
+                    expenseId: e.expenseId,
+                    date: String(e.date || new Date().toISOString().split('T')[0]),
+                    category: String(e.category || 'Office'),
+                    desc: String(e.desc || 'Misc'),
+                    amount: Number(e.amount) || 0
+                }));
         }
 
         if (trns && trns.length) {
-            state.transport = trns.map(t => ({
-                id: t.id,
-                route: t.route,
-                date: t.date,
-                type: t.type,
-                status: t.status,
-                pilgrims: Number(t.pilgrims) || 0
-            }));
+            state.transport = trns
+                .filter(t => t && (t.route || t.id))
+                .map((t, idx) => ({
+                    id: t.id ?? idx + 1,
+                    route: String(t.route || 'Local'),
+                    date: String(t.date || new Date().toISOString().split('T')[0]),
+                    type: String(t.type || 'Flight'),
+                    status: String(t.status || 'Scheduled'),
+                    pilgrims: Number(t.pilgrims) || 0
+                }));
         }
 
         if (rfnds && rfnds.length) {
-            state.refunds = rfnds.map(r => ({
-                id: r.id,
-                customerId: r.customerId,
-                amount: Number(r.amount) || 0,
-                reason: r.reason || '',
-                status: r.status || 'Pending'
-            }));
+            state.refunds = rfnds
+                .filter(r => r && (r.customerId || r.reason || r.amount))
+                .map((r, idx) => ({
+                    id: r.id ?? idx + 1,
+                    refundId: r.refundId,
+                    customerId: String(r.customerId || ''),
+                    amount: Number(r.amount) || 0,
+                    reason: String(r.reason || 'Request'),
+                    status: String(r.status || 'Pending')
+                }));
         }
 
         renderAll();
@@ -882,10 +1023,10 @@
         const cust = state.customers.find(c => c.id === p.customerId);
         document.getElementById('rc-id').innerText = p.id;
         document.getElementById('rc-date').innerText = p.date || '-';
-        document.getElementById('rc-customer').innerText = cust ? cust.name : 'Unknown';
+        document.getElementById('rc-customer').innerText = cust ? cust.name : (p.fullName || 'Unknown');
         document.getElementById('rc-cust-id').innerText = p.customerId || '-';
         document.getElementById('rc-phone').innerText = cust && cust.phone ? cust.phone : '-';
-        document.getElementById('rc-group-pkg').innerText = cust ? `${cust.shortGroup || cust.group} • ${cust.package}` : '-';
+        document.getElementById('rc-group-pkg').innerText = cust ? `${cust.shortGroup || cust.group} • ${cust.package}` : (p.packageType || '-');
         document.getElementById('rc-method').innerText = p.method || '-';
         document.getElementById('rc-amount').innerText = `₦${Number(p.amount || 0).toLocaleString()}`;
         document.getElementById('rc-balance').innerText = cust ? `₦${Number(cust.balance || 0).toLocaleString()}` : '₦0';
@@ -924,9 +1065,10 @@
     }
 
     function buildGroupCardHtml(gName) {
-        const meta = state.groupMeta.find(m => m.name === gName) || {
-            name: gName,
-            code: gName.toUpperCase().replace(/\s+/g, '-'),
+        const safeName = String(gName || 'Group').trim() || 'Group';
+        const meta = state.groupMeta.find(m => m.name === safeName) || {
+            name: safeName,
+            code: safeName.toUpperCase().replace(/\s+/g, '-'),
             tier: 'Standard',
             startDate: '2026-12-01',
             endDate: '2026-12-15',
@@ -936,7 +1078,7 @@
             collected: 0,
             outstanding: 0
         };
-        const visibleInGroup = getVisibleCustomers().filter(c => c.group === gName);
+        const visibleInGroup = getVisibleCustomers().filter(c => c.group === safeName);
         const enrolled = visibleInGroup.length;
         const seatsLeft = Math.max(0, meta.capacity - enrolled);
         const fillPct = meta.capacity > 0 ? Math.min(100, Math.round((enrolled / meta.capacity) * 100)) : 0;
@@ -1076,7 +1218,7 @@
     function renderPayments() {
         document.getElementById('payments-body').innerHTML = state.payments.map(p => {
             const cust = state.customers.find(c => c.id === p.customerId);
-            return `<tr><td class="text-xs font-mono">${p.id}</td><td>${cust ? cust.name : 'Unknown'}</td><td class="font-bold text-green-600">₦${p.amount.toLocaleString()}</td><td>${p.date}</td><td>${p.method}</td><td><button onclick="openReceipt('${p.id}')" class="text-[#B86140] hover:underline text-xs font-medium"><i class="fa-solid fa-receipt mr-1"></i>Receipt</button></td></tr>`;
+            return `<tr><td class="text-xs font-mono">${p.id}</td><td>${cust ? cust.name : (p.fullName || 'Unknown')}</td><td class="font-bold text-green-600">₦${p.amount.toLocaleString()}</td><td>${p.date}</td><td>${p.method}</td><td><button onclick="openReceipt('${p.id}')" class="text-[#B86140] hover:underline text-xs font-medium"><i class="fa-solid fa-receipt mr-1"></i>Receipt</button></td></tr>`;
         }).join('');
     }
 
@@ -1176,15 +1318,24 @@
     }
 
     async function savePricing() {
+        const pkgName = document.getElementById('pm-name').value || 'New Package';
+        const eco = Number(document.getElementById('pm-eco').value) || 0;
+        const std = Number(document.getElementById('pm-std').value) || 0;
+        const vip = Number(document.getElementById('pm-vip').value) || 0;
         const newPkg = {
-            name: document.getElementById('pm-name').value || 'New Package',
-            economy: Number(document.getElementById('pm-eco').value) || 0,
-            standard: Number(document.getElementById('pm-std').value) || 0,
-            vip: Number(document.getElementById('pm-vip').value) || 0,
+            companyId: null,
+            name: pkgName,
+            packageType: 'Standard',
+            price: std || eco || vip || 0,
+            economy: eco,
+            standard: std,
+            vip: vip,
             visa: Number(document.getElementById('pm-visa').value) || 0,
             flight: Number(document.getElementById('pm-flight').value) || 0,
             visaInc: document.getElementById('pm-vinc').checked,
-            flightInc: document.getElementById('pm-finc').checked
+            flightInc: document.getElementById('pm-finc').checked,
+            status: 'Active',
+            notes: ''
         };
         const { error } = await supabaseClient.from(DB_MAP.packages.table).insert(mapObjToRow(newPkg, DB_MAP.packages.cols));
         if (error) console.warn('Supabase package save warning:', error.message);
@@ -1197,23 +1348,28 @@
         const latestPkg = state.packages[state.packages.length - 1] || { economy: 1500000, standard: 2500000, vip: 4500000 };
         const tierPrice = pkg === 'Economy' ? latestPkg.economy : pkg === 'VIP' ? latestPkg.vip : latestPkg.standard;
         const grp = document.getElementById('rm-group').value || 'Unassigned';
+        const custCode = 'REG-' + String(24 + state.customers.length + 1).padStart(4, '0');
+        const commentText = document.getElementById('rm-comment').value.trim();
         const newCust = {
-            id: 'REG-' + String(24 + state.customers.length + 1).padStart(4, '0'),
+            companyId: null,
+            customerId: custCode,
             name: document.getElementById('rm-name').value || 'Unnamed',
             phone: document.getElementById('rm-phone').value || '',
+            passport: '',
+            mode: document.getElementById('rm-mode').value,
+            status: 'Not Started',
+            comment: commentText,
             branch: 'Kano',
             group: grp,
             shortGroup: grp,
             package: pkg,
-            mode: document.getElementById('rm-mode').value,
-            comment: document.getElementById('rm-comment').value.trim(),
             visaStatus: 'Not Started',
             paid: 0,
             balance: Number(tierPrice) || 2500000
         };
         const { error } = await supabaseClient.from(DB_MAP.customers.table).insert(mapObjToRow(newCust, DB_MAP.customers.cols));
         if (error) console.warn('Supabase registration save warning:', error.message);
-        state.customers.unshift(newCust);
+        state.customers.unshift({ id: custCode, ...newCust });
         if(!state.groups.includes(newCust.group)) state.groups.push(newCust.group);
         document.getElementById('rm-name').value = '';
         document.getElementById('rm-phone').value = '';
@@ -1226,23 +1382,27 @@
         const latestPkg = state.packages[state.packages.length - 1] || { economy: 1500000, standard: 2500000, vip: 4500000 };
         const tierPrice = pkg === 'Economy' ? latestPkg.economy : pkg === 'VIP' ? latestPkg.vip : latestPkg.standard;
         const grp = document.getElementById('cm-group').value || 'Unassigned';
+        const custCode = 'CUST-' + String(state.customers.length + 1).padStart(3, '0');
         const newCust = {
-            id: 'CUST-' + String(state.customers.length + 1).padStart(3, '0'),
+            companyId: null,
+            customerId: custCode,
             name: document.getElementById('cm-name').value || 'Unnamed',
             phone: document.getElementById('cm-phone').value || '',
+            passport: '',
+            mode: 'Full Package',
+            status: 'Not Started',
+            comment: '',
             branch: 'Kano',
             group: grp,
             shortGroup: grp,
             package: pkg,
-            mode: 'Full Package',
-            comment: '',
             visaStatus: 'Not Started',
             paid: 0,
             balance: Number(tierPrice) || 2500000
         };
         const { error } = await supabaseClient.from(DB_MAP.customers.table).insert(mapObjToRow(newCust, DB_MAP.customers.cols));
         if (error) console.warn('Supabase customer save warning:', error.message);
-        state.customers.unshift(newCust);
+        state.customers.unshift({ id: custCode, ...newCust });
         if(!state.groups.includes(newCust.group)) state.groups.push(newCust.group);
         renderAll(); closeModal('customer-modal');
     }
@@ -1250,23 +1410,32 @@
     async function savePayment() {
         const custId = document.getElementById('pay-customer').value;
         const amount = Number(document.getElementById('pay-amount').value) || 0;
+        const cust = state.customers.find(c => c.id === custId);
+        const recNo = 'REC-' + String(state.payments.length + 1).padStart(3, '0');
+        const payDate = new Date().toISOString().split('T')[0];
+        const method = document.getElementById('pay-method').value;
+        const totalPkgPrice = cust ? Number(cust.paid || 0) + Number(cust.balance || 0) : amount;
         const paymentObj = {
-            id: 'REC-' + String(state.payments.length + 1).padStart(3, '0'),
+            id: recNo,
+            companyId: cust?.companyId ?? null,
             customerId: custId,
+            fullName: cust ? cust.name : 'Unknown',
+            groupId: cust ? cust.group : '',
+            packageType: cust ? cust.package : 'Standard',
+            packagePrice: totalPkgPrice,
             amount,
-            date: new Date().toISOString().split('T')[0],
-            method: document.getElementById('pay-method').value
+            date: payDate,
+            method,
+            paymentType: 'Installment',
+            status: 'Paid',
+            notes: ''
         };
         const { error } = await supabaseClient.from(DB_MAP.payments.table).insert(mapObjToRow(paymentObj, DB_MAP.payments.cols));
         if (error) console.warn('Supabase payment save warning:', error.message);
         state.payments.push(paymentObj);
-        const cust = state.customers.find(c => c.id === custId);
         if(cust) {
             cust.paid += amount;
             cust.balance = Math.max(0, cust.balance - amount);
-            await supabaseClient.from(DB_MAP.customers.table)
-                .update(mapObjToRow({ paid: cust.paid, balance: cust.balance }, DB_MAP.customers.cols, ['paid', 'balance']))
-                .eq(DB_MAP.customers.cols.id, custId);
         }
         renderAll(); closeModal('payment-modal');
     }
@@ -1279,44 +1448,60 @@
             const passInput = document.getElementById('visa-passport').value.trim();
             if (passInput) cust.passport = passInput;
             await supabaseClient.from(DB_MAP.customers.table)
-                .update(mapObjToRow({ visaStatus: cust.visaStatus, passport: cust.passport }, DB_MAP.customers.cols, ['visaStatus', 'passport']))
-                .eq(DB_MAP.customers.cols.id, custId);
+                .update(mapObjToRow({ status: cust.visaStatus, passport: cust.passport }, DB_MAP.customers.cols, ['status', 'passport']))
+                .eq(DB_MAP.customers.cols.customerId, custId);
         }
         renderAll(); closeModal('visa-modal');
     }
 
     async function saveStaff() {
         const staffObj = {
+            companyId: null,
             name: document.getElementById('st-name').value || 'Unnamed',
-            phone: document.getElementById('st-phone').value || '',
             role: document.getElementById('st-role').value,
-            branch: document.getElementById('st-branch').value
+            branch: document.getElementById('st-branch').value,
+            email: '',
+            status: 'Active'
         };
         const { error } = await supabaseClient.from(DB_MAP.staff.table).insert(mapObjToRow(staffObj, DB_MAP.staff.cols));
         if (error) console.warn('Supabase staff save warning:', error.message);
-        state.staff.push({ id: Date.now(), ...staffObj });
+        state.staff.push({ id: Date.now(), phone: document.getElementById('st-phone').value || '', ...staffObj });
         renderStaff(); closeModal('staff-modal');
     }
 
     async function saveAccom() {
+        const grp = document.getElementById('ac-group').value;
         const accomObj = {
+            companyId: null,
+            customerId: state.customers[0]?.id || null,
+            fullName: state.customers[0]?.name || '',
+            groupId: grp,
             hotel: document.getElementById('ac-hotel').value || 'Unnamed Hotel',
             room: document.getElementById('ac-room').value || 'TBD',
-            group: document.getElementById('ac-group').value,
-            occupants: Number(document.getElementById('ac-occ').value)
+            occupants: Number(document.getElementById('ac-occ').value),
+            status: 'Occupied',
+            notes: ''
         };
         const { error } = await supabaseClient.from(DB_MAP.accommodation.table).insert(mapObjToRow(accomObj, DB_MAP.accommodation.cols));
         if (error) console.warn('Supabase accommodation save warning:', error.message);
-        state.accommodation.push({ id: Date.now(), ...accomObj });
+        state.accommodation.push({ id: Date.now(), hotel: accomObj.hotel, room: accomObj.room, group: grp, occupants: accomObj.occupants });
         renderAccommodation(); closeModal('accom-modal');
     }
 
     async function saveExpense() {
+        const expCode = 'EXP-' + String(state.expenses.length + 1).padStart(3, '0');
         const expObj = {
+            companyId: null,
+            expenseId: expCode,
             date: new Date().toISOString().split('T')[0],
             category: document.getElementById('ex-cat').value,
             desc: document.getElementById('ex-desc').value || 'Misc',
-            amount: Number(document.getElementById('ex-amount').value) || 0
+            groupId: '',
+            amount: Number(document.getElementById('ex-amount').value) || 0,
+            method: 'Cash',
+            branch: 'Kano',
+            status: 'Recorded',
+            notes: ''
         };
         const { error } = await supabaseClient.from(DB_MAP.expenses.table).insert(mapObjToRow(expObj, DB_MAP.expenses.cols));
         if (error) console.warn('Supabase expense save warning:', error.message);
@@ -1339,11 +1524,22 @@
     }
 
     async function saveRefund() {
+        const custId = document.getElementById('rf-customer').value;
+        const cust = state.customers.find(c => c.id === custId);
+        const amt = Number(document.getElementById('rf-amount').value) || 0;
+        const rfCode = 'REF-' + String(state.refunds.length + 1).padStart(3, '0');
         const rfObj = {
-            customerId: document.getElementById('rf-customer').value,
-            amount: Number(document.getElementById('rf-amount').value) || 0,
+            companyId: cust?.companyId ?? null,
+            refundId: rfCode,
+            date: new Date().toISOString().split('T')[0],
+            customerId: custId,
+            fullName: cust ? cust.name : 'Unknown',
+            groupId: cust ? cust.group : '',
+            amount: amt,
+            netRefund: amt,
             reason: document.getElementById('rf-reason').value || 'Request',
-            status: 'Pending'
+            status: 'Pending',
+            notes: ''
         };
         const { error } = await supabaseClient.from(DB_MAP.refunds.table).insert(mapObjToRow(rfObj, DB_MAP.refunds.cols));
         if (error) console.warn('Supabase refund save warning:', error.message);
@@ -1357,8 +1553,8 @@
         if(cust) {
             cust.visaStatus = statuses[(statuses.indexOf(cust.visaStatus) + 1) % statuses.length];
             await supabaseClient.from(DB_MAP.customers.table)
-                .update(mapObjToRow({ visaStatus: cust.visaStatus }, DB_MAP.customers.cols, ['visaStatus']))
-                .eq(DB_MAP.customers.cols.id, custId);
+                .update(mapObjToRow({ status: cust.visaStatus }, DB_MAP.customers.cols, ['status']))
+                .eq(DB_MAP.customers.cols.customerId, custId);
             renderAll();
         }
     }
