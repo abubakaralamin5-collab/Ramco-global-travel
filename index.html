@@ -461,7 +461,13 @@
 
         <!-- ACCOMMODATION -->
         <div id="page-accommodation" class="page-view hidden">
-            <div class="flex flex-wrap justify-between items-center gap-3 mb-6"><p class="text-sm text-[#8C7A6B]">Hotel and room allocations.</p><button onclick="openModal('accom-modal')" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium"><i class="fa-solid fa-plus mr-2"></i>Add Allocation</button></div>
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
+                <div class="flex flex-wrap items-center gap-2">
+                    <p class="text-sm text-[#8C7A6B]">Hotel and room allocations.</p>
+                    <span class="badge badge-blue"><i class="fa-regular fa-file-lines mr-1"></i>Google Doc Sync Coming Soon</span>
+                </div>
+                <button onclick="openModal('accom-modal')" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium"><i class="fa-solid fa-plus mr-2"></i>Add Allocation</button>
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="accom-grid"></div>
         </div>
 
