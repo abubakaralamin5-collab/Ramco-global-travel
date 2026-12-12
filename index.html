@@ -515,9 +515,9 @@
 <!-- MODALS -->
 <div class="modal-overlay" id="pricing-modal"><div class="modal-content p-5 sm:p-6"><h3 id="pricing-modal-title" class="text-lg font-bold mb-4 text-[#B86140]">New Package</h3><input type="hidden" id="pm-edit-id"><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div class="sm:col-span-2"><label class="text-xs font-medium">Package Name</label><input type="text" id="pm-name" class="w-full recessed-input rounded px-3 py-2 text-sm focus:outline-none focus:border-[#B86140]"></div><div><label class="text-xs font-medium">Economy Price</label><input type="number" id="pm-eco" class="w-full recessed-input rounded px-3 py-2 text-sm focus:outline-none focus:border-[#B86140]"></div><div><label class="text-xs font-medium">Standard Price</label><input type="number" id="pm-std" class="w-full recessed-input rounded px-3 py-2 text-sm focus:outline-none focus:border-[#B86140]"></div><div><label class="text-xs font-medium">VIP Price</label><input type="number" id="pm-vip" class="w-full recessed-input rounded px-3 py-2 text-sm focus:outline-none focus:border-[#B86140]"></div><div><label class="text-xs font-medium">Visa Price</label><input type="number" id="pm-visa" class="w-full recessed-input rounded px-3 py-2 text-sm focus:outline-none focus:border-[#B86140]"></div><div><label class="text-xs font-medium">Flight Ticket Price</label><input type="number" id="pm-flight" class="w-full recessed-input rounded px-3 py-2 text-sm focus:outline-none focus:border-[#B86140]"></div><div class="flex flex-wrap items-center gap-4 sm:mt-2"><label class="flex items-center gap-2 text-sm"><input type="checkbox" id="pm-vinc"> Visa Included</label><label class="flex items-center gap-2 text-sm"><input type="checkbox" id="pm-finc"> Flight Included</label></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('pricing-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="savePricing()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Package</button></div></div></div>
 <div class="modal-overlay" id="group-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">New Travel Group</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div><label class="text-xs font-medium">Group Name</label><input type="text" id="gm-name" placeholder="Batch B - Jan 2027" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Trip Code</label><input type="text" id="gm-code" placeholder="RGT-JAN27-B" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Default Tier</label><select id="gm-tier" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Economy</option><option>Standard</option><option>VIP</option></select></div><div><label class="text-xs font-medium">Capacity (Seats)</label><input type="number" id="gm-capacity" value="20" min="1" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Departure Date</label><input type="date" id="gm-start" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Return Date</label><input type="date" id="gm-end" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Status</label><select id="gm-status" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Planning</option><option>Open</option><option>Closed</option></select></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('group-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveGroup()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Group</button></div></div></div>
-<div class="modal-overlay" id="reg-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">New Registration</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div><label class="text-xs font-medium">Customer Name</label><input type="text" id="rm-name" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Phone</label><input type="text" id="rm-phone" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Group</label><input type="text" id="rm-group" class="w-full recessed-input rounded px-3 py-2 text-sm" value="Batch A - Dec 2026"></div><div><label class="text-xs font-medium">Package</label><select id="rm-package" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Economy</option><option>Standard</option><option>VIP</option></select></div><div><label class="text-xs font-medium">Registration Mode</label><select id="rm-mode" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Full Package</option><option>Visa Exclude</option><option>Visa Include</option></select></div><div><label class="text-xs font-medium">Comment</label><input type="text" id="rm-comment" placeholder="e.g. Already has visa or ticket" class="w-full recessed-input rounded px-3 py-2 text-sm"></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('reg-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveRegistration()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Registration</button></div></div></div>
+<div class="modal-overlay" id="reg-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">New Registration</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div><label class="text-xs font-medium">Customer Name</label><input type="text" id="rm-name" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Phone</label><input type="text" id="rm-phone" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Group</label><input type="text" id="rm-group" class="w-full recessed-input rounded px-3 py-2 text-sm" value="Batch A - Dec 2026"></div><div><label class="text-xs font-medium">Package</label><select id="rm-package" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Economy</option><option>Standard</option><option>VIP</option></select></div><div><label class="text-xs font-medium">Registration Type</label><select id="rm-mode" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Individual</option><option>Group</option><option>Family</option></select></div><div><label class="text-xs font-medium">Comment</label><input type="text" id="rm-comment" placeholder="e.g. Visa Exclude or already has visa" class="w-full recessed-input rounded px-3 py-2 text-sm"></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('reg-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveRegistration()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Registration</button></div></div></div>
 <div class="modal-overlay" id="customer-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">Add Customer</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div><label class="text-xs font-medium">Full Name</label><input type="text" id="cm-name" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Phone</label><input type="text" id="cm-phone" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Group</label><input type="text" id="cm-group" class="w-full recessed-input rounded px-3 py-2 text-sm" value="Batch A - Dec 2026"></div><div><label class="text-xs font-medium">Package</label><select id="cm-package" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Economy</option><option>Standard</option><option>VIP</option></select></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('customer-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveCustomer()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Customer</button></div></div></div>
-<div class="modal-overlay" id="payment-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">Record Payment</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div class="sm:col-span-2"><label class="text-xs font-medium">Customer</label><select id="pay-customer" class="w-full recessed-input rounded px-3 py-2 text-sm"></select></div><div><label class="text-xs font-medium">Amount (₦)</label><input type="number" id="pay-amount" min="1" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Method</label><select id="pay-method" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Bank Transfer</option><option>Cash</option><option>Card</option></select></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('payment-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="savePayment()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Payment</button></div></div></div>
+<div class="modal-overlay" id="payment-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">Record Payment</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div class="sm:col-span-2"><label class="text-xs font-medium">Customer</label><select id="pay-customer" class="w-full recessed-input rounded px-3 py-2 text-sm"></select></div><div><label class="text-xs font-medium">Amount (₦)</label><input type="number" id="pay-amount" min="1" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Method</label><select id="pay-method" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Bank Transfer</option><option>Cash</option><option>Card</option><option>POS</option><option>Mobile Money</option><option>Cheque</option><option>Other</option></select></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('payment-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="savePayment()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Payment</button></div></div></div>
 
 <!-- RECEIPT MODAL -->
 <div class="modal-overlay" id="receipt-modal">
@@ -560,7 +560,7 @@
 
 <div class="modal-overlay" id="visa-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">New Visa Application</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div class="sm:col-span-2"><label class="text-xs font-medium">Customer</label><select id="visa-customer" class="w-full recessed-input rounded px-3 py-2 text-sm"></select></div><div><label class="text-xs font-medium">Passport No.</label><input type="text" id="visa-passport" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Status</label><select id="visa-status" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Not Started</option><option>Documents Pending</option><option>Submitted</option><option>Approved</option><option>Rejected</option></select></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('visa-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveVisa()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Application</button></div></div></div>
 <div class="modal-overlay" id="staff-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">Add Staff</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div><label class="text-xs font-medium">Full Name</label><input type="text" id="st-name" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Phone</label><input type="text" id="st-phone" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Role</label><select id="st-role" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Admin</option><option>Visa</option><option>Operations</option><option>Finance</option></select></div><div><label class="text-xs font-medium">Branch</label><input type="text" id="st-branch" class="w-full recessed-input rounded px-3 py-2 text-sm" value="Kano"></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('staff-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveStaff()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Staff</button></div></div></div>
-<div class="modal-overlay" id="expense-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">Add Expense</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div><label class="text-xs font-medium">Category</label><select id="ex-cat" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Office</option><option>Travel</option><option>Marketing</option><option>Utilities</option></select></div><div><label class="text-xs font-medium">Amount (₦)</label><input type="number" id="ex-amount" min="1" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div class="sm:col-span-2"><label class="text-xs font-medium">Description</label><input type="text" id="ex-desc" class="w-full recessed-input rounded px-3 py-2 text-sm"></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('expense-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveExpense()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Expense</button></div></div></div>
+<div class="modal-overlay" id="expense-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">Add Expense</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div><label class="text-xs font-medium">Category</label><select id="ex-cat" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Office</option><option>Transport</option><option>Visa Fee</option><option>Hotel Deposit</option><option>Hotel Balance</option><option>Air Ticket</option><option>Bus Ticket</option><option>Food</option><option>Staff Cost</option><option>Other</option></select></div><div><label class="text-xs font-medium">Amount (₦)</label><input type="number" id="ex-amount" min="1" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div class="sm:col-span-2"><label class="text-xs font-medium">Description</label><input type="text" id="ex-desc" class="w-full recessed-input rounded px-3 py-2 text-sm"></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('expense-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveExpense()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Expense</button></div></div></div>
 <div class="modal-overlay" id="refund-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">New Refund Request</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div class="sm:col-span-2"><label class="text-xs font-medium">Customer</label><select id="rf-customer" class="w-full recessed-input rounded px-3 py-2 text-sm"></select></div><div><label class="text-xs font-medium">Amount (₦)</label><input type="number" id="rf-amount" min="1" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Reason</label><input type="text" id="rf-reason" class="w-full recessed-input rounded px-3 py-2 text-sm"></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('refund-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveRefund()" class="btn-primary px-4 py-2 rounded-lg text-sm">Submit Refund</button></div></div></div>
 <div class="modal-overlay" id="accom-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">Add Accommodation</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div class="sm:col-span-2"><label class="text-xs font-medium">Pilgrim (Optional)</label><select id="ac-customer" class="w-full recessed-input rounded px-3 py-2 text-sm"></select></div><div><label class="text-xs font-medium">Hotel Name</label><input type="text" id="ac-hotel" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Room Number</label><input type="text" id="ac-room" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Group</label><input type="text" id="ac-group" class="w-full recessed-input rounded px-3 py-2 text-sm" value="Batch A - Dec 2026"></div><div><label class="text-xs font-medium">Occupants</label><input type="number" id="ac-occ" min="1" class="w-full recessed-input rounded px-3 py-2 text-sm" value="2"></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('accom-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveAccom()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Allocation</button></div></div></div>
 <div class="modal-overlay" id="transport-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">Add Trip</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div><label class="text-xs font-medium">Route</label><input type="text" id="tr-route" class="w-full recessed-input rounded px-3 py-2 text-sm" placeholder="Kano to Jeddah"></div><div><label class="text-xs font-medium">Date</label><input type="date" id="tr-date" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Type</label><select id="tr-type" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Flight</option><option>Bus</option><option>Transfer</option></select></div><div><label class="text-xs font-medium">Status</label><select id="tr-status" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Scheduled</option><option>Departed</option><option>Arrived</option></select></div><div><label class="text-xs font-medium">Pilgrims</label><input type="number" id="tr-pilgrims" min="0" class="w-full recessed-input rounded px-3 py-2 text-sm" value="0"></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('transport-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveTransport()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Trip</button></div></div></div>
@@ -722,6 +722,14 @@
     let currentDrawerFilter = '';
     let currentDrawerType = 'group';
 
+    function reportDbError(actionLabel, error) {
+        if (!error) return false;
+        const msg = error.message || String(error);
+        console.warn(`Supabase ${actionLabel} warning:`, msg);
+        alert(`Could not ${actionLabel}: ${msg}`);
+        return true;
+    }
+
     function getIssuerLabel(recordedBy = '') {
         const cleaned = String(recordedBy || '').trim();
         if (cleaned) return cleaned;
@@ -810,16 +818,16 @@
             { name: 'QA Batch C - Mixed Status', code: 'QA-BATCH-C-2027', tier: 'Economy', startDate: '2027-02-10', endDate: '2027-02-24', capacity: 2, status: 'Open', pkgValue: 3800000, collected: 700000, outstanding: 3100000 }
         ],
         customers: [
-            { id: 'REG-0024', name: 'QA TEST - BATCH C - UNPAID', phone: '08030000024', branch: 'Kano', group: 'QA Batch C - Mixed Status', shortGroup: 'Group C', package: 'Economy', visaStatus: 'Pending', paid: 0, balance: 1900000, mode: 'Full Package', comment: '' },
-            { id: 'CUST-001', name: 'Ahmad Musa', phone: '08012345678', branch: 'Kano', group: 'Batch A - Dec 2026', shortGroup: 'Batch A', package: 'Standard', visaStatus: 'Approved', paid: 2500000, balance: 0, mode: 'Full Package', comment: '' },
-            { id: 'CUST-002', name: 'Fatima Bello', phone: '09098765432', branch: 'Kano', group: 'Batch A - Dec 2026', shortGroup: 'Batch A', package: 'Economy', visaStatus: 'Documents Pending', paid: 1000000, balance: 500000, mode: 'Visa Exclude', comment: 'Has valid visa' },
-            { id: 'CUST-003', name: 'Yusuf Ibrahim', phone: '07055551234', branch: 'Kano', group: 'Batch A - Dec 2026', shortGroup: 'Batch A', package: 'VIP', visaStatus: 'Submitted', paid: 3700000, balance: 3900000, mode: 'Full Package', comment: '' },
-            { id: 'CUST-004', name: 'Zainab Abubakar', phone: '08133334444', branch: 'Kano', group: 'QA Batch B - Mixed Status', shortGroup: 'Batch B', package: 'Standard', visaStatus: 'Not Started', paid: 1500000, balance: 1000000, mode: 'Visa Include', comment: '' },
-            { id: 'CUST-005', name: 'Aliyu Umar', phone: '08077778888', branch: 'Kano', group: 'QA Batch B - Mixed Status', shortGroup: 'Batch B', package: 'Economy', visaStatus: 'Rejected', paid: 800000, balance: 1700000, mode: 'Full Package', comment: '' },
-            { id: 'CUST-006', name: 'Hauwa Sani', phone: '08022223333', branch: 'Kano', group: 'QA Batch B - Mixed Status', shortGroup: 'Batch B', package: 'Standard', visaStatus: 'Approved', paid: 1000000, balance: 2000000, mode: 'Full Package', comment: '' },
-            { id: 'CUST-007', name: 'Ibrahim Danjuma', phone: '08044445555', branch: 'Kano', group: 'QA Batch C - Mixed Status', shortGroup: 'Group C', package: 'Economy', visaStatus: 'Submitted', paid: 700000, balance: 1200000, mode: 'Full Package', comment: '' },
-            { id: 'CUST-008', name: 'Amina Garba', phone: '08066667777', branch: 'Kano', group: 'Batch A - Dec 2026', shortGroup: 'Batch A', package: 'Standard', visaStatus: 'Approved', paid: 0, balance: 0, mode: 'Visa Exclude', comment: 'Has own visa' },
-            { id: 'CUST-009', name: 'Sadiq Lawal', phone: '08088889999', branch: 'Kano', group: 'Batch A - Dec 2026', shortGroup: 'Batch A', package: 'Standard', visaStatus: 'Pending', paid: 0, balance: 0, mode: 'Full Package', comment: '' }
+            { id: 'REG-0024', name: 'QA TEST - BATCH C - UNPAID', phone: '08030000024', branch: 'Kano', group: 'QA Batch C - Mixed Status', shortGroup: 'Group C', package: 'Economy', visaStatus: 'Pending', paid: 0, balance: 1900000, mode: 'Individual', comment: '' },
+            { id: 'CUST-001', name: 'Ahmad Musa', phone: '08012345678', branch: 'Kano', group: 'Batch A - Dec 2026', shortGroup: 'Batch A', package: 'Standard', visaStatus: 'Approved', paid: 2500000, balance: 0, mode: 'Individual', comment: '' },
+            { id: 'CUST-002', name: 'Fatima Bello', phone: '09098765432', branch: 'Kano', group: 'Batch A - Dec 2026', shortGroup: 'Batch A', package: 'Economy', visaStatus: 'Documents Pending', paid: 1000000, balance: 500000, mode: 'Individual', comment: 'Visa Exclude - Has valid visa' },
+            { id: 'CUST-003', name: 'Yusuf Ibrahim', phone: '07055551234', branch: 'Kano', group: 'Batch A - Dec 2026', shortGroup: 'Batch A', package: 'VIP', visaStatus: 'Submitted', paid: 3700000, balance: 3900000, mode: 'Individual', comment: '' },
+            { id: 'CUST-004', name: 'Zainab Abubakar', phone: '08133334444', branch: 'Kano', group: 'QA Batch B - Mixed Status', shortGroup: 'Batch B', package: 'Standard', visaStatus: 'Not Started', paid: 1500000, balance: 1000000, mode: 'Family', comment: '' },
+            { id: 'CUST-005', name: 'Aliyu Umar', phone: '08077778888', branch: 'Kano', group: 'QA Batch B - Mixed Status', shortGroup: 'Batch B', package: 'Economy', visaStatus: 'Rejected', paid: 800000, balance: 1700000, mode: 'Individual', comment: '' },
+            { id: 'CUST-006', name: 'Hauwa Sani', phone: '08022223333', branch: 'Kano', group: 'QA Batch B - Mixed Status', shortGroup: 'Batch B', package: 'Standard', visaStatus: 'Approved', paid: 1000000, balance: 2000000, mode: 'Group', comment: '' },
+            { id: 'CUST-007', name: 'Ibrahim Danjuma', phone: '08044445555', branch: 'Kano', group: 'QA Batch C - Mixed Status', shortGroup: 'Group C', package: 'Economy', visaStatus: 'Submitted', paid: 700000, balance: 1200000, mode: 'Individual', comment: '' },
+            { id: 'CUST-008', name: 'Amina Garba', phone: '08066667777', branch: 'Kano', group: 'Batch A - Dec 2026', shortGroup: 'Batch A', package: 'Standard', visaStatus: 'Approved', paid: 0, balance: 0, mode: 'Individual', comment: 'Visa Exclude - Has own visa' },
+            { id: 'CUST-009', name: 'Sadiq Lawal', phone: '08088889999', branch: 'Kano', group: 'Batch A - Dec 2026', shortGroup: 'Batch A', package: 'Standard', visaStatus: 'Pending', paid: 0, balance: 0, mode: 'Individual', comment: '' }
         ],
         payments: [
             { id: 'REC-001', customerId: 'CUST-001', amount: 2500000, date: '2026-12-01', method: 'Bank Transfer', recordedBy: 'Admin • Kano' },
@@ -946,7 +954,7 @@
                         visaStatus: String(c.status || 'Not Started'),
                         paid: Number(c.paid) || 0,
                         balance: Number(c.balance) || 0,
-                        mode: String(c.mode || 'Full Package'),
+                        mode: String(c.mode || 'Individual'),
                         comment: rawNotes
                     };
                 });
@@ -1039,7 +1047,11 @@
 
     function getVisibleCustomers() {
         return currentRole === 'Visa'
-            ? state.customers.filter(c => c.mode !== 'Visa Exclude')
+            ? state.customers.filter(c => {
+                const modeVal = String(c.mode || '').toLowerCase();
+                const commentVal = String(c.comment || '').toLowerCase();
+                return !modeVal.includes('visa exclude') && !commentVal.includes('visa exclude');
+            })
             : state.customers;
     }
 
@@ -1613,13 +1625,13 @@
                 .from(DB_MAP.packages.table)
                 .update(mapObjToRow(pkgData, DB_MAP.packages.cols))
                 .eq(DB_MAP.packages.cols.id, existing?.id ?? editId);
-            if (error) console.warn('Supabase package update warning:', error.message);
+            if (reportDbError('update package', error)) return;
             if (idx >= 0) {
                 state.packages[idx] = { ...existing, ...pkgData };
             }
         } else {
             const { error } = await supabaseClient.from(DB_MAP.packages.table).insert(mapObjToRow(pkgData, DB_MAP.packages.cols));
-            if (error) console.warn('Supabase package save warning:', error.message);
+            if (reportDbError('save package', error)) return;
             state.packages.push({ id: Date.now(), ...pkgData });
         }
 
@@ -1657,7 +1669,7 @@
         };
 
         const { error } = await supabaseClient.from(DB_MAP.groups.table).insert(mapObjToRow(grpObj, DB_MAP.groups.cols));
-        if (error) console.warn('Supabase group save warning:', error.message);
+        if (reportDbError('save group', error)) return;
 
         const existingIdx = state.groupMeta.findIndex(g => g.name === name);
         const metaItem = { ...grpObj, pkgValue: 0, collected: 0, outstanding: 0 };
@@ -1700,7 +1712,7 @@
             balance: Number(tierPrice) || 2500000
         };
         const { error } = await supabaseClient.from(DB_MAP.customers.table).insert(mapObjToRow(newCust, DB_MAP.customers.cols));
-        if (error) console.warn('Supabase registration save warning:', error.message);
+        if (reportDbError('save registration', error)) return;
         state.customers.unshift({ id: custCode, ...newCust });
         if(!state.groups.includes(newCust.group)) state.groups.push(newCust.group);
         document.getElementById('rm-name').value = '';
@@ -1720,7 +1732,7 @@
             name: document.getElementById('cm-name').value.trim() || 'Unnamed',
             phone: document.getElementById('cm-phone').value.trim() || '',
             passport: '',
-            mode: 'Full Package',
+            mode: 'Individual',
             status: 'Not Started',
             comment: '',
             branch: currentBranch || 'Kano',
@@ -1732,7 +1744,7 @@
             balance: Number(tierPrice) || 2500000
         };
         const { error } = await supabaseClient.from(DB_MAP.customers.table).insert(mapObjToRow(newCust, DB_MAP.customers.cols));
-        if (error) console.warn('Supabase customer save warning:', error.message);
+        if (reportDbError('save customer', error)) return;
         state.customers.unshift({ id: custCode, ...newCust });
         if(!state.groups.includes(newCust.group)) state.groups.push(newCust.group);
         document.getElementById('cm-name').value = '';
@@ -1770,14 +1782,15 @@
             notes: ''
         };
         const { error } = await supabaseClient.from(DB_MAP.payments.table).insert(mapObjToRow(paymentObj, DB_MAP.payments.cols));
-        if (error) console.warn('Supabase payment save warning:', error.message);
+        if (reportDbError('save payment', error)) return;
         state.payments.push(paymentObj);
         if(cust) {
             cust.paid = (Number(cust.paid) || 0) + amount;
             cust.balance = Math.max(0, (Number(cust.balance) || 0) - amount);
-            await supabaseClient.from(DB_MAP.customers.table)
+            const { error: custErr } = await supabaseClient.from(DB_MAP.customers.table)
                 .update(mapObjToRow({ paid: cust.paid, balance: cust.balance }, DB_MAP.customers.cols, ['paid', 'balance']))
                 .eq(DB_MAP.customers.cols.customerId, custId);
+            if (reportDbError('update customer balance', custErr)) return;
         }
         document.getElementById('pay-amount').value = '';
         renderAll(); closeModal('payment-modal');
@@ -1790,9 +1803,10 @@
             cust.visaStatus = document.getElementById('visa-status').value;
             const passInput = document.getElementById('visa-passport').value.trim();
             if (passInput) cust.passport = passInput;
-            await supabaseClient.from(DB_MAP.customers.table)
+            const { error } = await supabaseClient.from(DB_MAP.customers.table)
                 .update(mapObjToRow({ status: cust.visaStatus, passport: cust.passport }, DB_MAP.customers.cols, ['status', 'passport']))
                 .eq(DB_MAP.customers.cols.customerId, custId);
+            if (reportDbError('update visa application', error)) return;
         }
         document.getElementById('visa-passport').value = '';
         renderAll(); closeModal('visa-modal');
@@ -1808,7 +1822,7 @@
             status: 'Active'
         };
         const { error } = await supabaseClient.from(DB_MAP.staff.table).insert(mapObjToRow(staffObj, DB_MAP.staff.cols));
-        if (error) console.warn('Supabase staff save warning:', error.message);
+        if (reportDbError('save staff profile', error)) return;
         state.staff.push({ id: Date.now(), phone: document.getElementById('st-phone').value.trim() || '', ...staffObj });
         document.getElementById('st-name').value = '';
         document.getElementById('st-phone').value = '';
@@ -1831,7 +1845,7 @@
             notes: ''
         };
         const { error } = await supabaseClient.from(DB_MAP.accommodation.table).insert(mapObjToRow(accomObj, DB_MAP.accommodation.cols));
-        if (error) console.warn('Supabase accommodation save warning:', error.message);
+        if (reportDbError('save accommodation', error)) return;
         state.accommodation.push({ id: Date.now(), hotel: accomObj.hotel, room: accomObj.room, group: grp, occupants: accomObj.occupants });
         document.getElementById('ac-hotel').value = '';
         document.getElementById('ac-room').value = '';
@@ -1859,7 +1873,7 @@
             notes: ''
         };
         const { error } = await supabaseClient.from(DB_MAP.expenses.table).insert(mapObjToRow(expObj, DB_MAP.expenses.cols));
-        if (error) console.warn('Supabase expense save warning:', error.message);
+        if (reportDbError('save expense', error)) return;
         state.expenses.push({ id: Date.now(), ...expObj });
         document.getElementById('ex-amount').value = '';
         document.getElementById('ex-desc').value = '';
@@ -1875,7 +1889,7 @@
             pilgrims: Math.max(0, Number(document.getElementById('tr-pilgrims')?.value) || 0)
         };
         const { error } = await supabaseClient.from(DB_MAP.transport.table).insert(mapObjToRow(trObj, DB_MAP.transport.cols));
-        if (error) console.warn('Supabase transport save warning:', error.message);
+        if (reportDbError('save transport trip', error)) return;
         state.transport.push({ id: Date.now(), ...trObj });
         document.getElementById('tr-route').value = '';
         if (document.getElementById('tr-pilgrims')) document.getElementById('tr-pilgrims').value = '0';
@@ -1905,7 +1919,7 @@
             notes: ''
         };
         const { error } = await supabaseClient.from(DB_MAP.refunds.table).insert(mapObjToRow(rfObj, DB_MAP.refunds.cols));
-        if (error) console.warn('Supabase refund save warning:', error.message);
+        if (reportDbError('submit refund', error)) return;
         state.refunds.push({ id: Date.now(), ...rfObj });
         document.getElementById('rf-amount').value = '';
         document.getElementById('rf-reason').value = '';
@@ -1917,9 +1931,10 @@
         const cust = state.customers.find(c => c.id === custId);
         if(cust) {
             cust.visaStatus = statuses[(statuses.indexOf(cust.visaStatus) + 1) % statuses.length];
-            await supabaseClient.from(DB_MAP.customers.table)
+            const { error } = await supabaseClient.from(DB_MAP.customers.table)
                 .update(mapObjToRow({ status: cust.visaStatus }, DB_MAP.customers.cols, ['status']))
                 .eq(DB_MAP.customers.cols.customerId, custId);
+            if (reportDbError('update visa status', error)) return;
             renderAll();
         }
     }
@@ -1928,9 +1943,10 @@
         const ref = state.refunds.find(r => r.id === id);
         if(ref) {
             ref.status = 'Approved';
-            await supabaseClient.from(DB_MAP.refunds.table)
+            const { error } = await supabaseClient.from(DB_MAP.refunds.table)
                 .update(mapObjToRow({ status: 'Approved' }, DB_MAP.refunds.cols, ['status']))
                 .eq(DB_MAP.refunds.cols.id, id);
+            if (reportDbError('approve refund', error)) return;
             renderRefunds();
         }
     }
