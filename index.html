@@ -1,580 +1,61 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RAMCO Global Travel • DAGASH SOLUTIONS</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #F7F5F0;
-            background-image:
-                radial-gradient(circle at 12% 8%, rgba(184, 97, 64, 0.06), transparent 45%),
-                radial-gradient(circle at 88% 4%, rgba(45, 27, 17, 0.04), transparent 40%);
-            color: #2d1b11;
-        }
-        .sidebar-bg {
-            background: linear-gradient(180deg, #C76D4B 0%, #B86140 52%, #8F4326 100%);
-            box-shadow:
-                inset 0 1px 0 rgba(255, 255, 255, 0.25),
-                inset -1px 0 0 rgba(45, 27, 17, 0.25),
-                4px 0 14px rgba(45, 27, 17, 0.14);
-        }
-        .btn-primary {
-            background: linear-gradient(180deg, #CF7653 0%, #B86140 55%, #934629 100%);
-            color: white;
-            border: 1px solid #7E391F;
-            box-shadow:
-                inset 0 1px 0 rgba(255, 255, 255, 0.35),
-                0 2px 4px rgba(45, 27, 17, 0.22);
-            transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
-        }
-        .btn-primary:hover {
-            filter: brightness(1.04);
-            box-shadow:
-                inset 0 1px 0 rgba(255, 255, 255, 0.42),
-                0 3px 6px rgba(45, 27, 17, 0.26);
-        }
-        .btn-primary:active {
-            transform: translateY(1px);
-            background: linear-gradient(180deg, #934629 0%, #B86140 100%);
-            box-shadow: inset 0 2px 5px rgba(45, 27, 17, 0.35);
-        }
-        .btn-outline {
-            border: 1px solid #CBBBA9;
-            color: #2d1b11;
-            background: linear-gradient(180deg, #FFFFFF 0%, #F3ECE3 100%);
-            box-shadow:
-                inset 0 1px 0 rgba(255, 255, 255, 0.85),
-                0 1px 3px rgba(45, 27, 17, 0.08);
-            transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
-        }
-        .btn-outline:hover {
-            background: linear-gradient(180deg, #FFFFFF 0%, #EAE0D4 100%);
-        }
-        .btn-outline:active {
-            transform: translateY(1px);
-            box-shadow: inset 0 2px 4px rgba(45, 27, 17, 0.15);
-        }
-        .card {
-            background: linear-gradient(180deg, #FFFFFF 0%, #FAF7F2 100%);
-            border-radius: 16px;
-            border: 1px solid #E3D8CC;
-            box-shadow:
-                inset 0 1px 0 rgba(255, 255, 255, 0.92),
-                inset 0 -1px 0 rgba(184, 97, 64, 0.07),
-                0 4px 10px rgba(45, 27, 17, 0.06),
-                0 1px 2px rgba(45, 27, 17, 0.04);
-        }
-        .group-card {
-            background: linear-gradient(180deg, #FFFFFF 0%, #FAF7F2 100%);
-            border-radius: 18px;
-            border: 1px solid #E3D8CC;
-            box-shadow:
-                inset 0 1px 0 rgba(255, 255, 255, 0.95),
-                0 5px 14px rgba(45, 27, 17, 0.07);
-            transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
-        }
-        .group-card:hover {
-            transform: translateY(-1px);
-            border-color: #C76D4B;
-            box-shadow:
-                inset 0 1px 0 rgba(255, 255, 255, 0.95),
-                0 8px 18px rgba(45, 27, 17, 0.11);
-        }
-        .recessed-input {
-            background: linear-gradient(180deg, #EFE9E1 0%, #FAF7F2 100%);
-            border: 1px solid #CFC0B2;
-            box-shadow:
-                inset 0 2px 4px rgba(45, 27, 17, 0.1),
-                0 1px 0 rgba(255, 255, 255, 0.85);
-        }
-        .badge {
-            padding: 4px 10px;
-            border-radius: 99px;
-            font-size: 11px;
-            font-weight: 700;
-            display: inline-block;
-            white-space: nowrap;
-            border: 1px solid rgba(0, 0, 0, 0.08);
-            box-shadow:
-                inset 0 1px 0 rgba(255, 255, 255, 0.65),
-                0 1px 2px rgba(0, 0, 0, 0.07);
-        }
-        .badge-green { background: linear-gradient(180deg, #E8FBF2 0%, #CFF4E3 100%); color: #03543f; }
-        .badge-yellow { background: linear-gradient(180deg, #FFF8DC 0%, #FDEAA8 100%); color: #92400e; }
-        .badge-red { background: linear-gradient(180deg, #FFF0F0 0%, #FBD5D5 100%); color: #9b1c1c; }
-        .badge-gray { background: linear-gradient(180deg, #F9FAFB 0%, #E5E7EB 100%); color: #374151; }
-        .badge-blue { background: linear-gradient(180deg, #EEF8FF 0%, #D4ECFD 100%); color: #0369a1; }
-        .sidebar-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 35; display: none; }
-        .sidebar-backdrop.open { display: block; }
-        .drawer-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 40; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
-        .drawer-overlay.open { opacity: 1; pointer-events: auto; }
-        .drawer {
-            position: fixed;
-            top: 0;
-            right: -100%;
-            width: 100%;
-            max-width: 680px;
-            height: 100%;
-            background: linear-gradient(180deg, #FFFFFF 0%, #FAF7F2 100%);
-            z-index: 50;
-            transition: right 0.3s ease-in-out;
-            box-shadow: -6px 0 18px rgba(45, 27, 17, 0.16);
-            display: flex;
-            flex-direction: column;
-        }
-        .drawer.open { right: 0; }
-        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 60; display: none; align-items: center; justify-content: center; padding: 16px; }
-        .modal-overlay.open { display: flex; }
-        .modal-content {
-            background: linear-gradient(180deg, #FFFFFF 0%, #FAF7F2 100%);
-            border-radius: 14px;
-            border: 1px solid #DFD4C8;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 14px 30px rgba(45, 27, 17, 0.24);
-            width: 100%;
-            max-width: 600px;
-            max-height: 90vh;
-            overflow-y: auto;
-        }
-        .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-        table { min-width: 560px; }
-        table th {
-            text-align: left;
-            font-weight: 700;
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: #6F5D4F;
-            padding: 10px 12px;
-            background: linear-gradient(180deg, #FBF8F3 0%, #F1EAE0 100%);
-            border-bottom: 1px solid #DFD4C8;
-            white-space: nowrap;
-        }
-        table td { padding: 10px 12px; font-size: 13px; border-bottom: 1px solid #EDE6DC; }
-        @media (min-width: 768px) {
-            table th, table td { padding: 12px 16px; }
-        }
-        table tbody tr:hover { background-color: rgba(184, 97, 64, 0.05); }
-        .nav-link {
-            color: #2d1b11;
-            background: rgba(66, 33, 18, 0.16);
-            border: 1px solid rgba(45, 27, 17, 0.12);
-            border-radius: 10px;
-            margin-bottom: 6px;
-            font-weight: 500;
-            transition: all 0.15s ease;
-        }
-        .nav-link:hover:not(.active) {
-            background-color: rgba(255, 255, 255, 0.22);
-            color: #1f1612;
-        }
-        .nav-link.active {
-            background: linear-gradient(180deg, #FFFFFF 0%, #F4EEE6 100%);
-            color: #2d1b11;
-            font-weight: 700;
-            border-color: rgba(255, 255, 255, 0.85);
-            box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 6px rgba(45, 27, 17, 0.2);
-        }
-        .logo-box {
-            background: linear-gradient(180deg, #FFFFFF 0%, #F6F1EA 100%);
-            padding: 8px 12px;
-            border-radius: 6px;
-            border: 1px solid rgba(45, 27, 17, 0.14);
-            box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 5px rgba(45, 27, 17, 0.16);
-            display: inline-block;
-        }
-        @media print {
-            body * { visibility: hidden; }
-            #receipt-print-area, #receipt-print-area * { visibility: visible; }
-            #receipt-print-area {
-                position: fixed;
-                left: 0;
-                top: 0;
-                width: 100%;
-                background: #fff !important;
-                box-shadow: none !important;
-                border: none !important;
-            }
-        }
-    </style>
-</head>
-<body class="min-h-screen md:h-screen md:overflow-hidden flex flex-col md:flex-row">
-
-<!-- ==================== LOGIN SCREEN ==================== -->
-<div id="login-screen" class="fixed inset-0 z-[100] flex items-center justify-center bg-[#F7F6F2] px-4 overflow-y-auto py-8">
-    <div class="bg-white rounded-2xl border border-[#ECE7E1] px-6 py-9 sm:px-9 sm:py-10 w-full max-w-[420px] shadow-[0_12px_32px_rgba(45,27,17,0.06)]">
-        <div class="text-center mb-7">
-            <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto mb-4 border-[1.5px] border-[#D8A88E] p-2.5 shadow-[0_2px_8px_rgba(45,27,17,0.05)]">
-                <img src="logo.png" alt="RAMCO Global Travel" class="w-full h-full object-contain"
-                     onerror="this.outerHTML='<div class=\'text-center leading-tight\'><div class=\'text-sm font-extrabold tracking-tight text-[#2d1b11]\'>RAMCO</div><div class=\'text-[8px] font-semibold tracking-wider text-[#8C7A6B] uppercase\'>Global Travel Ltd</div></div>'">
-            </div>
-            <h1 class="text-xl sm:text-[22px] font-bold text-[#141414] tracking-tight">RAMCO Global Travel Ltd</h1>
-            <p class="text-[13px] text-[#78716C] mt-1">Internal Staff Portal Sign In</p>
-        </div>
-
-        <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
-            <div>
-                <label for="login-email" class="block text-xs font-medium text-[#1F1A17] mb-1.5">Work Email</label>
-                <input
-                    type="email"
-                    id="login-email"
-                    placeholder="staff@ramcoglobal.com"
-                    required
-                    class="w-full px-3.5 py-2.5 bg-white border border-[#E2DDD5] rounded-lg text-sm text-[#1F1A17] placeholder-[#A8A29E] focus:outline-none focus:border-[#C27856] focus:ring-2 focus:ring-[#C27856]/15 transition"
-                >
-            </div>
-
-            <div>
-                <label for="login-password" class="block text-xs font-medium text-[#1F1A17] mb-1.5">Password</label>
-                <input
-                    type="password"
-                    id="login-password"
-                    placeholder="Enter your password"
-                    required
-                    class="w-full px-3.5 py-2.5 bg-white border border-[#E2DDD5] rounded-lg text-sm text-[#1F1A17] placeholder-[#A8A29E] focus:outline-none focus:border-[#C27856] focus:ring-2 focus:ring-[#C27856]/15 transition"
-                >
-            </div>
-
-            <div id="login-error" class="hidden rounded-lg bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs font-medium text-red-700"></div>
-
-            <div class="pt-1">
-                <button
-                    type="submit"
-                    id="login-btn"
-                    class="w-full py-2.5 rounded-lg text-sm font-semibold text-white bg-gradient-to-b from-[#CF7D5B] to-[#B56343] hover:from-[#C77250] hover:to-[#A75738] active:translate-y-[0.5px] shadow-[0_3px_8px_rgba(181,99,67,0.28)] transition cursor-pointer"
-                >
-                    Login
-                </button>
-            </div>
-        </form>
-    </div>
-</div>
-
-<!-- MOBILE SIDEBAR BACKDROP -->
-<div id="sidebar-backdrop" class="sidebar-backdrop md:hidden" onclick="closeSidebar()"></div>
-
-<!-- ==================== SIDEBAR ==================== -->
-<aside id="sidebar" class="fixed md:static inset-y-0 left-0 w-64 sidebar-bg text-white flex flex-col h-full shrink-0 z-40 transform -translate-x-full md:translate-x-0 transition-transform duration-200 ease-out">
-    <div class="px-4 md:px-5 pt-5 pb-4 border-b border-white/15">
-        <div class="flex items-start justify-between gap-2">
-            <div class="w-full">
-                <div class="logo-box w-full flex justify-center py-2.5 mb-2.5">
-                    <img src="logo.png" alt="RAMCO Global Travel" class="h-10 md:h-11 object-contain" onerror="this.outerHTML='<div class=\'text-center leading-tight\'><div class=\'text-sm font-extrabold text-[#2d1b11] tracking-wide\'>RAMCO</div><div class=\'text-[8px] font-semibold tracking-wider text-[#8C7A6B] uppercase\'>Global Travel Ltd</div></div>'">
-                </div>
-                <div class="text-sm font-bold text-white leading-tight">RAMCO Global Travel</div>
-                <div class="text-[10px] uppercase tracking-widest font-semibold text-white/80 mt-0.5">DAGASH SOLUTIONS</div>
-            </div>
-            <button onclick="closeSidebar()" aria-label="Close menu" class="md:hidden w-8 h-8 rounded-lg hover:bg-white/10 flex items-center justify-center text-white shrink-0">
-                <i class="fa-solid fa-times"></i>
-            </button>
-        </div>
-    </div>
-    <div class="px-4 md:px-5 py-2.5 border-b border-white/15 flex items-center justify-between bg-black/10">
-        <div class="text-xs text-white/85">Role: <span id="current-role" class="text-white font-bold">Admin • Kano</span></div>
-        <button onclick="logout()" aria-label="Logout" title="Logout" class="text-xs text-white/85 hover:text-white font-medium"><i class="fa-solid fa-right-from-bracket"></i></button>
-    </div>
-    <nav class="flex-1 overflow-y-auto py-3 px-3 text-sm">
-        <a href="#" onclick="showPage('dashboard', this)" class="nav-link active flex items-center px-3.5 py-2.5"><i class="fa-solid fa-table-cells-large w-5 mr-3"></i> Dashboard</a>
-        <a href="#" onclick="showPage('pricing', this)" class="nav-link flex items-center px-3.5 py-2.5"><i class="fa-solid fa-cube w-5 mr-3"></i> Package Pricing</a>
-        <a href="#" onclick="showPage('registrations', this)" class="nav-link flex items-center px-3.5 py-2.5"><i class="fa-solid fa-clipboard-list w-5 mr-3"></i> Registrations</a>
-        <a href="#" onclick="showPage('customers', this)" class="nav-link flex items-center px-3.5 py-2.5"><i class="fa-solid fa-users w-5 mr-3"></i> Customers</a>
-        <a href="#" onclick="showPage('payments', this)" class="nav-link flex items-center px-3.5 py-2.5"><i class="fa-solid fa-wallet w-5 mr-3"></i> Payments</a>
-        <a href="#" onclick="showPage('visa', this)" class="nav-link flex items-center px-3.5 py-2.5"><i class="fa-solid fa-passport w-5 mr-3"></i> Visa Applications</a>
-        <a href="#" onclick="showPage('groups', this)" class="nav-link flex items-center px-3.5 py-2.5"><i class="fa-solid fa-plane-departure w-5 mr-3"></i> Travel Groups</a>
-        <a href="#" onclick="showPage('staff', this)" class="nav-link flex items-center px-3.5 py-2.5"><i class="fa-solid fa-user-check w-5 mr-3"></i> Staff</a>
-        <a href="#" onclick="showPage('accommodation', this)" class="nav-link flex items-center px-3.5 py-2.5"><i class="fa-solid fa-hotel w-5 mr-3"></i> Accommodation</a>
-        <a href="#" onclick="showPage('expenses', this)" class="nav-link flex items-center px-3.5 py-2.5"><i class="fa-solid fa-receipt w-5 mr-3"></i> Expenses</a>
-        <a href="#" onclick="showPage('transport', this)" class="nav-link flex items-center px-3.5 py-2.5"><i class="fa-solid fa-bus w-5 mr-3"></i> Transportation</a>
-        <a href="#" onclick="showPage('refunds', this)" class="nav-link flex items-center px-3.5 py-2.5"><i class="fa-solid fa-rotate-left w-5 mr-3"></i> Refunds</a>
-        <a href="#" onclick="showPage('reports', this)" class="nav-link flex items-center px-3.5 py-2.5"><i class="fa-solid fa-chart-line w-5 mr-3"></i> Custom Reports</a>
-    </nav>
-</aside>
-
-<!-- ==================== MAIN CONTENT ==================== -->
-<main class="flex-1 flex flex-col min-h-screen md:h-full md:overflow-hidden relative">
-    <header class="min-h-16 bg-gradient-to-b from-white to-[#FAF7F2] border-b border-[#DFD4C8] shadow-sm flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 py-3 shrink-0">
-        <div class="flex items-center gap-2.5 min-w-0">
-            <button onclick="openSidebar()" aria-label="Open navigation menu" class="md:hidden w-9 h-9 rounded-lg btn-outline flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-bars"></i>
-            </button>
-            <div class="flex flex-wrap items-center gap-2 min-w-0">
-                <h1 id="page-title" class="text-lg sm:text-xl font-bold text-gray-900 truncate">Operations Overview</h1>
-                <span class="text-[11px] bg-[#F7F5F0] text-[#8C7A6B] px-2.5 py-0.5 rounded-full font-medium border border-[#DFD4C8] shadow-inner">RAMCO GLOBAL TRAVEL • Kano Branch</span>
-            </div>
-        </div>
-        <div class="flex flex-wrap items-center gap-2 sm:gap-3 w-full sm:w-auto justify-end">
-            <div class="relative flex-1 sm:flex-initial">
-                <input type="text" id="global-search" oninput="handleGlobalSearch()" placeholder="Search name or phone..." class="w-full sm:w-56 lg:w-64 pl-10 pr-3 py-1.5 sm:py-2 rounded-full text-sm focus:outline-none focus:border-[#B86140] recessed-input">
-                <button aria-label="Search" onclick="handleGlobalSearch(true)" class="btn-primary absolute left-1 top-1 w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center">
-                    <i class="fa-solid fa-search text-xs"></i>
-                </button>
-            </div>
-            <button onclick="loadFromSupabase()" class="btn-outline px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs sm:text-sm font-medium">Refresh Data</button>
-            <button onclick="logout()" class="btn-primary px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs sm:text-sm font-medium">Logout</button>
-        </div>
-    </header>
-
-    <div class="flex-1 md:overflow-y-auto p-4 sm:p-6 lg:p-8" id="workspace">
-
-        <!-- DASHBOARD -->
-        <div id="page-dashboard" class="page-view space-y-6">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="card p-5">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-[11px] text-[#7A6A5E] font-bold uppercase tracking-wider">Active Groups</span>
-                        <span class="w-7 h-7 rounded-full bg-[#FAF2EC] border border-[#E6D3C4] flex items-center justify-center text-[#B86140] text-xs"><i class="fa-solid fa-users"></i></span>
-                    </div>
-                    <div id="kpi-groups-count" class="text-2xl sm:text-3xl font-extrabold text-[#1f1612]">5</div>
-                    <div id="kpi-groups-sub" class="text-xs text-[#8C7A6B] mt-1.5">10 / 70 pilgrims enrolled</div>
-                </div>
-
-                <div class="card p-5">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-[11px] text-[#7A6A5E] font-bold uppercase tracking-wider">Total Package Value</span>
-                        <span class="w-7 h-7 rounded-full bg-[#FAF2EC] border border-[#E6D3C4] flex items-center justify-center text-[#B86140] text-xs"><i class="fa-solid fa-arrow-trend-up"></i></span>
-                    </div>
-                    <div id="kpi-total-value" class="text-2xl sm:text-3xl font-extrabold text-[#1f1612]">₦23,400,000</div>
-                    <div id="kpi-total-sub" class="text-xs text-[#8C7A6B] mt-1.5">Discounts: ₦0</div>
-                </div>
-
-                <div class="card p-5">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-[11px] text-[#7A6A5E] font-bold uppercase tracking-wider">Total Collected</span>
-                        <span class="w-7 h-7 rounded-full bg-[#E8FBF2] border border-[#BCEBD4] flex items-center justify-center text-[#16A34A] text-xs"><i class="fa-regular fa-circle-check"></i></span>
-                    </div>
-                    <div id="kpi-collected" class="text-2xl sm:text-3xl font-extrabold text-[#16A34A]">₦11,200,000</div>
-                    <div id="kpi-collected-sub" class="text-xs text-[#8C7A6B] mt-1.5">48% collection rate</div>
-                </div>
-
-                <div class="card p-5">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-[11px] text-[#7A6A5E] font-bold uppercase tracking-wider">Outstanding Balance</span>
-                        <span class="w-7 h-7 rounded-full bg-[#FAF2EC] border border-[#E6D3C4] flex items-center justify-center text-[#B86140] text-xs"><i class="fa-solid fa-circle-exclamation"></i></span>
-                    </div>
-                    <div id="kpi-outstanding" class="text-2xl sm:text-3xl font-extrabold text-[#B86140]">₦12,200,000</div>
-                    <div id="kpi-outstanding-sub" class="text-xs text-[#8C7A6B] mt-1.5">60 seats still available</div>
-                </div>
-            </div>
-
-            <div class="card p-5">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
-                    <div class="text-xs font-extrabold uppercase tracking-wider text-[#2d1b11]">Quick Actions</div>
-                    <div class="text-xs text-[#8C7A6B]">Open the operational modules to add customers, travel bookings and payments.</div>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <button onclick="openModal('reg-modal')" class="btn-outline px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-2.5 text-left">
-                        <i class="fa-regular fa-calendar-plus text-[#B86140]"></i>
-                        <span>Create booking</span>
-                    </button>
-                    <button onclick="openModal('customer-modal')" class="btn-outline px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-2.5 text-left">
-                        <i class="fa-solid fa-user-plus text-[#B86140]"></i>
-                        <span>Add customer</span>
-                    </button>
-                    <button onclick="openModal('payment-modal')" class="btn-outline px-4 py-3 rounded-xl text-sm font-semibold flex items-center gap-2.5 text-left">
-                        <i class="fa-solid fa-file-invoice-dollar text-[#B86140]"></i>
-                        <span>Record payment</span>
-                    </button>
-                </div>
-            </div>
-
-            <div class="space-y-4">
-                <div class="flex items-center justify-between">
-                    <h2 class="text-lg sm:text-xl font-extrabold text-[#1f1612]">Group Occupancy &amp; Financials</h2>
-                    <span id="dashboard-group-count-pill" class="badge badge-yellow">5 groups</span>
-                </div>
-                <div id="dashboard-group-cards" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
-            </div>
-
-            <div class="space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h2 class="text-lg sm:text-xl font-extrabold text-[#1f1612]">Recent Pilgrim Financials</h2>
-                    <span class="text-xs text-[#8C7A6B]">Latest 20 registrations ordered by date</span>
-                </div>
-                <div class="card overflow-hidden">
-                    <div class="table-wrap">
-                        <table class="w-full">
-                            <thead>
-                                <tr>
-                                    <th>Pilgrim</th>
-                                    <th>Group / Pkg</th>
-                                    <th>Price</th>
-                                    <th>Paid</th>
-                                    <th>Balance</th>
-                                    <th>Payment</th>
-                                    <th>Visa</th>
-                                </tr>
-                            </thead>
-                            <tbody id="dashboard-recent-body"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- PACKAGE PRICING -->
-        <div id="page-pricing" class="page-view hidden">
-            <div class="flex flex-wrap justify-between items-center gap-3 mb-6"><p class="text-sm text-[#8C7A6B]">Manage package pricing tiers.</p><button onclick="openNewPricingModal()" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium"><i class="fa-solid fa-plus mr-2"></i>New Package</button></div>
-            <div class="card overflow-hidden"><div class="table-wrap"><table class="w-full"><thead><tr><th>Package Name</th><th>Economy</th><th>Standard</th><th>VIP</th><th>Visa Price</th><th>Flight</th><th>Actions</th></tr></thead><tbody id="pricing-body"></tbody></table></div></div>
-        </div>
-
-        <!-- REGISTRATIONS -->
-        <div id="page-registrations" class="page-view hidden">
-            <div class="flex flex-wrap justify-between items-center gap-3 mb-6"><p class="text-sm text-[#8C7A6B]">All pilgrim registrations.</p><button onclick="openModal('reg-modal')" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium"><i class="fa-solid fa-plus mr-2"></i>New Registration</button></div>
-            <div class="card overflow-hidden"><div class="table-wrap"><table class="w-full"><thead><tr><th>Customer ID</th><th>Name</th><th>Group</th><th>Package</th><th>Mode</th><th>Comment</th><th>Actions</th></tr></thead><tbody id="reg-body"></tbody></table></div></div>
-        </div>
-
-        <!-- CUSTOMERS -->
-        <div id="page-customers" class="page-view hidden">
-            <div class="flex flex-wrap justify-between items-center gap-3 mb-6"><p class="text-sm text-[#8C7A6B]">Customer directory.</p><button onclick="openModal('customer-modal')" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium"><i class="fa-solid fa-user-plus mr-2"></i>Add Customer</button></div>
-            <div class="card overflow-hidden"><div class="table-wrap"><table class="w-full"><thead><tr><th>Customer ID</th><th>Name</th><th>Phone</th><th>Group</th><th>Package</th><th>Visa Status</th><th>Payment</th><th>Balance</th><th>Actions</th></tr></thead><tbody id="customers-body"></tbody></table></div></div>
-        </div>
-
-        <!-- PAYMENTS -->
-        <div id="page-payments" class="page-view hidden">
-            <div class="flex flex-wrap justify-between items-center gap-3 mb-6"><p class="text-sm text-[#8C7A6B]">Payment records.</p><button onclick="openModal('payment-modal')" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium"><i class="fa-solid fa-plus mr-2"></i>Record Payment</button></div>
-            <div class="card overflow-hidden"><div class="table-wrap"><table class="w-full"><thead><tr><th>Receipt</th><th>Customer</th><th>Amount</th><th>Date</th><th>Method</th><th>Action</th></tr></thead><tbody id="payments-body"></tbody></table></div></div>
-        </div>
-
-        <!-- VISA -->
-        <div id="page-visa" class="page-view hidden">
-            <div class="flex flex-wrap justify-between items-center gap-3 mb-6"><p class="text-sm text-[#8C7A6B]">Visa processing queue. <span id="visa-role-note" class="text-xs text-[#B86140] font-medium"></span></p><button onclick="openModal('visa-modal')" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium"><i class="fa-solid fa-plus mr-2"></i>New Visa App</button></div>
-            <div class="card overflow-hidden"><div class="table-wrap"><table class="w-full"><thead><tr><th>ID</th><th>Customer</th><th>Group</th><th>Passport</th><th>Status</th><th>Actions</th></tr></thead><tbody id="visa-body"></tbody></table></div></div>
-        </div>
-
-        <!-- GROUPS -->
-        <div id="page-groups" class="page-view hidden">
-            <div class="flex flex-wrap justify-between items-center gap-3 mb-6"><p class="text-sm text-[#8C7A6B]">Travel groups and batches.</p><button onclick="openModal('group-modal')" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium"><i class="fa-solid fa-plus mr-2"></i>New Group</button></div>
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4" id="groups-grid"></div>
-        </div>
-
-        <!-- STAFF -->
-        <div id="page-staff" class="page-view hidden">
-            <div class="flex flex-wrap justify-between items-center gap-3 mb-6"><p class="text-sm text-[#8C7A6B]">Staff directory.</p><button onclick="openModal('staff-modal')" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium"><i class="fa-solid fa-plus mr-2"></i>Add Staff</button></div>
-            <div class="flex gap-2 mb-4"><select id="staff-filter" onchange="renderStaff()" class="recessed-input rounded-lg px-3 py-2 text-sm"><option value="All">All Roles</option><option>Admin</option><option>Visa</option><option>Operations</option><option>Finance</option></select></div>
-            <div class="card overflow-hidden"><div class="table-wrap"><table class="w-full"><thead><tr><th>Name</th><th>Role</th><th>Branch</th><th>Phone</th></tr></thead><tbody id="staff-body"></tbody></table></div></div>
-        </div>
-
-        <!-- ACCOMMODATION -->
-        <div id="page-accommodation" class="page-view hidden">
-            <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
-                <div class="flex flex-wrap items-center gap-2">
-                    <p class="text-sm text-[#8C7A6B]">Hotel and room allocations.</p>
-                    <span class="badge badge-blue"><i class="fa-regular fa-file-lines mr-1"></i>Google Doc Sync Coming Soon</span>
-                </div>
-                <button onclick="openModal('accom-modal')" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium"><i class="fa-solid fa-plus mr-2"></i>Add Allocation</button>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="accom-grid"></div>
-        </div>
-
-        <!-- EXPENSES -->
-        <div id="page-expenses" class="page-view hidden">
-            <div class="flex flex-wrap justify-between items-center gap-3 mb-6"><p class="text-sm text-[#8C7A6B]">Operational expenses.</p><button onclick="openModal('expense-modal')" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium"><i class="fa-solid fa-plus mr-2"></i>Add Expense</button></div>
-            <div class="card p-5 mb-6 flex items-center justify-between"><div class="text-sm font-medium">Total Spend</div><div class="text-xl font-bold text-[#B86140]" id="expense-total">₦0</div></div>
-            <div class="card overflow-hidden"><div class="table-wrap"><table class="w-full"><thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th></tr></thead><tbody id="expenses-body"></tbody></table></div></div>
-        </div>
-
-        <!-- TRANSPORTATION -->
-        <div id="page-transport" class="page-view hidden">
-            <div class="flex flex-wrap justify-between items-center gap-3 mb-6"><p class="text-sm text-[#8C7A6B]">Flight, bus, and transfer manifests.</p><button onclick="openModal('transport-modal')" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium"><i class="fa-solid fa-plus mr-2"></i>Add Trip</button></div>
-            <div class="card overflow-hidden"><div class="table-wrap"><table class="w-full"><thead><tr><th>Route</th><th>Date</th><th>Type</th><th>Status</th><th>Pilgrims</th></tr></thead><tbody id="transport-body"></tbody></table></div></div>
-        </div>
-
-        <!-- REFUNDS -->
-        <div id="page-refunds" class="page-view hidden">
-            <div class="flex flex-wrap justify-between items-center gap-3 mb-6"><p class="text-sm text-[#8C7A6B]">Refund requests.</p><button onclick="openModal('refund-modal')" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium"><i class="fa-solid fa-plus mr-2"></i>New Refund</button></div>
-            <div class="card overflow-hidden"><div class="table-wrap"><table class="w-full"><thead><tr><th>Customer</th><th>Amount</th><th>Reason</th><th>Status</th><th>Actions</th></tr></thead><tbody id="refunds-body"></tbody></table></div></div>
-        </div>
-
-        <!-- REPORTS -->
-        <div id="page-reports" class="page-view hidden">
-            <div class="flex flex-wrap justify-between items-center gap-3 mb-6"><p class="text-sm text-[#8C7A6B]">Custom report generator.</p><button onclick="exportCSV()" class="btn-outline px-4 py-2 rounded-lg text-sm font-medium"><i class="fa-solid fa-file-csv mr-2"></i>Export CSV</button></div>
-            <div class="card p-5 mb-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div><label class="block text-xs text-[#8C7A6B] mb-1 font-medium">Group</label><select id="report-group" onchange="renderReports()" class="w-full recessed-input rounded-lg px-3 py-2 text-sm"><option value="All">All Groups</option></select></div>
-                <div><label class="block text-xs text-[#8C7A6B] mb-1 font-medium">Package</label><select id="report-package" onchange="renderReports()" class="w-full recessed-input rounded-lg px-3 py-2 text-sm"><option value="All">All Packages</option><option>Economy</option><option>Standard</option><option>VIP</option></select></div>
-                <div><label class="block text-xs text-[#8C7A6B] mb-1 font-medium">Visa Status</label><select id="report-visa" onchange="renderReports()" class="w-full recessed-input rounded-lg px-3 py-2 text-sm"><option value="All">All Statuses</option><option>Not Started</option><option>Documents Pending</option><option>Submitted</option><option>Approved</option><option>Rejected</option></select></div>
-            </div>
-            <div class="card overflow-hidden"><div class="table-wrap"><table class="w-full"><thead><tr><th>Customer</th><th>Group</th><th>Package</th><th>Visa Status</th><th>Payment</th><th>Balance</th></tr></thead><tbody id="reports-body"></tbody></table></div></div>
-        </div>
-
-    </div>
-</main>
-
-<!-- DRAWER -->
-<div class="drawer-overlay" id="drawer-overlay" onclick="closeDrawer()"></div>
-<div class="drawer" id="customer-drawer">
-    <div class="p-4 sm:p-6 border-b border-[#DFD4C8] flex justify-between items-center shrink-0 bg-gradient-to-b from-[#FAF7F2] to-[#F1EAE0]">
-        <div class="min-w-0 pr-2"><h2 class="text-base sm:text-lg font-bold text-[#B86140] truncate" id="drawer-title">Customer Directory</h2><p class="text-xs text-[#8C7A6B]" id="drawer-subtitle">0 Pilgrims</p></div>
-        <button onclick="closeDrawer()" aria-label="Close drawer" class="w-8 h-8 rounded-full btn-outline flex items-center justify-center shrink-0"><i class="fa-solid fa-times"></i></button>
-    </div>
-    <div class="p-3 sm:p-4 border-b border-[#DFD4C8] flex gap-2">
-        <input type="text" id="drawer-search" oninput="renderDrawer()" placeholder="Filter by Name or Phone..." class="w-full recessed-input rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#B86140]">
-        <button type="button" onclick="document.getElementById('drawer-search').value=''; renderDrawer();" class="btn-outline px-3 py-2 rounded-lg text-xs font-semibold">Clear</button>
-    </div>
-    <div class="flex-1 overflow-y-auto p-3 sm:p-4"><div class="table-wrap rounded-xl border border-[#DFD4C8]"><table class="w-full"><thead><tr><th>Customer ID</th><th>Name</th><th>Group</th><th>Package</th><th>Visa Status</th><th>Payment</th><th>Balance</th></tr></thead><tbody id="drawer-body"></tbody></table></div></div>
-</div>
-
-<!-- MODALS -->
-<div class="modal-overlay" id="pricing-modal"><div class="modal-content p-5 sm:p-6"><h3 id="pricing-modal-title" class="text-lg font-bold mb-4 text-[#B86140]">New Package</h3><input type="hidden" id="pm-edit-id"><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div class="sm:col-span-2"><label class="text-xs font-medium">Package Name</label><input type="text" id="pm-name" class="w-full recessed-input rounded px-3 py-2 text-sm focus:outline-none focus:border-[#B86140]"></div><div><label class="text-xs font-medium">Economy Price</label><input type="number" id="pm-eco" class="w-full recessed-input rounded px-3 py-2 text-sm focus:outline-none focus:border-[#B86140]"></div><div><label class="text-xs font-medium">Standard Price</label><input type="number" id="pm-std" class="w-full recessed-input rounded px-3 py-2 text-sm focus:outline-none focus:border-[#B86140]"></div><div><label class="text-xs font-medium">VIP Price</label><input type="number" id="pm-vip" class="w-full recessed-input rounded px-3 py-2 text-sm focus:outline-none focus:border-[#B86140]"></div><div><label class="text-xs font-medium">Visa Price</label><input type="number" id="pm-visa" class="w-full recessed-input rounded px-3 py-2 text-sm focus:outline-none focus:border-[#B86140]"></div><div><label class="text-xs font-medium">Flight Ticket Price</label><input type="number" id="pm-flight" class="w-full recessed-input rounded px-3 py-2 text-sm focus:outline-none focus:border-[#B86140]"></div><div class="flex flex-wrap items-center gap-4 sm:mt-2"><label class="flex items-center gap-2 text-sm"><input type="checkbox" id="pm-vinc"> Visa Included</label><label class="flex items-center gap-2 text-sm"><input type="checkbox" id="pm-finc"> Flight Included</label></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('pricing-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="savePricing()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Package</button></div></div></div>
-<div class="modal-overlay" id="group-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">New Travel Group</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div><label class="text-xs font-medium">Group Name</label><input type="text" id="gm-name" placeholder="Batch B - Jan 2027" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Trip Code</label><input type="text" id="gm-code" placeholder="RGT-JAN27-B" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Default Tier</label><select id="gm-tier" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Economy</option><option>Standard</option><option>VIP</option></select></div><div><label class="text-xs font-medium">Capacity (Seats)</label><input type="number" id="gm-capacity" value="20" min="1" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Departure Date</label><input type="date" id="gm-start" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Return Date</label><input type="date" id="gm-end" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Status</label><select id="gm-status" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Planning</option><option>Open</option><option>Closed</option></select></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('group-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveGroup()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Group</button></div></div></div>
-<div class="modal-overlay" id="reg-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">New Registration</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div><label class="text-xs font-medium">Customer Name</label><input type="text" id="rm-name" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Phone</label><input type="text" id="rm-phone" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Group</label><input type="text" id="rm-group" class="w-full recessed-input rounded px-3 py-2 text-sm" value="Batch A - Dec 2026"></div><div><label class="text-xs font-medium">Package</label><select id="rm-package" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Economy</option><option>Standard</option><option>VIP</option></select></div><div><label class="text-xs font-medium">Registration Type</label><select id="rm-mode" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Individual</option><option>Group</option><option>Family</option></select></div><div><label class="text-xs font-medium">Comment</label><input type="text" id="rm-comment" placeholder="e.g. Visa Exclude or already has visa" class="w-full recessed-input rounded px-3 py-2 text-sm"></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('reg-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveRegistration()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Registration</button></div></div></div>
-<div class="modal-overlay" id="customer-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">Add Customer</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div><label class="text-xs font-medium">Full Name</label><input type="text" id="cm-name" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Phone</label><input type="text" id="cm-phone" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Group</label><input type="text" id="cm-group" class="w-full recessed-input rounded px-3 py-2 text-sm" value="Batch A - Dec 2026"></div><div><label class="text-xs font-medium">Package</label><select id="cm-package" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Economy</option><option>Standard</option><option>VIP</option></select></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('customer-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveCustomer()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Customer</button></div></div></div>
-<div class="modal-overlay" id="payment-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">Record Payment</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div class="sm:col-span-2"><label class="text-xs font-medium">Customer</label><select id="pay-customer" class="w-full recessed-input rounded px-3 py-2 text-sm"></select></div><div><label class="text-xs font-medium">Amount (₦)</label><input type="number" id="pay-amount" min="1" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Method</label><select id="pay-method" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Bank Transfer</option><option>Cash</option><option>Card</option><option>POS</option><option>Mobile Money</option><option>Cheque</option><option>Other</option></select></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('payment-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="savePayment()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Payment</button></div></div></div>
-
-<!-- RECEIPT MODAL -->
-<div class="modal-overlay" id="receipt-modal">
-    <div class="modal-content p-5 sm:p-6 max-w-md">
-        <div id="receipt-print-area" class="bg-white p-5 rounded-xl border border-[#DFD4C8]">
-            <div class="text-center border-b border-dashed border-[#CFC0B2] pb-4 mb-4">
-                <div class="text-base font-extrabold text-[#2d1b11] tracking-wide">RAMCO GLOBAL TRAVEL LTD</div>
-                <div class="text-[11px] text-[#8C7A6B] uppercase tracking-wider mt-0.5">Kano Branch • DAGASH SOLUTIONS</div>
-                <div class="mt-2"><span class="badge badge-green">PAYMENT RECEIPT</span></div>
-            </div>
-            <div class="space-y-2.5 text-sm">
-                <div class="flex justify-between"><span class="text-[#8C7A6B]">Receipt No:</span><span id="rc-id" class="font-mono font-bold text-[#1f1612]">-</span></div>
-                <div class="flex justify-between"><span class="text-[#8C7A6B]">Date:</span><span id="rc-date" class="font-medium text-[#1f1612]">-</span></div>
-                <div class="flex justify-between"><span class="text-[#8C7A6B]">Customer:</span><span id="rc-customer" class="font-bold text-[#1f1612]">-</span></div>
-                <div class="flex justify-between"><span class="text-[#8C7A6B]">Customer ID:</span><span id="rc-cust-id" class="font-mono text-xs text-[#7A6A5E]">-</span></div>
-                <div class="flex justify-between"><span class="text-[#8C7A6B]">Phone:</span><span id="rc-phone" class="text-[#1f1612]">-</span></div>
-                <div class="flex justify-between"><span class="text-[#8C7A6B]">Group / Pkg:</span><span id="rc-group-pkg" class="text-[#1f1612]">-</span></div>
-                <div class="flex justify-between"><span class="text-[#8C7A6B]">Payment Method:</span><span id="rc-method" class="font-medium text-[#1f1612]">-</span></div>
-                <div class="flex justify-between"><span class="text-[#8C7A6B]">Issued By:</span><span id="rc-issued-by" class="font-medium text-[#1f1612]">-</span></div>
-                <div class="border-t border-dashed border-[#CFC0B2] pt-3 mt-3 flex justify-between items-center">
-                    <span class="font-bold text-[#2d1b11]">Amount Paid:</span>
-                    <span id="rc-amount" class="text-lg font-extrabold text-green-700">₦0</span>
-                </div>
-                <div class="flex justify-between text-xs pt-1">
-                    <span class="text-[#8C7A6B]">Remaining Balance:</span>
-                    <span id="rc-balance" class="font-bold text-[#B86140]">₦0</span>
-                </div>
-            </div>
-            <div class="border-t border-dashed border-[#CFC0B2] mt-4 pt-3 text-center text-[11px] text-[#8C7A6B]">
-                Thank you for traveling with RAMCO Global Travel Ltd.
-            </div>
-        </div>
-        <div class="flex flex-wrap justify-end gap-2 mt-4">
-            <button onclick="closeModal('receipt-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Close</button>
-            <button onclick="sendReceiptToCustomer()" class="btn-outline px-4 py-2 rounded-lg text-sm font-medium"><i class="fa-solid fa-paper-plane mr-2 text-[#B86140]"></i>Send to Customer</button>
-            <button onclick="window.print()" class="btn-primary px-4 py-2 rounded-lg text-sm"><i class="fa-solid fa-print mr-2"></i>Print Receipt</button>
-        </div>
-    </div>
-</div>
-
-<div class="modal-overlay" id="visa-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">New Visa Application</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div class="sm:col-span-2"><label class="text-xs font-medium">Customer</label><select id="visa-customer" class="w-full recessed-input rounded px-3 py-2 text-sm"></select></div><div><label class="text-xs font-medium">Passport No.</label><input type="text" id="visa-passport" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Status</label><select id="visa-status" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Not Started</option><option>Documents Pending</option><option>Submitted</option><option>Approved</option><option>Rejected</option></select></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('visa-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveVisa()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Application</button></div></div></div>
-<div class="modal-overlay" id="staff-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">Add Staff</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div><label class="text-xs font-medium">Full Name</label><input type="text" id="st-name" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Phone</label><input type="text" id="st-phone" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Role</label><select id="st-role" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Admin</option><option>Visa</option><option>Operations</option><option>Finance</option></select></div><div><label class="text-xs font-medium">Branch</label><input type="text" id="st-branch" class="w-full recessed-input rounded px-3 py-2 text-sm" value="Kano"></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('staff-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveStaff()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Staff</button></div></div></div>
-<div class="modal-overlay" id="expense-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">Add Expense</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div><label class="text-xs font-medium">Category</label><select id="ex-cat" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Office</option><option>Transport</option><option>Visa Fee</option><option>Hotel Deposit</option><option>Hotel Balance</option><option>Air Ticket</option><option>Bus Ticket</option><option>Food</option><option>Staff Cost</option><option>Other</option></select></div><div><label class="text-xs font-medium">Amount (₦)</label><input type="number" id="ex-amount" min="1" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div class="sm:col-span-2"><label class="text-xs font-medium">Description</label><input type="text" id="ex-desc" class="w-full recessed-input rounded px-3 py-2 text-sm"></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('expense-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveExpense()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Expense</button></div></div></div>
-<div class="modal-overlay" id="refund-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">New Refund Request</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div class="sm:col-span-2"><label class="text-xs font-medium">Customer</label><select id="rf-customer" class="w-full recessed-input rounded px-3 py-2 text-sm"></select></div><div><label class="text-xs font-medium">Amount (₦)</label><input type="number" id="rf-amount" min="1" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Reason</label><input type="text" id="rf-reason" class="w-full recessed-input rounded px-3 py-2 text-sm"></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('refund-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveRefund()" class="btn-primary px-4 py-2 rounded-lg text-sm">Submit Refund</button></div></div></div>
-<div class="modal-overlay" id="accom-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">Add Accommodation</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div class="sm:col-span-2"><label class="text-xs font-medium">Pilgrim (Optional)</label><select id="ac-customer" class="w-full recessed-input rounded px-3 py-2 text-sm"></select></div><div><label class="text-xs font-medium">Hotel Name</label><input type="text" id="ac-hotel" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Room Number</label><input type="text" id="ac-room" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Group</label><input type="text" id="ac-group" class="w-full recessed-input rounded px-3 py-2 text-sm" value="Batch A - Dec 2026"></div><div><label class="text-xs font-medium">Occupants</label><input type="number" id="ac-occ" min="1" class="w-full recessed-input rounded px-3 py-2 text-sm" value="2"></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('accom-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveAccom()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Allocation</button></div></div></div>
-<div class="modal-overlay" id="transport-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">Add Trip</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div><label class="text-xs font-medium">Route</label><input type="text" id="tr-route" class="w-full recessed-input rounded px-3 py-2 text-sm" placeholder="Kano to Jeddah"></div><div><label class="text-xs font-medium">Date</label><input type="date" id="tr-date" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Type</label><select id="tr-type" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Flight</option><option>Bus</option><option>Transfer</option></select></div><div><label class="text-xs font-medium">Status</label><select id="tr-status" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Scheduled</option><option>Departed</option><option>Arrived</option></select></div><div><label class="text-xs font-medium">Pilgrims</label><input type="number" id="tr-pilgrims" min="0" class="w-full recessed-input rounded px-3 py-2 text-sm" value="0"></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('transport-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveTransport()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Trip</button></div></div></div>
-
 <script>
     const SUPABASE_URL = 'https://gdpdxubygyvvtekatfml.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdkcGR4dWJ5Z3l2dnRla2F0Zm1sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwMzAwNDgsImV4cCI6MjExMDYwNjA0OH0.c-3q-1g39zzXHjP4H5KebZpk91ML9xNwoLo_jKQ8HAw';
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    function escapeHtml(value) {
+        return String(value ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function escapeJsAttr(value) {
+        return escapeHtml(
+            String(value ?? '')
+                .replace(/\\/g, '\\\\')
+                .replace(/'/g, "\\'")
+                .replace(/\r/g, '\\r')
+                .replace(/\n/g, '\\n')
+        );
+    }
+
+    function generatePrefixedCode(prefix, padWidth = 3, minNext = 1) {
+        const safePrefix = String(prefix || 'ID').toUpperCase();
+        const regex = new RegExp(`^${safePrefix}-(\\d+)$`, 'i');
+        let maxNum = Math.max(0, Number(minNext) - 1);
+
+        for (const c of state.customers) {
+            const candidates = [c.customerId, c.id];
+            for (const code of candidates) {
+                const match = String(code || '').trim().match(regex);
+                if (match) {
+                    const num = parseInt(match[1], 10);
+                    if (!Number.isNaN(num) && num > maxNum) {
+                        maxNum = num;
+                    }
+                }
+            }
+        }
+
+        let candidate;
+        let nextNum = maxNum + 1;
+        const existingSet = new Set(
+            state.customers.flatMap(c => [
+                String(c.customerId || '').toUpperCase(),
+                String(c.id || '').toUpperCase()
+            ])
+        );
+
+        do {
+            candidate = `${safePrefix}-${String(nextNum).padStart(padWidth, '0')}`;
+            nextNum += 1;
+        } while (existingSet.has(candidate.toUpperCase()));
+
+        return candidate;
+    }
 
     const DB_MAP = {
         packages: {
@@ -659,6 +140,7 @@
                 name: 'full_name',
                 role: 'role',
                 branch: 'branch',
+                phone: 'phone',
                 email: 'email',
                 status: 'status'
             }
@@ -681,6 +163,7 @@
         expenses: {
             table: 'expenses',
             cols: {
+                id: 'id',
                 companyId: 'company_id',
                 expenseId: 'expense_id',
                 date: 'expense_date',
@@ -707,6 +190,7 @@
         refunds: {
             table: 'refunds',
             cols: {
+                id: 'id',
                 companyId: 'company_id',
                 refundId: 'refund_id',
                 date: 'refund_date',
@@ -948,6 +432,7 @@
                     const pkgTier = String(c.package || matchedGroup?.tier || 'Standard');
                     return {
                         id: custCode,
+                        customerId: custCode,
                         dbId: c.id,
                         companyId: c.companyId ?? null,
                         name: String(c.name || 'Unnamed'),
@@ -1014,7 +499,7 @@
                 .filter(e => e && (e.desc || e.category || e.amount))
                 .map((e, idx) => ({
                     id: e.id ?? idx + 1,
-                    expenseId: e.expenseId,
+                    expenseId: e.expenseId || `EXP-${String(idx + 1).padStart(3, '0')}`,
                     date: String(e.date || new Date().toISOString().split('T')[0]),
                     category: String(e.category || 'Office'),
                     desc: String(e.desc || 'Misc'),
@@ -1040,7 +525,7 @@
                 .filter(r => r && (r.customerId || r.reason || r.amount))
                 .map((r, idx) => ({
                     id: r.id ?? idx + 1,
-                    refundId: r.refundId,
+                    refundId: r.refundId || `REF-${String(idx + 1).padStart(3, '0')}`,
                     customerId: String(r.customerId || ''),
                     amount: Number(r.amount) || 0,
                     reason: String(r.reason || 'Request'),
@@ -1216,11 +701,11 @@
         document.getElementById(id).classList.add('open');
         if(id === 'payment-modal' || id === 'visa-modal' || id === 'refund-modal') {
             const select = document.getElementById(id === 'payment-modal' ? 'pay-customer' : id === 'visa-modal' ? 'visa-customer' : 'rf-customer');
-            select.innerHTML = state.customers.map(c => `<option value="${c.id}">${c.name} (${c.id})</option>`).join('');
+            select.innerHTML = state.customers.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)} (${escapeHtml(c.id)})</option>`).join('');
         }
         if (id === 'accom-modal') {
             const custSel = document.getElementById('ac-customer');
-            custSel.innerHTML = '<option value="">Group / Unassigned Pilgrim</option>' + state.customers.map(c => `<option value="${c.id}">${c.name} (${c.id})</option>`).join('');
+            custSel.innerHTML = '<option value="">Group / Unassigned Pilgrim</option>' + state.customers.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)} (${escapeHtml(c.id)})</option>`).join('');
         }
     }
     function closeModal(id) {
@@ -1340,32 +825,33 @@
         const enrolled = visibleInGroup.length;
         const seatsLeft = Math.max(0, meta.capacity - enrolled);
         const fillPct = meta.capacity > 0 ? Math.min(100, Math.round((enrolled / meta.capacity) * 100)) : 0;
-        const letter = meta.name.charAt(0).toUpperCase();
+        const letter = escapeHtml(meta.name.charAt(0).toUpperCase());
         const subMeta = meta.status === 'Open' ? `${meta.code} • ${meta.tier}` : meta.code;
+        const jsGroupName = escapeJsAttr(meta.name);
 
         return `
-            <div onclick="openDrawer('${meta.name}', 'group')" class="group-card p-5 cursor-pointer flex flex-col justify-between gap-4">
+            <div onclick="openDrawer('${jsGroupName}', 'group')" class="group-card p-5 cursor-pointer flex flex-col justify-between gap-4">
                 <div class="flex items-start justify-between gap-3">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="w-10 h-10 rounded-xl bg-[#F5EDE6] border border-[#E4D3C5] flex items-center justify-center font-bold text-sm text-[#B86140] shrink-0 shadow-inner">
                             ${letter}
                         </div>
                         <div class="min-w-0">
-                            <div class="font-bold text-base text-[#1f1612] truncate">${meta.name}</div>
-                            <div class="text-xs text-[#8C7A6B] truncate">${subMeta}</div>
+                            <div class="font-bold text-base text-[#1f1612] truncate">${escapeHtml(meta.name)}</div>
+                            <div class="text-xs text-[#8C7A6B] truncate">${escapeHtml(subMeta)}</div>
                         </div>
                     </div>
-                    <span class="badge ${getBadge(meta.status)}">${meta.status}</span>
+                    <span class="badge ${getBadge(meta.status)}">${escapeHtml(meta.status)}</span>
                 </div>
 
                 <div class="text-xs text-[#7A6A5E] flex items-center gap-2">
                     <i class="fa-regular fa-calendar text-[#9C8B7E]"></i>
-                    <span>${meta.startDate} &rarr; ${meta.endDate}</span>
+                    <span>${escapeHtml(meta.startDate)} &rarr; ${escapeHtml(meta.endDate)}</span>
                 </div>
 
                 <div class="space-y-1.5">
                     <div class="flex items-center justify-between text-xs font-semibold">
-                        <span class="text-[#2d1b11]">${enrolled} / ${meta.capacity} pilgrims</span>
+                        <span class="text-[#2d1b11]">${enrolled} / ${escapeHtml(meta.capacity)} pilgrims</span>
                         <span class="text-[#8C7A6B] font-normal">${seatsLeft} seats left</span>
                     </div>
                     <div class="w-full h-2 rounded-full bg-[#ECE5DC] overflow-hidden shadow-inner">
@@ -1395,7 +881,7 @@
         recalculateFinancials();
         renderDashboard(); renderPricing(); renderRegistrations(); renderCustomers(); renderPayments(); renderVisa(); renderGroups(); renderStaff(); renderAccommodation(); renderExpenses(); renderTransport(); renderRefunds();
         const rg = document.getElementById('report-group');
-        rg.innerHTML = '<option value="All">All Groups</option>' + state.groups.map(g => `<option value="${g}">${g}</option>`).join('');
+        rg.innerHTML = '<option value="All">All Groups</option>' + state.groups.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
         document.getElementById('kpi-groups-count').innerText = state.groups.length;
         document.getElementById('dashboard-group-count-pill').innerText = `${state.groups.length} groups`;
     }
@@ -1435,18 +921,18 @@
             return `
                 <tr>
                     <td>
-                        <div class="font-bold text-[#1f1612]">${c.name}</div>
-                        <div class="text-[11px] text-[#8C7A6B]">${c.id} • ${c.branch || 'Kano'}</div>
+                        <div class="font-bold text-[#1f1612]">${escapeHtml(c.name)}</div>
+                        <div class="text-[11px] text-[#8C7A6B]">${escapeHtml(c.id)} • ${escapeHtml(c.branch || 'Kano')}</div>
                     </td>
                     <td>
-                        <div class="font-semibold text-[#2d1b11]">${c.shortGroup || c.group}</div>
-                        <div class="text-[11px] text-[#8C7A6B]">${c.package}</div>
+                        <div class="font-semibold text-[#2d1b11]">${escapeHtml(c.shortGroup || c.group)}</div>
+                        <div class="text-[11px] text-[#8C7A6B]">${escapeHtml(c.package)}</div>
                     </td>
                     <td class="font-semibold">₦${totalPrice.toLocaleString()}</td>
                     <td class="text-green-600 font-semibold">₦${Number(c.paid || 0).toLocaleString()}</td>
                     <td class="text-[#B86140] font-semibold">₦${Number(c.balance || 0).toLocaleString()}</td>
-                    <td><span class="badge ${getBadge(payStatus)}">${payStatus}</span></td>
-                    <td><span class="badge ${getBadge(c.visaStatus)}">${c.visaStatus}</span></td>
+                    <td><span class="badge ${getBadge(payStatus)}">${escapeHtml(payStatus)}</span></td>
+                    <td><span class="badge ${getBadge(c.visaStatus)}">${escapeHtml(c.visaStatus)}</span></td>
                 </tr>
             `;
         }).join('');
@@ -1455,13 +941,13 @@
     function renderPricing() {
         document.getElementById('pricing-body').innerHTML = state.packages.map(p => `
             <tr>
-                <td class="font-bold">${p.name}</td>
-                <td><button onclick="openDrawer('Economy', 'package')" class="hover:underline font-medium">₦${p.economy.toLocaleString()}</button></td>
-                <td><button onclick="openDrawer('Standard', 'package')" class="hover:underline font-medium">₦${p.standard.toLocaleString()}</button></td>
-                <td><button onclick="openDrawer('VIP', 'package')" class="hover:underline font-medium">₦${p.vip.toLocaleString()}</button></td>
-                <td>₦${p.visa.toLocaleString()} ${p.visaInc ? '<span class="badge badge-green ml-1">Incl.</span>' : ''}</td>
-                <td>₦${p.flight.toLocaleString()} ${p.flightInc ? '<span class="badge badge-green ml-1">Incl.</span>' : ''}</td>
-                <td><button onclick="editPricing('${p.id}')" class="text-[#B86140] hover:underline text-xs font-medium">Edit</button></td>
+                <td class="font-bold">${escapeHtml(p.name)}</td>
+                <td><button onclick="openDrawer('Economy', 'package')" class="hover:underline font-medium">₦${Number(p.economy || 0).toLocaleString()}</button></td>
+                <td><button onclick="openDrawer('Standard', 'package')" class="hover:underline font-medium">₦${Number(p.standard || 0).toLocaleString()}</button></td>
+                <td><button onclick="openDrawer('VIP', 'package')" class="hover:underline font-medium">₦${Number(p.vip || 0).toLocaleString()}</button></td>
+                <td>₦${Number(p.visa || 0).toLocaleString()} ${p.visaInc ? '<span class="badge badge-green ml-1">Incl.</span>' : ''}</td>
+                <td>₦${Number(p.flight || 0).toLocaleString()} ${p.flightInc ? '<span class="badge badge-green ml-1">Incl.</span>' : ''}</td>
+                <td><button onclick="editPricing('${escapeJsAttr(p.id)}')" class="text-[#B86140] hover:underline text-xs font-medium">Edit</button></td>
             </tr>
         `).join('');
     }
@@ -1469,13 +955,13 @@
     function renderRegistrations() {
         document.getElementById('reg-body').innerHTML = state.customers.map(c => `
             <tr>
-                <td class="text-xs font-mono text-gray-500">${c.id}</td>
-                <td class="font-medium">${c.name}</td>
-                <td>${c.group}</td>
-                <td>${c.package}</td>
-                <td><span class="badge ${getBadge(c.mode)}">${c.mode}</span></td>
-                <td class="text-xs text-gray-600 max-w-[160px] truncate" title="${c.comment || ''}">${c.comment || '-'}</td>
-                <td><button onclick="openDrawer('${c.group}', 'group')" class="text-[#B86140] hover:underline text-xs font-medium">View</button></td>
+                <td class="text-xs font-mono text-gray-500">${escapeHtml(c.id)}</td>
+                <td class="font-medium">${escapeHtml(c.name)}</td>
+                <td>${escapeHtml(c.group)}</td>
+                <td>${escapeHtml(c.package)}</td>
+                <td><span class="badge ${getBadge(c.mode)}">${escapeHtml(c.mode)}</span></td>
+                <td class="text-xs text-gray-600 max-w-[160px] truncate" title="${escapeHtml(c.comment || '')}">${escapeHtml(c.comment || '-')}</td>
+                <td><button onclick="openDrawer('${escapeJsAttr(c.group)}', 'group')" class="text-[#B86140] hover:underline text-xs font-medium">View</button></td>
             </tr>
         `).join('');
     }
@@ -1486,15 +972,15 @@
             const payStatus = getPaymentStatus(c);
             return `
                 <tr>
-                    <td class="text-xs font-mono">${c.id}</td>
-                    <td class="font-medium">${c.name}</td>
-                    <td>${c.phone}</td>
-                    <td>${c.group}</td>
-                    <td><span onclick="openDrawer('${c.package}', 'package')" class="badge ${getBadge(c.package)} cursor-pointer">${c.package}</span></td>
-                    <td><span class="badge ${getBadge(c.visaStatus)}">${c.visaStatus}</span></td>
-                    <td><span class="badge ${getBadge(payStatus)}">${payStatus}</span></td>
-                    <td class="text-red-600 font-medium">₦${c.balance.toLocaleString()}</td>
-                    <td><button onclick="openDrawer('${c.group}', 'group')" class="text-[#B86140] hover:underline text-xs font-medium">Drawer</button></td>
+                    <td class="text-xs font-mono">${escapeHtml(c.id)}</td>
+                    <td class="font-medium">${escapeHtml(c.name)}</td>
+                    <td>${escapeHtml(c.phone)}</td>
+                    <td>${escapeHtml(c.group)}</td>
+                    <td><span onclick="openDrawer('${escapeJsAttr(c.package)}', 'package')" class="badge ${getBadge(c.package)} cursor-pointer">${escapeHtml(c.package)}</span></td>
+                    <td><span class="badge ${getBadge(c.visaStatus)}">${escapeHtml(c.visaStatus)}</span></td>
+                    <td><span class="badge ${getBadge(payStatus)}">${escapeHtml(payStatus)}</span></td>
+                    <td class="text-red-600 font-medium">₦${Number(c.balance || 0).toLocaleString()}</td>
+                    <td><button onclick="openDrawer('${escapeJsAttr(c.group)}', 'group')" class="text-[#B86140] hover:underline text-xs font-medium">Drawer</button></td>
                 </tr>
             `;
         }).join('');
@@ -1503,14 +989,15 @@
     function renderPayments() {
         document.getElementById('payments-body').innerHTML = state.payments.map(p => {
             const cust = state.customers.find(c => c.id === p.customerId);
-            return `<tr><td class="text-xs font-mono">${p.id}</td><td>${cust ? cust.name : (p.fullName || 'Unknown')}</td><td class="font-bold text-green-600">₦${p.amount.toLocaleString()}</td><td>${p.date}</td><td>${p.method}</td><td><button onclick="openReceipt('${p.id}')" class="text-[#B86140] hover:underline text-xs font-medium"><i class="fa-solid fa-receipt mr-1"></i>Receipt</button></td></tr>`;
+            const displayName = cust ? cust.name : (p.fullName || 'Unknown');
+            return `<tr><td class="text-xs font-mono">${escapeHtml(p.id)}</td><td>${escapeHtml(displayName)}</td><td class="font-bold text-green-600">₦${Number(p.amount || 0).toLocaleString()}</td><td>${escapeHtml(p.date)}</td><td>${escapeHtml(p.method)}</td><td><button onclick="openReceipt('${escapeJsAttr(p.id)}')" class="text-[#B86140] hover:underline text-xs font-medium"><i class="fa-solid fa-receipt mr-1"></i>Receipt</button></td></tr>`;
         }).join('');
     }
 
     function renderVisa() {
         const filtered = getVisibleCustomers();
         document.getElementById('visa-body').innerHTML = filtered.map(c => `
-            <tr><td class="text-xs font-mono">${c.id}</td><td class="font-medium">${c.name}</td><td>${c.group}</td><td class="font-mono text-xs">${c.passport || 'P-' + c.id.replace(/\D/g, '').padStart(6, '0')}</td><td><span class="badge ${getBadge(c.visaStatus)}">${c.visaStatus}</span></td><td><button onclick="updateVisaStatus('${c.id}')" class="text-[#B86140] hover:underline text-xs font-medium">Update</button></td></tr>
+            <tr><td class="text-xs font-mono">${escapeHtml(c.id)}</td><td class="font-medium">${escapeHtml(c.name)}</td><td>${escapeHtml(c.group)}</td><td class="font-mono text-xs">${escapeHtml(c.passport || 'P-' + String(c.id).replace(/\D/g, '').padStart(6, '0'))}</td><td><span class="badge ${getBadge(c.visaStatus)}">${escapeHtml(c.visaStatus)}</span></td><td><button onclick="updateVisaStatus('${escapeJsAttr(c.id)}')" class="text-[#B86140] hover:underline text-xs font-medium">Update</button></td></tr>
         `).join('');
     }
 
@@ -1522,34 +1009,38 @@
         const filter = document.getElementById('staff-filter').value;
         const filtered = filter === 'All' ? state.staff : state.staff.filter(s => s.role === filter);
         document.getElementById('staff-body').innerHTML = filtered.map(s => `
-            <tr><td class="font-medium">${s.name}</td><td><span class="badge badge-blue">${s.role}</span></td><td>${s.branch}</td><td>${s.phone}</td></tr>
+            <tr><td class="font-medium">${escapeHtml(s.name)}</td><td><span class="badge badge-blue">${escapeHtml(s.role)}</span></td><td>${escapeHtml(s.branch)}</td><td>${escapeHtml(s.phone || '-')}</td></tr>
         `).join('');
     }
 
     function renderAccommodation() {
         document.getElementById('accom-grid').innerHTML = state.accommodation.map(a => `
-            <div class="card p-5"><div class="flex justify-between items-start mb-2"><h3 class="font-bold">${a.hotel}</h3><span class="badge badge-green">Occupied</span></div><p class="text-sm text-gray-600">Room: <span class="font-medium">${a.room}</span></p><p class="text-sm text-gray-600">Group: ${a.group}</p><p class="text-sm text-gray-600">Occupants: ${a.occupants}</p></div>
+            <div class="card p-5"><div class="flex justify-between items-start mb-2"><h3 class="font-bold">${escapeHtml(a.hotel)}</h3><span class="badge badge-green">Occupied</span></div><p class="text-sm text-gray-600">Room: <span class="font-medium">${escapeHtml(a.room)}</span></p><p class="text-sm text-gray-600">Group: ${escapeHtml(a.group)}</p><p class="text-sm text-gray-600">Occupants: ${escapeHtml(a.occupants)}</p></div>
         `).join('');
     }
 
     function renderExpenses() {
-        const total = state.expenses.reduce((sum, e) => sum + e.amount, 0);
+        const total = state.expenses.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
         document.getElementById('expense-total').innerText = `₦${total.toLocaleString()}`;
         document.getElementById('expenses-body').innerHTML = state.expenses.map(e => `
-            <tr><td>${e.date}</td><td><span class="badge badge-gray">${e.category}</span></td><td class="font-medium">${e.desc}</td><td class="font-bold text-red-600">₦${e.amount.toLocaleString()}</td></tr>
+            <tr><td>${escapeHtml(e.date)}</td><td><span class="badge badge-gray">${escapeHtml(e.category)}</span></td><td class="font-medium">${escapeHtml(e.desc)}</td><td class="font-bold text-red-600">₦${Number(e.amount || 0).toLocaleString()}</td></tr>
         `).join('');
     }
 
     function renderTransport() {
         document.getElementById('transport-body').innerHTML = state.transport.map(t => `
-            <tr><td class="font-medium">${t.route}</td><td>${t.date}</td><td>${t.type}</td><td><span class="badge ${getBadge(t.status)}">${t.status}</span></td><td>${t.pilgrims}</td></tr>
+            <tr><td class="font-medium">${escapeHtml(t.route)}</td><td>${escapeHtml(t.date)}</td><td>${escapeHtml(t.type)}</td><td><span class="badge ${getBadge(t.status)}">${escapeHtml(t.status)}</span></td><td>${escapeHtml(t.pilgrims)}</td></tr>
         `).join('');
     }
 
     function renderRefunds() {
         document.getElementById('refunds-body').innerHTML = state.refunds.map(r => {
             const cust = state.customers.find(c => c.id === r.customerId);
-            return `<tr><td class="font-medium">${cust ? cust.name : 'Unknown'}</td><td class="font-bold">₦${r.amount.toLocaleString()}</td><td>${r.reason}</td><td><span class="badge ${getBadge(r.status)}">${r.status}</span></td><td><button onclick="approveRefund(${r.id})" class="text-green-600 hover:underline text-xs font-medium">Approve</button></td></tr>`;
+            const isApproved = String(r.status || '').toLowerCase() === 'approved';
+            const actionHtml = isApproved
+                ? '<span class="text-xs text-gray-400">Approved</span>'
+                : `<button onclick="approveRefund('${escapeJsAttr(r.id)}')" class="text-green-600 hover:underline text-xs font-medium">Approve</button>`;
+            return `<tr><td class="font-medium">${escapeHtml(cust ? cust.name : 'Unknown')}</td><td class="font-bold">₦${Number(r.amount || 0).toLocaleString()}</td><td>${escapeHtml(r.reason)}</td><td><span class="badge ${getBadge(r.status)}">${escapeHtml(r.status)}</span></td><td>${actionHtml}</td></tr>`;
         }).join('');
     }
 
@@ -1562,7 +1053,7 @@
         if(fPackage !== 'All') filtered = filtered.filter(c => c.package === fPackage);
         if(fVisa !== 'All') filtered = filtered.filter(c => c.visaStatus === fVisa);
         document.getElementById('reports-body').innerHTML = filtered.map(c => `
-            <tr><td class="font-medium">${c.name}</td><td>${c.group}</td><td>${c.package}</td><td><span class="badge ${getBadge(c.visaStatus)}">${c.visaStatus}</span></td><td>₦${c.paid.toLocaleString()}</td><td class="text-red-600 font-medium">₦${c.balance.toLocaleString()}</td></tr>
+            <tr><td class="font-medium">${escapeHtml(c.name)}</td><td>${escapeHtml(c.group)}</td><td>${escapeHtml(c.package)}</td><td><span class="badge ${getBadge(c.visaStatus)}">${escapeHtml(c.visaStatus)}</span></td><td>₦${Number(c.paid || 0).toLocaleString()}</td><td class="text-red-600 font-medium">₦${Number(c.balance || 0).toLocaleString()}</td></tr>
         `).join('');
     }
 
@@ -1590,13 +1081,13 @@
             const payStatus = getPaymentStatus(c);
             return `
                 <tr>
-                    <td class="text-xs font-mono text-gray-500">${c.id}</td>
-                    <td class="font-medium whitespace-nowrap">${c.name}<div class="text-[11px] text-[#8C7A6B] font-normal">${c.phone || ''}</div></td>
-                    <td class="text-xs">${c.group}</td>
-                    <td><span class="badge ${getBadge(c.package)}">${c.package}</span></td>
-                    <td><span class="badge ${getBadge(c.visaStatus)}">${c.visaStatus}</span></td>
-                    <td><span class="badge ${getBadge(payStatus)}">${payStatus}</span> <span class="text-xs text-green-700 font-medium ml-1">₦${c.paid.toLocaleString()}</span></td>
-                    <td class="text-red-600 font-medium">₦${c.balance.toLocaleString()}</td>
+                    <td class="text-xs font-mono text-gray-500">${escapeHtml(c.id)}</td>
+                    <td class="font-medium whitespace-nowrap">${escapeHtml(c.name)}<div class="text-[11px] text-[#8C7A6B] font-normal">${escapeHtml(c.phone || '')}</div></td>
+                    <td class="text-xs">${escapeHtml(c.group)}</td>
+                    <td><span class="badge ${getBadge(c.package)}">${escapeHtml(c.package)}</span></td>
+                    <td><span class="badge ${getBadge(c.visaStatus)}">${escapeHtml(c.visaStatus)}</span></td>
+                    <td><span class="badge ${getBadge(payStatus)}">${escapeHtml(payStatus)}</span> <span class="text-xs text-green-700 font-medium ml-1">₦${Number(c.paid || 0).toLocaleString()}</span></td>
+                    <td class="text-red-600 font-medium">₦${Number(c.balance || 0).toLocaleString()}</td>
                 </tr>
             `;
         }).join('');
@@ -1636,9 +1127,13 @@
                 state.packages[idx] = { ...existing, ...pkgData };
             }
         } else {
-            const { error } = await supabaseClient.from(DB_MAP.packages.table).insert(mapObjToRow(pkgData, DB_MAP.packages.cols));
+            const { data, error } = await supabaseClient
+                .from(DB_MAP.packages.table)
+                .insert(mapObjToRow(pkgData, DB_MAP.packages.cols))
+                .select()
+                .maybeSingle();
             if (reportDbError('save package', error)) return;
-            state.packages.push({ id: Date.now(), ...pkgData });
+            state.packages.push({ id: data?.id ?? Date.now(), ...pkgData });
         }
 
         document.getElementById('pm-edit-id').value = '';
@@ -1674,11 +1169,15 @@
             notes: ''
         };
 
-        const { error } = await supabaseClient.from(DB_MAP.groups.table).insert(mapObjToRow(grpObj, DB_MAP.groups.cols));
+        const { data, error } = await supabaseClient
+            .from(DB_MAP.groups.table)
+            .insert(mapObjToRow(grpObj, DB_MAP.groups.cols))
+            .select()
+            .maybeSingle();
         if (reportDbError('save group', error)) return;
 
         const existingIdx = state.groupMeta.findIndex(g => g.name === name);
-        const metaItem = { ...grpObj, pkgValue: 0, collected: 0, outstanding: 0 };
+        const metaItem = { id: data?.id, ...grpObj, pkgValue: 0, collected: 0, outstanding: 0 };
         if (existingIdx >= 0) {
             state.groupMeta[existingIdx] = metaItem;
         } else {
@@ -1698,7 +1197,7 @@
         const pkg = document.getElementById('rm-package').value;
         const grp = document.getElementById('rm-group').value.trim() || 'Unassigned';
         const tierPrice = getTierPriceForGroupOrPkg(pkg, grp);
-        const custCode = 'REG-' + String(24 + state.customers.length + 1).padStart(4, '0');
+        const custCode = generatePrefixedCode('REG', 4, 25);
         const commentText = document.getElementById('rm-comment').value.trim();
         const newCust = {
             companyId: null,
@@ -1717,9 +1216,13 @@
             paid: 0,
             balance: Number(tierPrice) || 2500000
         };
-        const { error } = await supabaseClient.from(DB_MAP.customers.table).insert(mapObjToRow(newCust, DB_MAP.customers.cols));
+        const { data, error } = await supabaseClient
+            .from(DB_MAP.customers.table)
+            .insert(mapObjToRow(newCust, DB_MAP.customers.cols))
+            .select()
+            .maybeSingle();
         if (reportDbError('save registration', error)) return;
-        state.customers.unshift({ id: custCode, ...newCust });
+        state.customers.unshift({ id: custCode, dbId: data?.id, ...newCust });
         if(!state.groups.includes(newCust.group)) state.groups.push(newCust.group);
         document.getElementById('rm-name').value = '';
         document.getElementById('rm-phone').value = '';
@@ -1731,7 +1234,7 @@
         const pkg = document.getElementById('cm-package').value;
         const grp = document.getElementById('cm-group').value.trim() || 'Unassigned';
         const tierPrice = getTierPriceForGroupOrPkg(pkg, grp);
-        const custCode = 'CUST-' + String(state.customers.length + 1).padStart(3, '0');
+        const custCode = generatePrefixedCode('CUST', 3, 1);
         const newCust = {
             companyId: null,
             customerId: custCode,
@@ -1749,9 +1252,13 @@
             paid: 0,
             balance: Number(tierPrice) || 2500000
         };
-        const { error } = await supabaseClient.from(DB_MAP.customers.table).insert(mapObjToRow(newCust, DB_MAP.customers.cols));
+        const { data, error } = await supabaseClient
+            .from(DB_MAP.customers.table)
+            .insert(mapObjToRow(newCust, DB_MAP.customers.cols))
+            .select()
+            .maybeSingle();
         if (reportDbError('save customer', error)) return;
-        state.customers.unshift({ id: custCode, ...newCust });
+        state.customers.unshift({ id: custCode, dbId: data?.id, ...newCust });
         if(!state.groups.includes(newCust.group)) state.groups.push(newCust.group);
         document.getElementById('cm-name').value = '';
         document.getElementById('cm-phone').value = '';
@@ -1819,17 +1326,35 @@
     }
 
     async function saveStaff() {
+        const phoneVal = document.getElementById('st-phone').value.trim() || '';
         const staffObj = {
             companyId: null,
             name: document.getElementById('st-name').value.trim() || 'Unnamed',
             role: document.getElementById('st-role').value,
             branch: document.getElementById('st-branch').value.trim() || 'Kano',
+            phone: phoneVal,
             email: '',
             status: 'Active'
         };
-        const { error } = await supabaseClient.from(DB_MAP.staff.table).insert(mapObjToRow(staffObj, DB_MAP.staff.cols));
+        let { data, error } = await supabaseClient
+            .from(DB_MAP.staff.table)
+            .insert(mapObjToRow(staffObj, DB_MAP.staff.cols))
+            .select()
+            .maybeSingle();
+
+        // Fallback if profiles table does not yet have a phone column
+        if (error && String(error.message || '').toLowerCase().includes('phone')) {
+            const retry = await supabaseClient
+                .from(DB_MAP.staff.table)
+                .insert(mapObjToRow(staffObj, DB_MAP.staff.cols, ['companyId', 'name', 'role', 'branch', 'email', 'status']))
+                .select()
+                .maybeSingle();
+            data = retry.data;
+            error = retry.error;
+        }
+
         if (reportDbError('save staff profile', error)) return;
-        state.staff.push({ id: Date.now(), phone: document.getElementById('st-phone').value.trim() || '', ...staffObj });
+        state.staff.push({ id: data?.id ?? Date.now(), ...staffObj });
         document.getElementById('st-name').value = '';
         document.getElementById('st-phone').value = '';
         renderStaff(); closeModal('staff-modal');
@@ -1850,9 +1375,13 @@
             status: 'Occupied',
             notes: ''
         };
-        const { error } = await supabaseClient.from(DB_MAP.accommodation.table).insert(mapObjToRow(accomObj, DB_MAP.accommodation.cols));
+        const { data, error } = await supabaseClient
+            .from(DB_MAP.accommodation.table)
+            .insert(mapObjToRow(accomObj, DB_MAP.accommodation.cols))
+            .select()
+            .maybeSingle();
         if (reportDbError('save accommodation', error)) return;
-        state.accommodation.push({ id: Date.now(), hotel: accomObj.hotel, room: accomObj.room, group: grp, occupants: accomObj.occupants });
+        state.accommodation.push({ id: data?.id ?? Date.now(), hotel: accomObj.hotel, room: accomObj.room, group: grp, occupants: accomObj.occupants });
         document.getElementById('ac-hotel').value = '';
         document.getElementById('ac-room').value = '';
         renderAccommodation(); closeModal('accom-modal');
@@ -1878,9 +1407,13 @@
             status: 'Recorded',
             notes: ''
         };
-        const { error } = await supabaseClient.from(DB_MAP.expenses.table).insert(mapObjToRow(expObj, DB_MAP.expenses.cols));
+        const { data, error } = await supabaseClient
+            .from(DB_MAP.expenses.table)
+            .insert(mapObjToRow(expObj, DB_MAP.expenses.cols, ['companyId', 'expenseId', 'date', 'category', 'desc', 'groupId', 'amount', 'method', 'branch', 'status', 'notes']))
+            .select()
+            .maybeSingle();
         if (reportDbError('save expense', error)) return;
-        state.expenses.push({ id: Date.now(), ...expObj });
+        state.expenses.push({ id: data?.id ?? Date.now(), ...expObj });
         document.getElementById('ex-amount').value = '';
         document.getElementById('ex-desc').value = '';
         renderExpenses(); closeModal('expense-modal');
@@ -1894,9 +1427,13 @@
             status: document.getElementById('tr-status').value,
             pilgrims: Math.max(0, Number(document.getElementById('tr-pilgrims')?.value) || 0)
         };
-        const { error } = await supabaseClient.from(DB_MAP.transport.table).insert(mapObjToRow(trObj, DB_MAP.transport.cols));
+        const { data, error } = await supabaseClient
+            .from(DB_MAP.transport.table)
+            .insert(mapObjToRow(trObj, DB_MAP.transport.cols))
+            .select()
+            .maybeSingle();
         if (reportDbError('save transport trip', error)) return;
-        state.transport.push({ id: Date.now(), ...trObj });
+        state.transport.push({ id: data?.id ?? Date.now(), ...trObj });
         document.getElementById('tr-route').value = '';
         if (document.getElementById('tr-pilgrims')) document.getElementById('tr-pilgrims').value = '0';
         renderTransport(); closeModal('transport-modal');
@@ -1924,9 +1461,13 @@
             status: 'Pending',
             notes: ''
         };
-        const { error } = await supabaseClient.from(DB_MAP.refunds.table).insert(mapObjToRow(rfObj, DB_MAP.refunds.cols));
+        const { data, error } = await supabaseClient
+            .from(DB_MAP.refunds.table)
+            .insert(mapObjToRow(rfObj, DB_MAP.refunds.cols, ['companyId', 'refundId', 'date', 'customerId', 'fullName', 'groupId', 'amount', 'netRefund', 'reason', 'status', 'notes']))
+            .select()
+            .maybeSingle();
         if (reportDbError('submit refund', error)) return;
-        state.refunds.push({ id: Date.now(), ...rfObj });
+        state.refunds.push({ id: data?.id ?? Date.now(), ...rfObj });
         document.getElementById('rf-amount').value = '';
         document.getElementById('rf-reason').value = '';
         renderRefunds(); closeModal('refund-modal');
@@ -1946,15 +1487,23 @@
     }
 
     async function approveRefund(id) {
-        const ref = state.refunds.find(r => r.id === id);
-        if(ref) {
-            ref.status = 'Approved';
-            const { error } = await supabaseClient.from(DB_MAP.refunds.table)
-                .update(mapObjToRow({ status: 'Approved' }, DB_MAP.refunds.cols, ['status']))
-                .eq(DB_MAP.refunds.cols.id, id);
-            if (reportDbError('approve refund', error)) return;
-            renderRefunds();
+        const ref = state.refunds.find(r => String(r.id) === String(id) || String(r.refundId) === String(id));
+        if(!ref) return;
+
+        let query = supabaseClient
+            .from(DB_MAP.refunds.table)
+            .update(mapObjToRow({ status: 'Approved' }, DB_MAP.refunds.cols, ['status']));
+
+        if (ref.id !== undefined && ref.id !== null) {
+            query = query.eq(DB_MAP.refunds.cols.id, ref.id);
+        } else if (ref.refundId) {
+            query = query.eq(DB_MAP.refunds.cols.refundId, ref.refundId);
         }
+
+        const { error } = await query;
+        if (reportDbError('approve refund', error)) return;
+        ref.status = 'Approved';
+        renderRefunds();
     }
 
     function handleGlobalSearch(fromButton = false) {
@@ -1966,7 +1515,7 @@
         }
         const matches = getVisibleCustomers().filter(c =>
             String(c.name || '').toLowerCase().includes(val) ||
-            String(c.phone || '').toLowerCase().includes(val) ||
+            String(c.phone || '').toLowerCase().includes(search) ||
             String(c.id || '').toLowerCase().includes(val)
         );
         currentDrawerFilter = 'All';
@@ -2006,5 +1555,3 @@
         window.URL.revokeObjectURL(url);
     }
 </script>
-</body>
-</html>
