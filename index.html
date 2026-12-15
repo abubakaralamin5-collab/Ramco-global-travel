@@ -738,6 +738,7 @@
     let currentRole = 'Admin';
     let currentUserLabel = 'Admin • Kano';
     let currentBranch = 'Kano';
+    let currentCompanyId = null;
     let currentDrawerFilter = '';
     let currentDrawerType = 'group';
 
@@ -882,7 +883,7 @@
                 .filter(p => p && (p.name || p.packageType || p.economy || p.standard || p.vip))
                 .map((p, idx) => ({
                     id: p.id ?? idx + 1,
-                    companyId: p.companyId ?? null,
+                    companyId: p.companyId ?? currentCompanyId ?? null,
                     name: String(p.name || p.packageType || 'Package'),
                     economy: Number(p.economy) || 0,
                     standard: Number(p.standard) || 0,
@@ -903,6 +904,7 @@
                 const vip = Number(g.vipPrice) || 0;
                 return {
                     id: g.id,
+                    companyId: g.companyId ?? currentCompanyId ?? null,
                     groupId: g.groupId || gName,
                     name: gName,
                     code: String(g.code || gName),
@@ -933,7 +935,7 @@
                 return {
                     id: custCode,
                     dbId: c.id,
-                    companyId: c.companyId ?? null,
+                    companyId: c.companyId ?? currentCompanyId ?? null,
                     name: String(c.name || 'Unnamed'),
                     phone: String(c.phone || ''),
                     branch: currentBranch || 'Kano',
@@ -955,7 +957,7 @@
                 .filter(p => p && (p.id || p.customerId || p.amount))
                 .map((p, idx) => ({
                     id: String(p.id || `REC-${idx + 1}`),
-                    companyId: p.companyId ?? null,
+                    companyId: p.companyId ?? currentCompanyId ?? null,
                     customerId: String(p.customerId || ''),
                     fullName: String(p.fullName || ''),
                     groupId: String(p.groupId || ''),
@@ -972,6 +974,7 @@
                 .filter(s => s && (s.name || s.email || s.id))
                 .map((s, idx) => ({
                     id: s.id ?? idx + 1,
+                    companyId: s.companyId ?? currentCompanyId ?? null,
                     name: String(s.name || s.email || 'Staff Member'),
                     role: String(s.role || 'Admin'),
                     branch: String(s.branch || 'Kano'),
@@ -985,6 +988,7 @@
                 .filter(a => a && (a.hotel || a.room || a.id))
                 .map((a, idx) => ({
                     id: a.id ?? idx + 1,
+                    companyId: a.companyId ?? currentCompanyId ?? null,
                     hotel: String(a.hotel || 'Unnamed Hotel'),
                     room: String(a.room || 'TBD'),
                     group: String(a.groupId || state.groups[0] || 'Unassigned'),
@@ -997,6 +1001,7 @@
                 .filter(e => e && (e.desc || e.category || e.amount))
                 .map((e, idx) => ({
                     id: e.id ?? idx + 1,
+                    companyId: e.companyId ?? currentCompanyId ?? null,
                     expenseId: e.expenseId,
                     date: String(e.date || new Date().toISOString().split('T')[0]),
                     category: String(e.category || 'Office'),
@@ -1023,6 +1028,7 @@
                 .filter(r => r && (r.customerId || r.reason || r.amount))
                 .map((r, idx) => ({
                     id: r.id ?? idx + 1,
+                    companyId: r.companyId ?? currentCompanyId ?? null,
                     refundId: r.refundId,
                     customerId: String(r.customerId || ''),
                     amount: Number(r.amount) || 0,
@@ -1063,8 +1069,8 @@
         const email = String(user?.email || '').trim().toLowerCase();
         const { data: profile, error } = await supabaseClient
             .from(DB_MAP.staff.table)
-            .select('full_name, role, branch, status')
-            .eq('email', email)
+            .select('full_name, role, branch, status, company_id')
+            .or(user?.id ? `id.eq.${user.id},email.ilike.${email}` : `email.ilike.${email}`)
             .maybeSingle();
 
         if (error) {
@@ -1078,8 +1084,9 @@
         const role = profile?.role || (email.includes('visa') ? 'Visa' : 'Admin');
         const branch = profile?.branch || 'Kano';
         const userName = profile?.full_name || user?.user_metadata?.full_name || email;
+        currentCompanyId = profile?.company_id || null;
 
-        return { role, branch, userName };
+        return { role, branch, userName, companyId: currentCompanyId };
     }
 
     async function handleLoginSubmit(event) {
@@ -1145,6 +1152,7 @@
 
     async function logout() {
         closeSidebar();
+        currentCompanyId = null;
         currentUserLabel = 'Admin • Kano';
         currentBranch = 'Kano';
         await supabaseClient.auth.signOut().catch(() => {});
@@ -1630,7 +1638,7 @@
         const std = Number(document.getElementById('pm-std').value) || 0;
         const vip = Number(document.getElementById('pm-vip').value) || 0;
         const pkgData = {
-            companyId: null,
+            companyId: currentCompanyId,
             name: pkgName,
             packageType: 'Standard',
             price: std || eco || vip || 0,
@@ -1680,7 +1688,7 @@
         const status = document.getElementById('gm-status').value || 'Planning';
 
         const grpObj = {
-            companyId: null,
+            companyId: currentCompanyId,
             groupId: name,
             name,
             code,
@@ -1722,7 +1730,7 @@
         const custCode = 'REG-' + String(state.customers.length + 1).padStart(4, '0');
         const commentText = document.getElementById('rm-comment').value.trim();
         const newCust = {
-            companyId: null,
+            companyId: currentCompanyId,
             customerId: custCode,
             name: document.getElementById('rm-name').value.trim() || 'Unnamed',
             phone: document.getElementById('rm-phone').value.trim() || '',
@@ -1755,7 +1763,7 @@
         const tierPrice = getTierPriceForGroupOrPkg(pkg, grp);
         const custCode = 'CUST-' + String(state.customers.length + 1).padStart(3, '0');
         const newCust = {
-            companyId: null,
+            companyId: currentCompanyId,
             customerId: custCode,
             name: document.getElementById('cm-name').value.trim() || 'Unnamed',
             phone: document.getElementById('cm-phone').value.trim() || '',
@@ -1796,7 +1804,7 @@
         const totalPkgPrice = cust ? Number(cust.paid || 0) + Number(cust.balance || 0) : amount;
         const paymentObj = {
             id: recNo,
-            companyId: cust?.companyId ?? null,
+            companyId: cust?.companyId ?? currentCompanyId ?? null,
             customerId: custId,
             fullName: cust ? cust.name : 'Unknown',
             groupId: cust ? cust.group : '',
@@ -1843,7 +1851,7 @@
 
     async function saveStaff() {
         const staffObj = {
-            companyId: null,
+            companyId: currentCompanyId,
             name: document.getElementById('st-name').value.trim() || 'Unnamed',
             role: document.getElementById('st-role').value,
             branch: document.getElementById('st-branch').value.trim() || 'Kano',
@@ -1863,7 +1871,7 @@
         const selectedCustId = document.getElementById('ac-customer')?.value || '';
         const selectedCust = state.customers.find(c => c.id === selectedCustId) || null;
         const accomObj = {
-            companyId: null,
+            companyId: currentCompanyId,
             customerId: selectedCust ? selectedCust.id : null,
             fullName: selectedCust ? selectedCust.name : '',
             groupId: grp,
@@ -1890,7 +1898,7 @@
         }
         const expCode = 'EXP-' + String(state.expenses.length + 1).padStart(3, '0');
         const expObj = {
-            companyId: null,
+            companyId: currentCompanyId,
             expenseId: expCode,
             date: new Date().toISOString().split('T')[0],
             category: document.getElementById('ex-cat').value,
@@ -1936,7 +1944,7 @@
         }
         const rfCode = 'REF-' + String(state.refunds.length + 1).padStart(3, '0');
         const rfObj = {
-            companyId: cust?.companyId ?? null,
+            companyId: cust?.companyId ?? currentCompanyId ?? null,
             refundId: rfCode,
             date: new Date().toISOString().split('T')[0],
             customerId: custId,
