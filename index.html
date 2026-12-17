@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="RAMCO Global Travel - Professional travel management system by DAGASH SOLUTIONS">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://gdpdxubygyvvtekatfml.supabase.co; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; connect-src 'self' https://gdpdxubygyvvtekatfml.supabase.co https://*.supabase.co; img-src 'self' data: https:; frame-src 'none';">
     <title>RAMCO Global Travel • DAGASH SOLUTIONS</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -217,25 +220,36 @@
             <p class="text-[13px] text-[#78716C] mt-1">Internal Staff Portal Sign In</p>
         </div>
 
-        <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
+        <form id="login-form" class="space-y-4">
             <div>
                 <label for="login-email" class="block text-xs font-medium text-[#1F1A17] mb-1.5">Work Email</label>
-                <input
+                                <input
                     type="email"
                     id="login-email"
+                    name="email"
                     placeholder="staff@ramcoglobal.com"
                     required
+                    autocomplete="email"
+                    pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+                    title="Please enter a valid email address"
+                    aria-label="Work Email"
+                    aria-required="true"
                     class="w-full px-3.5 py-2.5 bg-white border border-[#E2DDD5] rounded-lg text-sm text-[#1F1A17] placeholder-[#A8A29E] focus:outline-none focus:border-[#C27856] focus:ring-2 focus:ring-[#C27856]/15 transition"
                 >
             </div>
 
             <div>
                 <label for="login-password" class="block text-xs font-medium text-[#1F1A17] mb-1.5">Password</label>
-                <input
+                                <input
                     type="password"
                     id="login-password"
+                    name="password"
                     placeholder="Enter your password"
                     required
+                    minlength="6"
+                    autocomplete="current-password"
+                    aria-label="Password"
+                    aria-required="true"
                     class="w-full px-3.5 py-2.5 bg-white border border-[#E2DDD5] rounded-lg text-sm text-[#1F1A17] placeholder-[#A8A29E] focus:outline-none focus:border-[#C27856] focus:ring-2 focus:ring-[#C27856]/15 transition"
                 >
             </div>
@@ -742,12 +756,50 @@
     let currentDrawerFilter = '';
     let currentDrawerType = 'group';
 
-    function reportDbError(actionLabel, error) {
+        // Enhanced error handling with retry capability
+    function reportDbError(actionLabel, error, retryCallback = null) {
         if (!error) return false;
         const msg = error.message || String(error);
-        console.warn(`Supabase ${actionLabel} warning:`, msg);
+        console.error(`Supabase ${actionLabel} error:`, msg, error);
+        
+        // Check for network errors
+        const isNetworkError = msg.includes('fetch') || msg.includes('network') || msg.includes('Failed to fetch');
+        
+        if (isNetworkError && retryCallback) {
+            const retry = confirm(`Network error while trying to ${actionLabel}. Would you like to retry?`);
+            if (retry) {
+                retryCallback();
+                return true;
+            }
+        }
+        
         alert(`Could not ${actionLabel}: ${msg}`);
         return true;
+    }
+
+    // Check if online before making Supabase requests
+    function isOnline() {
+        return navigator.onLine;
+    }
+
+    // Retry logic for Supabase operations
+    async function retryOperation(operation, maxRetries = 2, delay = 1000) {
+        let lastError;
+        for (let attempt = 0; attempt <= maxRetries; attempt++) {
+            try {
+                if (!isOnline()) {
+                    throw new Error('No internet connection. Please check your network.');
+                }
+                return await operation();
+            } catch (error) {
+                lastError = error;
+                if (attempt < maxRetries) {
+                    console.warn(`Operation failed, retrying... (${attempt + 1}/${maxRetries})`);
+                    await new Promise(resolve => setTimeout(resolve, delay * (attempt + 1)));
+                }
+            }
+        }
+        throw lastError;
     }
 
     function getIssuerLabel(recordedBy = '') {
@@ -855,14 +907,19 @@
         return out;
     }
 
-    async function fetchTableMapped(sectionKey) {
+        async function fetchTableMapped(sectionKey) {
         const cfg = DB_MAP[sectionKey];
-        const { data, error } = await supabaseClient.from(cfg.table).select('*');
-        if (error) {
-            console.warn(`Supabase fetch warning for ${cfg.table}:`, error.message);
+        try {
+            const result = await retryOperation(async () => {
+                const { data, error } = await supabaseClient.from(cfg.table).select('*');
+                if (error) throw error;
+                return data;
+            });
+            return (result || []).map(row => mapRowToObj(row, cfg.cols));
+        } catch (error) {
+            console.error(`Supabase fetch error for ${cfg.table}:`, error.message);
             return null;
         }
-        return (data || []).map(row => mapRowToObj(row, cfg.cols));
     }
 
     async function loadFromSupabase() {
@@ -1103,15 +1160,23 @@
             loginBtn.innerText = 'Signing in...';
         }
 
-        try {
-            const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-            if (error || !data?.user) {
-                throw new Error(error?.message || 'Invalid email or password.');
+                try {
+            if (!isOnline()) {
+                throw new Error('No internet connection. Please check your network and try again.');
             }
+
+            const { data, error } = await retryOperation(async () => {
+                const result = await supabaseClient.auth.signInWithPassword({ email, password });
+                if (result.error || !result.data?.user) {
+                    throw new Error(result.error?.message || 'Invalid email or password.');
+                }
+                return result;
+            });
 
             const { role, branch, userName } = await resolveStaffProfile(data.user);
             login(role, userName, branch);
         } catch (err) {
+            console.error('Login error:', err);
             errorBox.innerText = err.message || 'Sign-in failed. Please try again.';
             errorBox.classList.remove('hidden');
         } finally {
@@ -1137,7 +1202,13 @@
         showPage('dashboard', document.querySelector('.nav-link'));
     }
 
-    window.addEventListener('DOMContentLoaded', async () => {
+        window.addEventListener('DOMContentLoaded', async () => {
+        // Attach login form event listener
+        const loginForm = document.getElementById('login-form');
+        if (loginForm) {
+            loginForm.addEventListener('submit', handleLoginSubmit);
+        }
+
         renderAll();
         const { data: { session } } = await supabaseClient.auth.getSession();
         if (session?.user) {
@@ -1145,7 +1216,9 @@
                 const { role, branch, userName } = await resolveStaffProfile(session.user);
                 login(role, userName, branch);
             } catch (e) {
-                await supabaseClient.auth.signOut().catch(() => {});
+                console.error('Session restoration failed:', e);
+                // Don't auto-logout on session restoration errors
+                // User can manually login if needed
             }
         }
     });
