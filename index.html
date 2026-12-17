@@ -661,23 +661,23 @@
             }
         },
         payments: {
-            table: 'payments',
-            cols: {
-                id: 'receipt_no',
-                companyId: 'company_id',
-                customerId: 'customer_id',
-                fullName: 'full_name',
-                groupId: 'group_id',
-                packageType: 'package_type',
-                packagePrice: 'package_price',
-                amount: 'amount_paid',
-                date: 'payment_date',
-                method: 'payment_method',
-                paymentType: 'payment_type',
-                status: 'status',
-                notes: 'notes'
-            }
-        },
+                    table: 'payments',
+                    cols: {
+                        id: 'receipt_no',
+                        companyId: 'company_id',
+                        customerId: 'pilgrim_id',
+                        fullName: 'full_name',
+                        groupId: 'group_id',
+                        packageType: 'package_type',
+                        packagePrice: 'package_price',
+                        amount: 'amount_paid',
+                        date: 'payment_date',
+                        method: 'payment_method',
+                        paymentType: 'payment_type',
+                        status: 'status',
+                        notes: 'notes'
+                    }
+                },
         staff: {
             table: 'profiles',
             cols: {
@@ -1862,49 +1862,83 @@
         renderAll(); closeModal('customer-modal');
     }
 
-    async function savePayment() {
-        const custId = document.getElementById('pay-customer').value;
-        const amount = Number(document.getElementById('pay-amount').value) || 0;
-        if (amount <= 0) {
-            alert('Please enter a valid payment amount greater than ₦0.');
-            return;
+    async function savePayment() { 
+            const selectedVal = document.getElementById('pay-customer').value; 
+            const amount = Number(document.getElementById('pay-amount').value) || 0; 
+            if (amount <= 0) { 
+                alert('Please enter a valid payment amount greater than ₦0.'); 
+                return; 
+            } 
+            let cust = state.customers.find(c => c.id === selectedVal || c.customerId === selectedVal); 
+        
+            let pilgrimUuid = null;
+            if (cust) {
+                if (cust.id && !cust.id.startsWith('CUST-') && cust.id.length >= 20) {
+                    pilgrimUuid = cust.id;
+                } else {
+                    const { data: existingPilgrim, error: fetchErr } = await supabaseClient
+                        .from(DB_MAP.customers.table)
+                        .select('id')
+                        .eq(DB_MAP.customers.cols.customerId, cust.customerId || cust.id)
+                        .single();
+                
+                    if (existingPilgrim && existingPilgrim.id) {
+                        pilgrimUuid = existingPilgrim.id;
+                        cust.id = pilgrimUuid;
+                    } else {
+                        const newCustRow = mapObjToRow(cust, DB_MAP.customers.cols);
+                        delete newCustRow.id;
+                        const { data: insertedPilgrim, error: insertErr } = await supabaseClient
+                            .from(DB_MAP.customers.table)
+                            .insert(newCustRow)
+                            .select('id')
+                            .single();
+                    
+                        if (insertErr || !insertedPilgrim) {
+                            alert(`Could not save pilgrim to Supabase before payment: ${insertErr?.message || 'Unknown error'}`);
+                            return;
+                        }
+                        pilgrimUuid = insertedPilgrim.id;
+                        cust.id = pilgrimUuid;
+                    }
+                }
+            }
+
+            const recNo = 'REC-' + String(state.payments.length + 1).padStart(3, '0'); 
+            const payDate = new Date().toISOString().split('T')[0]; 
+            const method = document.getElementById('pay-method').value; 
+            const recordedBy = getIssuerLabel(); 
+            const totalPkgPrice = cust ? Number(cust.paid || 0) + Number(cust.balance || 0) : amount; 
+            const paymentObj = { 
+                id: recNo, 
+                companyId: cust?.companyId ?? currentCompanyId ?? null, 
+                customerId: pilgrimUuid || selectedVal, 
+                fullName: cust ? cust.name : 'Unknown', 
+                groupId: cust ? cust.group : '', 
+                packageType: cust ? cust.package : 'Standard', 
+                packagePrice: totalPkgPrice, 
+                amount, 
+                date: payDate, 
+                method, 
+                recordedBy, 
+                paymentType: 'Installment', 
+                status: 'Paid', 
+                notes: '' 
+            }; 
+            const { error } = await supabaseClient.from(DB_MAP.payments.table).insert(mapObjToRow(paymentObj, DB_MAP.payments.cols)); 
+            if (reportDbError('save payment', error)) return; 
+            state.payments.push(paymentObj); 
+            if(cust) { 
+                cust.paid = (Number(cust.paid) || 0) + amount; 
+                cust.balance = Math.max(0, (Number(cust.balance) || 0) - amount); 
+                const { error: custErr } = await supabaseClient.from(DB_MAP.customers.table) 
+                    .update(mapObjToRow({ paid: cust.paid, balance: cust.balance }, DB_MAP.customers.cols, ['paid', 'balance'])) 
+                    .eq(DB_MAP.customers.cols.id, pilgrimUuid); 
+                if (reportDbError('update customer balance', custErr)) return; 
+            } 
+            document.getElementById('pay-amount').value = ''; 
+            renderAll(); closeModal('payment-modal'); 
         }
-        const cust = state.customers.find(c => c.id === custId);
-        const recNo = 'REC-' + String(state.payments.length + 1).padStart(3, '0');
-        const payDate = new Date().toISOString().split('T')[0];
-        const method = document.getElementById('pay-method').value;
-        const recordedBy = getIssuerLabel();
-        const totalPkgPrice = cust ? Number(cust.paid || 0) + Number(cust.balance || 0) : amount;
-        const paymentObj = {
-            id: recNo,
-            companyId: cust?.companyId ?? currentCompanyId ?? null,
-            customerId: custId,
-            fullName: cust ? cust.name : 'Unknown',
-            groupId: cust ? cust.group : '',
-            packageType: cust ? cust.package : 'Standard',
-            packagePrice: totalPkgPrice,
-            amount,
-            date: payDate,
-            method,
-            recordedBy,
-            paymentType: 'Installment',
-            status: 'Paid',
-            notes: ''
-        };
-        const { error } = await supabaseClient.from(DB_MAP.payments.table).insert(mapObjToRow(paymentObj, DB_MAP.payments.cols));
-        if (reportDbError('save payment', error)) return;
-        state.payments.push(paymentObj);
-        if(cust) {
-            cust.paid = (Number(cust.paid) || 0) + amount;
-            cust.balance = Math.max(0, (Number(cust.balance) || 0) - amount);
-            const { error: custErr } = await supabaseClient.from(DB_MAP.customers.table)
-                .update(mapObjToRow({ paid: cust.paid, balance: cust.balance }, DB_MAP.customers.cols, ['paid', 'balance']))
-                .eq(DB_MAP.customers.cols.customerId, custId);
-            if (reportDbError('update customer balance', custErr)) return;
-        }
-        document.getElementById('pay-amount').value = '';
-        renderAll(); closeModal('payment-modal');
-    }
 
     async function saveVisa() {
         const custId = document.getElementById('visa-customer').value;
