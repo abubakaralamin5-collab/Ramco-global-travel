@@ -516,6 +516,7 @@
             <div class="card overflow-hidden"><div class="table-wrap"><table class="w-full"><thead><tr><th>Name</th><th>Role</th><th>Branch</th><th>Phone</th></tr></thead><tbody id="staff-body"></tbody></table></div></div>
         </div>
 
+        
         <!-- ACCOMMODATION -->
         <div id="page-accommodation" class="page-view hidden">
             <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
@@ -1231,19 +1232,20 @@
     }
 
     function login(role, userName = '', branch = 'Kano') {
-        currentRole = role;
-        currentBranch = branch || 'Kano';
-        currentUserLabel = String(userName || '').trim()
-            ? `${String(userName).trim()} (${role})`
-            : `${role} • ${currentBranch}`;
-        document.getElementById('login-screen').style.display = 'none';
-        document.getElementById('current-role').innerText = `${role} • ${currentBranch}`;
-        document.getElementById('visa-role-note').innerText = role === 'Visa' ? '(Filtering out Visa Exclude)' : '';
-        closeSidebar();
-        renderAll();
-        loadFromSupabase();
-        showPage('dashboard', document.querySelector('.nav-link'));
-    }
+            currentRole = role;
+            currentBranch = branch || 'Kano';
+            currentUserLabel = String(userName || '').trim()
+                ? `${String(userName).trim()} (${role})`
+                : `${role} • ${currentBranch}`;
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('current-role').innerText = `${role} • ${currentBranch}`;
+            document.getElementById('visa-role-note').innerText = role === 'Visa' ? '(Filtering out Visa Exclude)' : '';
+            closeSidebar();
+            renderAll();
+            loadFromSupabase();
+            showPage('dashboard', document.querySelector('.nav-link'));
+            if (typeof startIdle === 'function') startIdle();
+        }
 
         window.addEventListener('DOMContentLoaded', async () => {
         // Attach login form event listener
@@ -1267,13 +1269,14 @@
     });
 
     async function logout() {
-        closeSidebar();
-        currentCompanyId = null;
-        currentUserLabel = 'Admin • Kano';
-        currentBranch = 'Kano';
-        await supabaseClient.auth.signOut().catch(() => {});
-        document.getElementById('login-screen').style.display = 'flex';
-    }
+            if (typeof clearIdle === 'function') clearIdle();
+            closeSidebar();
+            currentCompanyId = null;
+            currentUserLabel = 'Admin • Kano';
+            currentBranch = 'Kano';
+            await supabaseClient.auth.signOut().catch(() => {});
+            document.getElementById('login-screen').style.display = 'flex';
+        }
 
     function showPage(pageId, linkElement) {
         document.querySelectorAll('.page-view').forEach(p => p.classList.add('hidden'));
