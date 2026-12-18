@@ -192,19 +192,62 @@
             display: inline-block;
         }
         @media print {
-            body * { visibility: hidden; }
-            #receipt-print-area, #receipt-print-area * { visibility: visible; }
-            #receipt-print-area {
-                position: fixed;
-                left: 0;
-                top: 0;
-                width: 100%;
-                background: #fff !important;
-                box-shadow: none !important;
-                border: none !important;
-            }
-        }
-    </style>
+                    body * { visibility: hidden; }
+                    #receipt-print-area, #receipt-print-area * { visibility: visible; }
+                    #receipt-print-area {
+                        position: fixed;
+                        left: 0;
+                        top: 0;
+                        width: 100%;
+                        background: #fff !important;
+                        box-shadow: none !important;
+                        border: none !important;
+                    }
+                }
+
+                /* Mobile Layout Optimizations */
+                * { box-sizing: border-box; }
+                body, html { overflow-x: hidden; }
+                @media (max-width: 768px) {
+                    #workspace { padding: 16px !important; }
+                    #page-dashboard > .grid:first-of-type {
+                        display: grid !important;
+                        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                        gap: 12px !important;
+                    }
+                    #page-dashboard > .grid:first-of-type > .card {
+                        padding: 16px !important;
+                    }
+                    #page-dashboard > .grid:first-of-type > .card:last-child:nth-child(odd) {
+                        grid-column: span 2 !important;
+                    }
+                    #sidebar {
+                        width: 82% !important;
+                        max-width: 320px !important;
+                    }
+                    #sidebar .nav-link {
+                        min-height: 48px !important;
+                        display: flex !important;
+                        align-items: center !important;
+                        margin-bottom: 8px !important;
+                        padding: 0 16px !important;
+                    }
+                    header {
+                        padding: 12px 16px !important;
+                    }
+                    .modal-content {
+                        max-width: 92vw !important;
+                        padding: 16px !important;
+                    }
+                    input, select, textarea {
+                        min-height: 44px !important;
+                    }
+                    table th, table td {
+                        padding: 10px 12px !important;
+                        font-size: 13px !important;
+                    }
+                }
+            </style>
 </head>
 <body class="min-h-screen md:h-screen md:overflow-hidden flex flex-col md:flex-row">
 
