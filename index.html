@@ -31,6 +31,10 @@
         .badge-blue { background: linear-gradient(180deg, #EEF8FF 0%, #D4ECFD 100%); color: #0369a1; }
         .sidebar-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 35; display: none; }
         .sidebar-backdrop.open { display: block; }
+        .drawer-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 40; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+        .drawer-overlay.open { opacity: 1; pointer-events: auto; }
+        .drawer { position: fixed; top: 0; right: -100%; width: 100%; max-width: 680px; height: 100%; background: linear-gradient(180deg, #FFFFFF 0%, #FAF7F2 100%); z-index: 50; transition: right 0.3s ease-in-out; box-shadow: -6px 0 18px rgba(45,27,17,0.16); display: flex; flex-direction: column; }
+        .drawer.open { right: 0; }
         .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 60; display: none; align-items: center; justify-content: center; padding: 16px; }
         .modal-overlay.open { display: flex; }
         .modal-content { background: linear-gradient(180deg, #FFFFFF 0%, #FAF7F2 100%); border-radius: 14px; border: 1px solid #DFD4C8; box-shadow: 0 14px 30px rgba(45,27,17,0.24); width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; }
@@ -62,6 +66,9 @@
 <div id="login-screen" class="fixed inset-0 z-[100] flex items-center justify-center bg-[#F7F6F2] px-4 overflow-y-auto py-8">
     <div class="bg-white rounded-2xl border border-[#ECE7E1] px-6 py-9 w-full max-w-[420px]">
         <div class="text-center mb-7">
+            <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto mb-4 border-[1.5px] border-[#D8A88E] p-2.5 shadow-[0_2px_8px_rgba(45,27,17,0.05)]">
+                <img src="logo.png" alt="RAMCO Global Travel" class="w-full h-full object-contain" onerror="this.outerHTML='<div class=\'text-center leading-tight\'><div class=\'text-sm font-extrabold tracking-tight text-[#2d1b11]\'>RAMCO</div><div class=\'text-[8px] font-semibold tracking-wider text-[#8C7A6B] uppercase\'>Global Travel Ltd</div></div>'">
+            </div>
             <h1 class="text-xl font-bold text-[#141414]">RAMCO Global Travel Ltd</h1>
             <p class="text-[13px] text-[#78716C] mt-1">Internal Staff Portal Sign In</p>
         </div>
@@ -79,9 +86,17 @@
 <div id="sidebar-backdrop" class="sidebar-backdrop md:hidden" onclick="closeSidebar()"></div>
 
 <aside id="sidebar" class="fixed md:static inset-y-0 left-0 w-64 sidebar-bg text-white flex flex-col h-full shrink-0 z-40 transform -translate-x-full md:translate-x-0 transition-transform duration-200 ease-out">
-    <div class="px-4 pt-5 pb-4 border-b border-white/15">
-        <div class="text-sm font-bold text-white">RAMCO Global Travel</div>
-        <div class="text-[10px] uppercase tracking-widest font-semibold text-white/80 mt-0.5">DAGASH SOLUTIONS</div>
+    <div class="px-4 md:px-5 pt-5 pb-4 border-b border-white/15">
+        <div class="flex items-start justify-between gap-2">
+            <div class="w-full">
+                <div class="logo-box w-full flex justify-center py-2.5 mb-2.5">
+                    <img src="logo.png" alt="RAMCO Global Travel" class="h-10 md:h-11 object-contain" onerror="this.outerHTML='<div class=\'text-center leading-tight\'><div class=\'text-sm font-extrabold text-[#2d1b11] tracking-wide\'>RAMCO</div><div class=\'text-[8px] font-semibold tracking-wider text-[#8C7A6B] uppercase\'>Global Travel Ltd</div></div>'">
+                </div>
+                <div class="text-sm font-bold text-white leading-tight">RAMCO Global Travel</div>
+                <div class="text-[10px] uppercase tracking-widest font-semibold text-white/80 mt-0.5">DAGASH SOLUTIONS</div>
+            </div>
+            <button onclick="closeSidebar()" class="md:hidden w-8 h-8 rounded-lg hover:bg-white/10 flex items-center justify-center text-white shrink-0"><i class="fa-solid fa-times"></i></button>
+        </div>
     </div>
     <div class="px-4 py-2.5 border-b border-white/15 flex items-center justify-between bg-black/10">
         <div class="text-xs text-white/85">Role: <span id="current-role" class="text-white font-bold">Admin • Kano</span></div>
@@ -96,6 +111,10 @@
         <a href="#" onclick="showPage('visa', this)" class="nav-link flex items-center px-3.5 py-2.5"><i class="fa-solid fa-passport w-5 mr-3"></i> Visa Applications</a>
         <a href="#" onclick="showPage('groups', this)" class="nav-link flex items-center px-3.5 py-2.5"><i class="fa-solid fa-plane-departure w-5 mr-3"></i> Travel Groups</a>
         <a href="#" onclick="showPage('staff', this)" class="nav-link flex items-center px-3.5 py-2.5"><i class="fa-solid fa-user-check w-5 mr-3"></i> Staff</a>
+        <a href="#" onclick="showPage('accommodation', this)" class="nav-link flex items-center px-3.5 py-2.5"><i class="fa-solid fa-hotel w-5 mr-3"></i> Accommodation</a>
+        <a href="#" onclick="showPage('expenses', this)" class="nav-link flex items-center px-3.5 py-2.5"><i class="fa-solid fa-receipt w-5 mr-3"></i> Expenses</a>
+        <a href="#" onclick="showPage('transport', this)" class="nav-link flex items-center px-3.5 py-2.5"><i class="fa-solid fa-bus w-5 mr-3"></i> Transportation</a>
+        <a href="#" onclick="showPage('refunds', this)" class="nav-link flex items-center px-3.5 py-2.5"><i class="fa-solid fa-rotate-left w-5 mr-3"></i> Refunds</a>
         <a href="#" onclick="showPage('reports', this)" class="nav-link flex items-center px-3.5 py-2.5"><i class="fa-solid fa-chart-line w-5 mr-3"></i> Custom Reports</a>
     </nav>
 </aside>
@@ -114,8 +133,7 @@
         </div>
     </header>
 
-    <div class="flex-1 md:overflow-y-auto p-4 sm:p-6 lg:p-8" id="workspace">
-        <div id="page-dashboard" class="page-view space-y-6">
+    <div class="flex-1 md:overflow-y-auto p-4 sm:p-6 lg:p-8" id="workspace">        <div id="page-dashboard" class="page-view space-y-6">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div class="card p-5"><span class="text-[11px] text-[#7A6A5E] font-bold uppercase">Active Groups</span><div id="kpi-groups-count" class="text-2xl font-extrabold mt-1">0</div><div id="kpi-groups-sub" class="text-xs text-[#8C7A6B] mt-1.5">0 / 0 pilgrims</div></div>
                 <div class="card p-5"><span class="text-[11px] text-[#7A6A5E] font-bold uppercase">Total Package Value</span><div id="kpi-total-value" class="text-2xl font-extrabold mt-1">₦0</div></div>
@@ -173,23 +191,29 @@
         </div>
 
         <div id="page-accommodation" class="page-view hidden">
-            <div class="flex justify-between items-center mb-6"><p class="text-sm text-[#8C7A6B]">Hotel and room allocations.</p><button onclick="openModal('accom-modal')" class="btn-primary px-4 py-2 rounded-lg text-sm"><i class="fa-solid fa-plus mr-2"></i>Add Allocation</button></div>
+            <div class="flex justify-between items-center mb-6">
+                <div class="flex flex-wrap items-center gap-2">
+                    <p class="text-sm text-[#8C7A6B]">Hotel and room allocations.</p>
+                    <span class="badge badge-blue"><i class="fa-regular fa-file-lines mr-1"></i>Google Doc Sync Coming Soon</span>
+                </div>
+                <button onclick="openModal('accom-modal')" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium"><i class="fa-solid fa-plus mr-2"></i>Add Allocation</button>
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="accom-grid"></div>
         </div>
 
         <div id="page-expenses" class="page-view hidden">
-            <div class="flex justify-between items-center mb-6"><p class="text-sm text-[#8C7A6B]">Operational expenses.</p><button onclick="openModal('expense-modal')" class="btn-primary px-4 py-2 rounded-lg text-sm"><i class="fa-solid fa-plus mr-2"></i>Add Expense</button></div>
-            <div class="card p-5 mb-6 flex justify-between"><div class="text-sm font-medium">Total Spend</div><div class="text-xl font-bold text-[#B86140]" id="expense-total">₦0</div></div>
+            <div class="flex justify-between items-center mb-6"><p class="text-sm text-[#8C7A6B]">Operational expenses.</p><button onclick="openModal('expense-modal')" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium"><i class="fa-solid fa-plus mr-2"></i>Add Expense</button></div>
+            <div class="card p-5 mb-6 flex items-center justify-between"><div class="text-sm font-medium">Total Spend</div><div class="text-xl font-bold text-[#B86140]" id="expense-total">₦0</div></div>
             <div class="card overflow-hidden"><div class="table-wrap"><table class="w-full"><thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th></tr></thead><tbody id="expenses-body"></tbody></table></div></div>
         </div>
 
         <div id="page-transport" class="page-view hidden">
-            <div class="flex justify-between items-center mb-6"><p class="text-sm text-[#8C7A6B]">Transport manifests.</p><button onclick="openModal('transport-modal')" class="btn-primary px-4 py-2 rounded-lg text-sm"><i class="fa-solid fa-plus mr-2"></i>Add Trip</button></div>
+            <div class="flex justify-between items-center mb-6"><p class="text-sm text-[#8C7A6B]">Flight, bus, and transfer manifests.</p><button onclick="openModal('transport-modal')" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium"><i class="fa-solid fa-plus mr-2"></i>Add Trip</button></div>
             <div class="card overflow-hidden"><div class="table-wrap"><table class="w-full"><thead><tr><th>Route</th><th>Date</th><th>Type</th><th>Status</th><th>Pilgrims</th></tr></thead><tbody id="transport-body"></tbody></table></div></div>
         </div>
 
         <div id="page-refunds" class="page-view hidden">
-            <div class="flex justify-between items-center mb-6"><p class="text-sm text-[#8C7A6B]">Refund requests.</p><button onclick="openModal('refund-modal')" class="btn-primary px-4 py-2 rounded-lg text-sm"><i class="fa-solid fa-plus mr-2"></i>New Refund</button></div>
+            <div class="flex justify-between items-center mb-6"><p class="text-sm text-[#8C7A6B]">Refund requests.</p><button onclick="openModal('refund-modal')" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium"><i class="fa-solid fa-plus mr-2"></i>New Refund</button></div>
             <div class="card overflow-hidden"><div class="table-wrap"><table class="w-full"><thead><tr><th>Customer</th><th>Amount</th><th>Reason</th><th>Status</th><th>Actions</th></tr></thead><tbody id="refunds-body"></tbody></table></div></div>
         </div>
 
@@ -203,7 +227,7 @@
             <div class="card overflow-hidden"><div class="table-wrap"><table class="w-full"><thead><tr><th>Customer</th><th>Group</th><th>Package</th><th>Visa Status</th><th>Payment</th><th>Balance</th></tr></thead><tbody id="reports-body"></tbody></table></div></div>
         </div>
     </div>
-</main><!-- DRAWER -->
+</main><!-- MODALS -->
 <div class="modal-overlay" id="group-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">New Travel Group</h3>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
 <div><label class="text-xs font-medium">Group Type</label><select id="gm-type" class="w-full recessed-input rounded px-3 py-2 text-sm" onchange="updateGroupCode()"><option value="UMRAH">Umrah</option><option value="HAJJ">Hajj</option></select></div>
@@ -266,9 +290,7 @@
 
 <div class="modal-overlay" id="pricing-modal"><div class="modal-content p-5 sm:p-6"><h3 id="pricing-modal-title" class="text-lg font-bold mb-4 text-[#B86140]">New Package</h3><input type="hidden" id="pm-edit-id"><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div class="sm:col-span-2"><label class="text-xs font-medium">Package Name</label><input type="text" id="pm-name" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Economy Price</label><input type="number" id="pm-eco" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Standard Price</label><input type="number" id="pm-std" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">VIP Price</label><input type="number" id="pm-vip" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Visa Price</label><input type="number" id="pm-visa" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Flight Price</label><input type="number" id="pm-flight" class="w-full recessed-input rounded px-3 py-2 text-sm"></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('pricing-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="savePricing()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Package</button></div></div></div>
 
-<div class="modal-overlay" id="receipt-modal"><div class="modal-content p-5 sm:p-6 max-w-md"><div id="receipt-print-area" class="bg-white p-5 rounded-xl border border-[#DFD4C8]"><div class="text-center border-b border-dashed pb-4 mb-4"><div class="text-base font-extrabold text-[#2d1b11]">RAMCO GLOBAL TRAVEL LTD</div><div class="text-[11px] text-[#8C7A6B] uppercase">Kano Branch • DAGASH SOLUTIONS</div></div><div class="space-y-2 text-sm"><div class="flex justify-between"><span>Receipt No:</span><span id="rc-id">-</span></div><div class="flex justify-between"><span>Date:</span><span id="rc-date">-</span></div><div class="flex justify-between"><span>Customer:</span><span id="rc-customer">-</span></div><div class="flex justify-between"><span>Customer ID:</span><span id="rc-cust-id">-</span></div><div class="flex justify-between"><span>Phone:</span><span id="rc-phone">-</span></div><div class="flex justify-between"><span>Group / Pkg:</span><span id="rc-group-pkg">-</span></div><div class="flex justify-between"><span>Method:</span><span id="rc-method">-</span></div><div class="flex justify-between"><span>Issued By:</span><span id="rc-issued-by">-</span></div><div class="flex justify-between font-bold"><span>Amount Paid:</span><span id="rc-amount">₦0</span></div><div class="flex justify-between text-xs"><span>Balance:</span><span id="rc-balance">₦0</span></div></div></div><div class="flex justify-end gap-2 mt-4"><button onclick="closeModal('receipt-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Close</button><button onclick="window.print()" class="btn-primary px-4 py-2 rounded-lg text-sm">Print</button></div></div></div>
-
-<script>
+<div class="modal-overlay" id="receipt-modal"><div class="modal-content p-5 sm:p-6 max-w-md"><div id="receipt-print-area" class="bg-white p-5 rounded-xl border border-[#DFD4C8]"><div class="text-center border-b border-dashed pb-4 mb-4"><div class="text-base font-extrabold text-[#2d1b11]">RAMCO GLOBAL TRAVEL LTD</div><div class="text-[11px] text-[#8C7A6B] uppercase">Kano Branch • DAGASH SOLUTIONS</div></div><div class="space-y-2 text-sm"><div class="flex justify-between"><span>Receipt No:</span><span id="rc-id">-</span></div><div class="flex justify-between"><span>Date:</span><span id="rc-date">-</span></div><div class="flex justify-between"><span>Customer:</span><span id="rc-customer">-</span></div><div class="flex justify-between"><span>Customer ID:</span><span id="rc-cust-id">-</span></div><div class="flex justify-between"><span>Phone:</span><span id="rc-phone">-</span></div><div class="flex justify-between"><span>Group / Pkg:</span><span id="rc-group-pkg">-</span></div><div class="flex justify-between"><span>Method:</span><span id="rc-method">-</span></div><div class="flex justify-between"><span>Issued By:</span><span id="rc-issued-by">-</span></div><div class="flex justify-between font-bold"><span>Amount Paid:</span><span id="rc-amount">₦0</span></div><div class="flex justify-between text-xs"><span>Balance:</span><span id="rc-balance">₦0</span></div></div></div><div class="flex justify-end gap-2 mt-4"><button onclick="closeModal('receipt-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Close</button><button onclick="window.print()" class="btn-primary px-4 py-2 rounded-lg text-sm">Print</button></div></div></div><script>
     const SUPABASE_URL = 'https://gdpdxubygyvvtekatfml.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdkcGR4dWJ5Z3l2dnRla2F0Zm1sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwMzAwNDgsImV4cCI6MjExMDYwNjA0OH0.c-3q-1g39zzXHjP4H5KebZpk91ML9xNwoLo_jKQ8HAw';
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -486,7 +508,7 @@
         document.getElementById(`page-${pageId}`).classList.remove('hidden');
         document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
         if (linkElement) linkElement.classList.add('active');
-        const titles = { dashboard: 'Operations Overview', pricing: 'Package Pricing', registrations: 'Registrations', customers: 'Customer Directory', payments: 'Payment Records', visa: 'Visa Applications', groups: 'Travel Groups', staff: 'Staff Directory', accommodation: 'Accommodation', expenses: 'Expenses', transport: 'Transportation', refunds: 'Refunds', reports: 'Custom Reports' };
+        const titles = { dashboard: 'Operations Overview', pricing: 'Package Pricing', registrations: 'Registrations', customers: 'Customer Directory', payments: 'Payment Records', visa: 'Visa Applications', groups: 'Travel Groups', staff: 'Staff Directory', accommodation: 'Accommodation', expenses: 'Operational Expenses', transport: 'Transportation', refunds: 'Refunds', reports: 'Custom Reports' };
         document.getElementById('page-title').innerText = titles[pageId] || 'Dashboard';
         if (pageId === 'visa') renderVisa();
         if (pageId === 'reports') renderReports();
