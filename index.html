@@ -2199,5 +2199,34 @@
         window.URL.revokeObjectURL(url);
     }
 </script>
+/* RAMCO_PATCH_V1 */
+<script>
+function buildTravelGroupId(type, name) {
+  const pref = String(type || '').toUpperCase() === 'HAJJ' ? 'HAJJ-' : 'UM-';
+  const slug = String(name || '').toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  return pref + slug;
+}
+const IDLE_MS = 30000;
+let idleTimer = null;
+const idleEvts = ['mousemove', 'keydown', 'click', 'touchstart', 'scroll'];
+function clearIdle() {
+  if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; }
+  idleEvts.forEach((e) => window.removeEventListener(e, resetIdle));
+}
+function resetIdle() {
+  if (idleTimer) clearTimeout(idleTimer);
+  idleTimer = setTimeout(async () => {
+    clearIdle();
+    try { if (window.supabaseClient) await supabaseClient.auth.signOut(); } catch (_) {}
+    Object.keys(localStorage).filter((k) => k.startsWith('sb-') || k.includes('ramco_auth')).forEach((k) => localStorage.removeItem(k));
+    window.location.reload();
+  }, IDLE_MS);
+}
+function startIdle() {
+  clearIdle();
+  idleEvts.forEach((e) => window.addEventListener(e, resetIdle, { passive: true }));
+  resetIdle();
+}
+</script>
 </body>
 </html>
