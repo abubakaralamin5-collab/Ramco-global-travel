@@ -1620,7 +1620,11 @@
                         <td><span class="badge ${getBadge(c.visaStatus)}">${escapeHtml(c.visaStatus)}</span></td>
                         <td><span class="badge ${getBadge(payStatus)}">${escapeHtml(payStatus)}</span></td>
                         <td class="text-red-600 font-medium">₦${Number(c.balance || 0).toLocaleString()}</td>
-                        <td><button onclick="openDrawer('${escapeJsSingleQuote(c.group)}', 'group')" class="text-[#B86140] hover:underline text-xs font-medium">Drawer</button></td>
+                        <td>
+                            ${Number(c.balance) > 0 ? '<button onclick="payBalance(\'' + escapeJsSingleQuote(c.id) + '\')" class="text-green-600 hover:underline text-xs font-medium mr-2">Pay Balance</button>' : ''}
+                            <button onclick="openDrawer('${escapeJsSingleQuote(c.group)}', 'group')" class="text-[#B86140] hover:underline text-xs font-medium mr-2">Drawer</button>
+                            ${currentRole === 'Admin' ? '<button onclick="adminDelete(\'customer\', \'' + escapeJsSingleQuote(c.id) + '\', \'' + escapeJsSingleQuote(c.name) + '\')" class="text-red-600 hover:underline text-xs font-medium">Delete</button>' : ''}
+                        </td>
                     </tr>
                 `;
             }).join('')
