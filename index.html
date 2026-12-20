@@ -255,6 +255,11 @@
             header button { white-space: nowrap !important; }
         }
         .group-card .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; font-variant-numeric: tabular-nums; }
+    
+        .modal.hidden { display: none !important; }
+        .modal-overlay.hidden { display: none !important; }
+        /* Hide package pricing nav link */
+        a[onclick*="showPage('pricing'"] { display: none !important; }
     </style>
 </head>
 <body class="min-h-screen md:h-screen md:overflow-hidden flex flex-col md:flex-row">
@@ -740,7 +745,7 @@
 
 <!-- RECEIPT MODAL -->
 
-<div id="customer-modal" class="modal hidden">
+<div class="modal-overlay modal hidden" id="customer-modal">
     <div class="modal-content p-5 sm:p-6">
         <h3 class="text-lg font-bold mb-4 text-[#B86140]">Add Customer</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
@@ -2578,6 +2583,82 @@ function startIdle() {
         document.getElementById('cust-calc-flight').innerText = '₦' + activeFlight.toLocaleString();
         document.getElementById('cust-calc-total').innerText = '₦' + total.toLocaleString();
         document.getElementById('cm-balance-preview').value = '₦' + balance.toLocaleString();
+    }
+
+    let editingGroupId = null;
+
+    function editGroup(groupName) {
+        const meta = state.groupMeta.find(m => m.name === groupName || m.groupId === groupName);
+        if (!meta) return;
+        editingGroupId = meta.id || meta.name;
+        document.getElementById('gm-name').value = meta.name || '';
+        document.getElementById('gm-code').value = meta.code || '';
+        document.getElementById('gm-tier').value = meta.tier || 'Standard';
+        document.getElementById('gm-capacity').value = meta.capacity || 20;
+        document.getElementById('gm-start').value = meta.startDate || '';
+        document.getElementById('gm-end').value = meta.endDate || '';
+        document.getElementById('gm-status').value = meta.status || 'Planning';
+        document.getElementById('gm-eco').value = meta.economyPrice || 0;
+        document.getElementById('gm-std').value = meta.standardPrice || 0;
+        document.getElementById('gm-vip').value = meta.vipPrice || 0;
+        document.getElementById('gm-visa').value = meta.visaPrice || 0;
+        document.getElementById('gm-flight').value = meta.flightPrice || 0;
+        openModal('group-modal');
+    }
+
+    async function saveGroup() {
+        const name = document.getElementById('gm-name').value.trim();
+        if (!name) {
+            alert('Please enter a group name.');
+            return;
+        }
+        const type = document.getElementById('gm-type').value || 'Umrah';
+        const code = document.getElementById('gm-code').value.trim() || ((type.toLowerCase() === 'hajj' ? 'HAJJ-' : 'UM-') + name.toUpperCase().replace(/\s+/g, '-'));
+        const tier = document.getElementById('gm-tier').value || 'Standard';
+        const capacity = Math.max(1, Number(document.getElementById('gm-capacity').value) || 20);
+        const startDate = document.getElementById('gm-start').value || new Date().toISOString().split('T')[0];
+        const endDate = document.getElementById('gm-end').value || startDate;
+        const status = document.getElementById('gm-status').value || 'Planning';
+        const economyPrice = Number(document.getElementById('gm-eco').value) || 0;
+        const standardPrice = Number(document.getElementById('gm-std').value) || 0;
+        const vipPrice = Number(document.getElementById('gm-vip').value) || 0;
+        const visaPrice = Number(document.getElementById('gm-visa').value) || 0;
+        const flightPrice = Number(document.getElementById('gm-flight').value) || 0;
+
+        const grpObj = {
+            companyId: currentCompanyId,
+            groupId: code,
+            name,
+            code,
+            tier,
+            startDate,
+            endDate,
+            capacity,
+            status,
+            economyPrice,
+            standardPrice,
+            vipPrice,
+            visaPrice,
+            flightPrice,
+            notes: ''
+        };
+
+        if (editingGroupId) {
+            const { error } = await supabaseClient
+                .from(DB_MAP.groups.table)
+                .update(mapObjToRow(grpObj, DB_MAP.groups.cols))
+                .eq('group_name', editingGroupId);
+            if (reportDbError('update group', error)) return;
+            editingGroupId = null;
+        } else {
+            const { error } = await supabaseClient.from(DB_MAP.groups.table).insert(mapObjToRow(grpObj, DB_MAP.groups.cols));
+            if (reportDbError('save group', error)) return;
+        }
+
+        document.getElementById('gm-name').value = '';
+        document.getElementById('gm-code').value = '';
+        await loadFromSupabase();
+        closeModal('group-modal');
     }
 </script>
 </body>
