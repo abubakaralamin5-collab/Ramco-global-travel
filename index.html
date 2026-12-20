@@ -740,66 +740,12 @@
         </div>
     </div>
 </div>
-<div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">Add Customer</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div><label class="text-xs font-medium">Full Name</label><input type="text" id="cm-name" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Phone</label><input type="text" id="cm-phone" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Group</label><input type="text" id="cm-group" placeholder="" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Package</label><select id="cm-package" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Economy</option><option>Standard</option><option>VIP</option></select></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('customer-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveCustomer()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Customer</button></div></div></div>
+<div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">Add Customer</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div><label class="text-xs font-medium">Full Name</label><input type="text" id="cm-name" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Phone</label><input type="text" id="cm-phone" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Group</label><select id="cm-group" class="w-full recessed-input rounded px-3 py-2 text-sm"><option value="">Select Travel Group</option></select></div><div><label class="text-xs font-medium">Package</label><select id="cm-package" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Economy</option><option>Standard</option><option>VIP</option></select></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('customer-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveCustomer()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Customer</button></div></div></div>
 <div class="modal-overlay" id="payment-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">Record Payment</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div class="sm:col-span-2"><label class="text-xs font-medium">Customer</label><select id="pay-customer" class="w-full recessed-input rounded px-3 py-2 text-sm"></select></div><div><label class="text-xs font-medium">Amount (₦)</label><input type="number" id="pay-amount" min="1" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Method</label><select id="pay-method" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Bank Transfer</option><option>Cash</option><option>Card</option><option>POS</option><option>Mobile Money</option><option>Cheque</option><option>Other</option></select></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('payment-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="savePayment()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Payment</button></div></div></div>
 
 <!-- RECEIPT MODAL -->
 
-<div class="modal-overlay modal hidden" id="customer-modal">
-    <div class="modal-content p-5 sm:p-6">
-        <h3 class="text-lg font-bold mb-4 text-[#B86140]">Add Customer</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-            <div>
-                <label class="text-xs font-medium">Full Name</label>
-                <input type="text" id="cm-name" class="w-full recessed-input rounded px-3 py-2 text-sm">
-            </div>
-            <div>
-                <label class="text-xs font-medium">Phone</label>
-                <input type="text" id="cm-phone" class="w-full recessed-input rounded px-3 py-2 text-sm">
-            </div>
-            <div class="sm:col-span-2">
-                <label class="text-xs font-medium">Travel Group *</label>
-                <select id="cm-group" onchange="updateCustomerPrice()" class="w-full recessed-input rounded px-3 py-2 text-sm">
-                    <option value="">Select Travel Group...</option>
-                </select>
-            </div>
-            <div>
-                <label class="text-xs font-medium">Package Tier</label>
-                <select id="cm-package" onchange="updateCustomerPrice()" class="w-full recessed-input rounded px-3 py-2 text-sm">
-                    <option value="">Select Package</option>
-                    <option value="VIP">VIP</option>
-                    <option value="Standard">Standard</option>
-                    <option value="Economy">Economy</option>
-                </select>
-            </div>
-            <div>
-                <label class="text-xs font-medium">Registration Type</label>
-                <select id="cm-mode" class="w-full recessed-input rounded px-3 py-2 text-sm">
-                    <option value="Individual">Individual</option>
-                    <option value="Group">Group</option>
-                    <option value="Family">Family</option>
-                </select>
-            </div>
-            <div>
-                <label class="text-xs font-medium">Needs Visa?</label>
-                <select id="cm-visa-toggle" onchange="updateCustomerPrice()" class="w-full recessed-input rounded px-3 py-2 text-sm">
-                    <option value="yes">Yes (Include Visa Fee)</option>
-                    <option value="no">No (Exclude Visa Fee)</option>
-                </select>
-            </div>
-            <div>
-                <label class="text-xs font-medium">Flight Ticket?</label>
-                <select id="cm-flight-toggle" onchange="updateCustomerPrice()" class="w-full recessed-input rounded px-3 py-2 text-sm">
-                    <option value="yes">Yes (Include Flight Fee)</option>
-                    <option value="no">No (Exclude Flight Fee)</option>
-                </select>
-            </div>
-            <div class="sm:col-span-2 bg-[#F1EAE0] p-3 rounded-lg border border-[#DFD4C8] space-y-1 text-xs">
-                <div class="flex justify-between font-medium"><span>Base Tier Price:</span><span id="cust-calc-tier">₦0</span></div>
-                <div class="flex justify-between font-medium"><span>Visa Fee:</span><span id="cust-calc-visa">₦0</span></div>
-                <div class="flex justify-between font-medium"><span>Flight Fee:</span><span id="cust-calc-flight">₦0</span></div>
-                <div class="flex justify-between font-bold text-sm border-t border-[#DFD4C8] pt-1 text-[#2d1b11]"><span>Total Package Price:</span><span id="cust-calc-total">₦0</span></div>
-            </div>
+
             <div>
                 <label class="text-xs font-medium">Amount Paid Now (₦)</label>
                 <input type="number" id="cm-paid" oninput="updateCustomerPrice()" value="0" min="0" class="w-full recessed-input rounded px-3 py-2 text-sm">
@@ -2660,7 +2606,43 @@ function startIdle() {
         await loadFromSupabase();
         closeModal('group-modal');
     }
+
+function populateCustomerGroupDropdown() {
+  var s = document.getElementById('cm-group');
+  if (!s) return;
+  var cur = s.value;
+  s.innerHTML = '<option value="">Select Travel Group</option>';
+  var groups = (window.state && state.groups) || [];
+  groups.forEach(function(g) {
+    var o = document.createElement('option');
+    o.value = g.id || g.trip_code || g.group_name;
+    o.textContent = (g.group_name || g.name || '') + ' (' + (g.trip_code || g.group_id || '') + ')';
+    s.appendChild(o);
+  });
+  if (cur) s.value = cur;
+}
+(function(){
+  var oldOpen = window.openModal;
+  window.openModal = function(id) {
+    if (oldOpen) oldOpen(id);
+    if (id === 'customer-modal') {
+      populateCustomerGroupDropdown();
+      // fallback: fetch groups from Supabase if state.groups empty
+      if ((!window.state || !state.groups || !state.groups.length) && typeof supabaseClient !== 'undefined') {
+        supabaseClient.from('groups').select('*').then(function(res){
+          if (res && res.data && res.data.length) {
+            window.state = window.state || {};
+            state.groups = res.data;
+            populateCustomerGroupDropdown();
+          }
+        });
+      }
+    }
+  };
+})();
 </script>
 </body>
 </html>
+
+
 
