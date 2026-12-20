@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -6,7 +6,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="description" content="RAMCO Global Travel - Professional travel management system by DAGASH SOLUTIONS">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://gdpdxubygyvvtekatfml.supabase.co; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; connect-src 'self' https://gdpdxubygyvvtekatfml.supabase.co https://*.supabase.co; img-src 'self' data: https:; frame-src 'none';">
-    <title>RAMCO Global Travel â€¢ DAGASH SOLUTIONS</title>
+    <title>RAMCO Global Travel • DAGASH SOLUTIONS</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -332,7 +332,7 @@
         </div>
     </div>
     <div class="px-4 md:px-5 py-2.5 border-b border-white/15 flex items-center justify-between bg-black/10">
-        <div class="text-xs text-white/85">Role: <span id="current-role" class="text-white font-bold">Admin â€¢ Kano</span></div>
+        <div class="text-xs text-white/85">Role: <span id="current-role" class="text-white font-bold">Admin • Kano</span></div>
         <button onclick="logout()" aria-label="Logout" title="Logout" class="text-xs text-white/85 hover:text-white font-medium"><i class="fa-solid fa-right-from-bracket"></i></button>
     </div>
     <nav class="flex-1 overflow-y-auto py-3 px-3 text-sm">
@@ -361,7 +361,7 @@
             </button>
             <div class="flex flex-wrap items-center gap-2 min-w-0">
                 <h1 id="page-title" class="text-lg sm:text-xl font-bold text-gray-900 truncate">Operations Overview</h1>
-                <span class="text-[11px] bg-[#F7F5F0] text-[#8C7A6B] px-2.5 py-0.5 rounded-full font-medium border border-[#DFD4C8] shadow-inner">RAMCO GLOBAL TRAVEL â€¢ Kano Branch</span>
+                <span class="text-[11px] bg-[#F7F5F0] text-[#8C7A6B] px-2.5 py-0.5 rounded-full font-medium border border-[#DFD4C8] shadow-inner">RAMCO GLOBAL TRAVEL • Kano Branch</span>
             </div>
         </div>
         <div class="flex flex-wrap items-center gap-2 sm:gap-3 w-full sm:w-auto justify-end">
@@ -395,8 +395,8 @@
                         <span class="text-[11px] text-[#7A6A5E] font-bold uppercase tracking-wider">Total Package Value</span>
                         <span class="w-7 h-7 rounded-full bg-[#FAF2EC] border border-[#E6D3C4] flex items-center justify-center text-[#B86140] text-xs"><i class="fa-solid fa-arrow-trend-up"></i></span>
                     </div>
-                    <div id="kpi-total-value" class="text-2xl sm:text-3xl font-extrabold text-[#1f1612]">â‚¦0</div>
-                    <div id="kpi-total-sub" class="text-xs text-[#8C7A6B] mt-1.5">Discounts: â‚¦0</div>
+                    <div id="kpi-total-value" class="text-2xl sm:text-3xl font-extrabold text-[#1f1612]">₦0</div>
+                    <div id="kpi-total-sub" class="text-xs text-[#8C7A6B] mt-1.5">Discounts: ₦0</div>
                 </div>
 
                 <div class="card p-5">
@@ -404,7 +404,7 @@
                         <span class="text-[11px] text-[#7A6A5E] font-bold uppercase tracking-wider">Total Collected</span>
                         <span class="w-7 h-7 rounded-full bg-[#E8FBF2] border border-[#BCEBD4] flex items-center justify-center text-[#16A34A] text-xs"><i class="fa-regular fa-circle-check"></i></span>
                     </div>
-                    <div id="kpi-collected" class="text-2xl sm:text-3xl font-extrabold text-[#16A34A]">â‚¦0</div>
+                    <div id="kpi-collected" class="text-2xl sm:text-3xl font-extrabold text-[#16A34A]">₦0</div>
                     <div id="kpi-collected-sub" class="text-xs text-[#8C7A6B] mt-1.5">0% collection rate</div>
                 </div>
 
@@ -413,7 +413,7 @@
                         <span class="text-[11px] text-[#7A6A5E] font-bold uppercase tracking-wider">Outstanding Balance</span>
                         <span class="w-7 h-7 rounded-full bg-[#FAF2EC] border border-[#E6D3C4] flex items-center justify-center text-[#B86140] text-xs"><i class="fa-solid fa-circle-exclamation"></i></span>
                     </div>
-                    <div id="kpi-outstanding" class="text-2xl sm:text-3xl font-extrabold text-[#B86140]">â‚¦0</div>
+                    <div id="kpi-outstanding" class="text-2xl sm:text-3xl font-extrabold text-[#B86140]">₦0</div>
                     <div id="kpi-outstanding-sub" class="text-xs text-[#8C7A6B] mt-1.5">0 seats still available</div>
                 </div>
             </div>
@@ -532,7 +532,7 @@
         <!-- EXPENSES -->
         <div id="page-expenses" class="page-view hidden">
             <div class="flex flex-wrap justify-between items-center gap-3 mb-6"><p class="text-sm text-[#8C7A6B]">Operational expenses.</p><button onclick="openModal('expense-modal')" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium"><i class="fa-solid fa-plus mr-2"></i>Add Expense</button></div>
-            <div class="card p-5 mb-6 flex items-center justify-between"><div class="text-sm font-medium">Total Spend</div><div class="text-xl font-bold text-[#B86140]" id="expense-total">â‚¦0</div></div>
+            <div class="card p-5 mb-6 flex items-center justify-between"><div class="text-sm font-medium">Total Spend</div><div class="text-xl font-bold text-[#B86140]" id="expense-total">₦0</div></div>
             <div class="card overflow-hidden"><div class="table-wrap"><table class="w-full"><thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th></tr></thead><tbody id="expenses-body"></tbody></table></div></div>
         </div>
 
@@ -581,7 +581,7 @@
 <div class="modal-overlay" id="group-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">New Travel Group</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div><label class="text-xs font-medium">Group Name</label><input type="text" id="gm-name" placeholder="Batch A - Jan 2027" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Trip Code</label><input type="text" id="gm-code" placeholder="RGT-JAN27-A" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Default Tier</label><select id="gm-tier" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Economy</option><option>Standard</option><option>VIP</option></select></div><div><label class="text-xs font-medium">Capacity (Seats)</label><input type="number" id="gm-capacity" value="20" min="1" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Departure Date</label><input type="date" id="gm-start" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Return Date</label><input type="date" id="gm-end" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Status</label><select id="gm-status" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Planning</option><option>Open</option><option>Closed</option></select></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('group-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveGroup()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Group</button></div></div></div>
 <div class="modal-overlay" id="reg-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">New Registration</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div><label class="text-xs font-medium">Customer Name</label><input type="text" id="rm-name" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Phone</label><input type="text" id="rm-phone" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Group</label><input type="text" id="rm-group" placeholder="Enter travel group name" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Package</label><select id="rm-package" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Economy</option><option>Standard</option><option>VIP</option></select></div><div><label class="text-xs font-medium">Registration Type</label><select id="rm-mode" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Individual</option><option>Group</option><option>Family</option></select></div><div><label class="text-xs font-medium">Comment</label><input type="text" id="rm-comment" placeholder="e.g. Visa Exclude or already has visa" class="w-full recessed-input rounded px-3 py-2 text-sm"></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('reg-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveRegistration()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Registration</button></div></div></div>
 <div class="modal-overlay" id="customer-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">Add Customer</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div><label class="text-xs font-medium">Full Name</label><input type="text" id="cm-name" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Phone</label><input type="text" id="cm-phone" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Group</label><input type="text" id="cm-group" placeholder="Enter travel group name" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Package</label><select id="cm-package" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Economy</option><option>Standard</option><option>VIP</option></select></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('customer-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveCustomer()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Customer</button></div></div></div>
-<div class="modal-overlay" id="payment-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">Record Payment</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div class="sm:col-span-2"><label class="text-xs font-medium">Customer</label><select id="pay-customer" class="w-full recessed-input rounded px-3 py-2 text-sm"></select></div><div><label class="text-xs font-medium">Amount (â‚¦)</label><input type="number" id="pay-amount" min="1" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Method</label><select id="pay-method" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Bank Transfer</option><option>Cash</option><option>Card</option><option>POS</option><option>Mobile Money</option><option>Cheque</option><option>Other</option></select></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('payment-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="savePayment()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Payment</button></div></div></div>
+<div class="modal-overlay" id="payment-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">Record Payment</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div class="sm:col-span-2"><label class="text-xs font-medium">Customer</label><select id="pay-customer" class="w-full recessed-input rounded px-3 py-2 text-sm"></select></div><div><label class="text-xs font-medium">Amount (₦)</label><input type="number" id="pay-amount" min="1" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Method</label><select id="pay-method" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Bank Transfer</option><option>Cash</option><option>Card</option><option>POS</option><option>Mobile Money</option><option>Cheque</option><option>Other</option></select></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('payment-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="savePayment()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Payment</button></div></div></div>
 
 <!-- RECEIPT MODAL -->
 <div class="modal-overlay" id="receipt-modal">
@@ -589,7 +589,7 @@
         <div id="receipt-print-area" class="bg-white p-5 rounded-xl border border-[#DFD4C8]">
             <div class="text-center border-b border-dashed border-[#CFC0B2] pb-4 mb-4">
                 <div class="text-base font-extrabold text-[#2d1b11] tracking-wide">RAMCO GLOBAL TRAVEL LTD</div>
-                <div class="text-[11px] text-[#8C7A6B] uppercase tracking-wider mt-0.5">Kano Branch â€¢ DAGASH SOLUTIONS</div>
+                <div class="text-[11px] text-[#8C7A6B] uppercase tracking-wider mt-0.5">Kano Branch • DAGASH SOLUTIONS</div>
                 <div class="mt-2"><span class="badge badge-green">PAYMENT RECEIPT</span></div>
             </div>
             <div class="space-y-2.5 text-sm">
@@ -603,11 +603,11 @@
                 <div class="flex justify-between"><span class="text-[#8C7A6B]">Issued By:</span><span id="rc-issued-by" class="font-medium text-[#1f1612]">-</span></div>
                 <div class="border-t border-dashed border-[#CFC0B2] pt-3 mt-3 flex justify-between items-center">
                     <span class="font-bold text-[#2d1b11]">Amount Paid:</span>
-                    <span id="rc-amount" class="text-lg font-extrabold text-green-700">â‚¦0</span>
+                    <span id="rc-amount" class="text-lg font-extrabold text-green-700">₦0</span>
                 </div>
                 <div class="flex justify-between text-xs pt-1">
                     <span class="text-[#8C7A6B]">Remaining Balance:</span>
-                    <span id="rc-balance" class="font-bold text-[#B86140]">â‚¦0</span>
+                    <span id="rc-balance" class="font-bold text-[#B86140]">₦0</span>
                 </div>
             </div>
             <div class="border-t border-dashed border-[#CFC0B2] mt-4 pt-3 text-center text-[11px] text-[#8C7A6B]">
@@ -624,8 +624,8 @@
 
 <div class="modal-overlay" id="visa-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">New Visa Application</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div class="sm:col-span-2"><label class="text-xs font-medium">Customer</label><select id="visa-customer" class="w-full recessed-input rounded px-3 py-2 text-sm"></select></div><div><label class="text-xs font-medium">Passport No.</label><input type="text" id="visa-passport" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Status</label><select id="visa-status" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Not Started</option><option>Documents Pending</option><option>Submitted</option><option>Approved</option><option>Rejected</option></select></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('visa-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveVisa()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Application</button></div></div></div>
 <div class="modal-overlay" id="staff-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">Add Staff</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div><label class="text-xs font-medium">Full Name</label><input type="text" id="st-name" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Phone</label><input type="text" id="st-phone" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Role</label><select id="st-role" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Admin</option><option>Visa</option><option>Operations</option><option>Finance</option></select></div><div><label class="text-xs font-medium">Branch</label><input type="text" id="st-branch" class="w-full recessed-input rounded px-3 py-2 text-sm" value="Kano"></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('staff-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveStaff()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Staff</button></div></div></div>
-<div class="modal-overlay" id="expense-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">Add Expense</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div><label class="text-xs font-medium">Category</label><select id="ex-cat" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Office</option><option>Transport</option><option>Visa Fee</option><option>Hotel Deposit</option><option>Hotel Balance</option><option>Air Ticket</option><option>Bus Ticket</option><option>Food</option><option>Staff Cost</option><option>Other</option></select></div><div><label class="text-xs font-medium">Amount (â‚¦)</label><input type="number" id="ex-amount" min="1" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div class="sm:col-span-2"><label class="text-xs font-medium">Description</label><input type="text" id="ex-desc" class="w-full recessed-input rounded px-3 py-2 text-sm"></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('expense-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveExpense()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Expense</button></div></div></div>
-<div class="modal-overlay" id="refund-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">New Refund Request</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div class="sm:col-span-2"><label class="text-xs font-medium">Customer</label><select id="rf-customer" class="w-full recessed-input rounded px-3 py-2 text-sm"></select></div><div><label class="text-xs font-medium">Amount (â‚¦)</label><input type="number" id="rf-amount" min="1" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Reason</label><input type="text" id="rf-reason" class="w-full recessed-input rounded px-3 py-2 text-sm"></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('refund-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveRefund()" class="btn-primary px-4 py-2 rounded-lg text-sm">Submit Refund</button></div></div></div>
+<div class="modal-overlay" id="expense-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">Add Expense</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div><label class="text-xs font-medium">Category</label><select id="ex-cat" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Office</option><option>Transport</option><option>Visa Fee</option><option>Hotel Deposit</option><option>Hotel Balance</option><option>Air Ticket</option><option>Bus Ticket</option><option>Food</option><option>Staff Cost</option><option>Other</option></select></div><div><label class="text-xs font-medium">Amount (₦)</label><input type="number" id="ex-amount" min="1" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div class="sm:col-span-2"><label class="text-xs font-medium">Description</label><input type="text" id="ex-desc" class="w-full recessed-input rounded px-3 py-2 text-sm"></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('expense-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveExpense()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Expense</button></div></div></div>
+<div class="modal-overlay" id="refund-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">New Refund Request</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div class="sm:col-span-2"><label class="text-xs font-medium">Customer</label><select id="rf-customer" class="w-full recessed-input rounded px-3 py-2 text-sm"></select></div><div><label class="text-xs font-medium">Amount (₦)</label><input type="number" id="rf-amount" min="1" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Reason</label><input type="text" id="rf-reason" class="w-full recessed-input rounded px-3 py-2 text-sm"></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('refund-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveRefund()" class="btn-primary px-4 py-2 rounded-lg text-sm">Submit Refund</button></div></div></div>
 <div class="modal-overlay" id="accom-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">Add Accommodation</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div class="sm:col-span-2"><label class="text-xs font-medium">Pilgrim (Optional)</label><select id="ac-customer" class="w-full recessed-input rounded px-3 py-2 text-sm"></select></div><div><label class="text-xs font-medium">Hotel Name</label><input type="text" id="ac-hotel" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Room Number</label><input type="text" id="ac-room" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Group</label><input type="text" id="ac-group" placeholder="Enter travel group name" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Occupants</label><input type="number" id="ac-occ" min="1" class="w-full recessed-input rounded px-3 py-2 text-sm" value="2"></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('accom-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveAccom()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Allocation</button></div></div></div>
 <div class="modal-overlay" id="transport-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">Add Trip</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div><label class="text-xs font-medium">Route</label><input type="text" id="tr-route" class="w-full recessed-input rounded px-3 py-2 text-sm" placeholder="Kano to Jeddah"></div><div><label class="text-xs font-medium">Date</label><input type="date" id="tr-date" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Type</label><select id="tr-type" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Flight</option><option>Bus</option><option>Transfer</option></select></div><div><label class="text-xs font-medium">Status</label><select id="tr-status" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Scheduled</option><option>Departed</option><option>Arrived</option></select></div><div><label class="text-xs font-medium">Pilgrims</label><input type="number" id="tr-pilgrims" min="0" class="w-full recessed-input rounded px-3 py-2 text-sm" value="0"></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('transport-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveTransport()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Trip</button></div></div></div>
 
@@ -794,7 +794,7 @@
     };
 
     let currentRole = 'Admin';
-    let currentUserLabel = 'Admin â€¢ Kano';
+    let currentUserLabel = 'Admin • Kano';
     let currentBranch = 'Kano';
     let currentCompanyId = null;
     let currentDrawerFilter = '';
@@ -849,7 +849,7 @@
     function getIssuerLabel(recordedBy = '') {
         const cleaned = String(recordedBy || '').trim();
         if (cleaned) return cleaned;
-        return currentUserLabel || `${currentRole} â€¢ ${currentBranch}`;
+        return currentUserLabel || `${currentRole} • ${currentBranch}`;
     }
 
     function getTierPriceForGroupOrPkg(pkgName, groupName) {
@@ -1236,9 +1236,9 @@
             currentBranch = branch || 'Kano';
             currentUserLabel = String(userName || '').trim()
                 ? `${String(userName).trim()} (${role})`
-                : `${role} â€¢ ${currentBranch}`;
+                : `${role} • ${currentBranch}`;
             document.getElementById('login-screen').style.display = 'none';
-            document.getElementById('current-role').innerText = `${role} â€¢ ${currentBranch}`;
+            document.getElementById('current-role').innerText = `${role} • ${currentBranch}`;
             document.getElementById('visa-role-note').innerText = role === 'Visa' ? '(Filtering out Visa Exclude)' : '';
             closeSidebar();
             renderAll();
@@ -1272,7 +1272,7 @@
             if (typeof clearIdle === 'function') clearIdle();
             closeSidebar();
             currentCompanyId = null;
-            currentUserLabel = 'Admin â€¢ Kano';
+            currentUserLabel = 'Admin • Kano';
             currentBranch = 'Kano';
             await supabaseClient.auth.signOut().catch(() => {});
             document.getElementById('login-screen').style.display = 'flex';
@@ -1350,11 +1350,11 @@
         document.getElementById('rc-customer').innerText = cust ? cust.name : (p.fullName || 'Unknown');
         document.getElementById('rc-cust-id').innerText = p.customerId || '-';
         document.getElementById('rc-phone').innerText = cust && cust.phone ? cust.phone : '-';
-        document.getElementById('rc-group-pkg').innerText = cust ? `${cust.shortGroup || cust.group} â€¢ ${cust.package}` : (p.packageType || '-');
+        document.getElementById('rc-group-pkg').innerText = cust ? `${cust.shortGroup || cust.group} • ${cust.package}` : (p.packageType || '-');
         document.getElementById('rc-method').innerText = p.method || '-';
         document.getElementById('rc-issued-by').innerText = getIssuerLabel(p.recordedBy);
-        document.getElementById('rc-amount').innerText = `â‚¦${Number(p.amount || 0).toLocaleString()}`;
-        document.getElementById('rc-balance').innerText = cust ? `â‚¦${Number(cust.balance || 0).toLocaleString()}` : 'â‚¦0';
+        document.getElementById('rc-amount').innerText = `₦${Number(p.amount || 0).toLocaleString()}`;
+        document.getElementById('rc-balance').innerText = cust ? `₦${Number(cust.balance || 0).toLocaleString()}` : '₦0';
         openModal('receipt-modal');
     }
 
@@ -1412,8 +1412,8 @@
         );
         document.getElementById('drawer-title').innerText = type === 'package' ? `Package: ${filterValue}` : filterValue;
         document.getElementById('drawer-subtitle').innerText = currentRole === 'Visa'
-            ? `Customer Directory â€¢ ${pool.length} Pilgrims (Visa Exclude hidden)`
-            : `Customer Directory â€¢ ${pool.length} Pilgrims`;
+            ? `Customer Directory • ${pool.length} Pilgrims (Visa Exclude hidden)`
+            : `Customer Directory • ${pool.length} Pilgrims`;
         document.getElementById('drawer-search').value = '';
         renderDrawer();
         document.getElementById('customer-drawer').classList.add('open');
@@ -1452,7 +1452,7 @@
         const seatsLeft = Math.max(0, meta.capacity - enrolled);
         const fillPct = meta.capacity > 0 ? Math.min(100, Math.round((enrolled / meta.capacity) * 100)) : 0;
         const letter = escapeHtml(meta.name.charAt(0).toUpperCase());
-        const subMeta = meta.status === 'Open' ? `${meta.code} â€¢ ${meta.tier}` : meta.code;
+        const subMeta = meta.status === 'Open' ? `${meta.code} • ${meta.tier}` : meta.code;
         const safeArgName = escapeJsSingleQuote(meta.name);
         const dateRangeText = (meta.startDate || meta.endDate)
             ? `${escapeHtml(meta.startDate || '-')} &rarr; ${escapeHtml(meta.endDate || '-')}`
@@ -1491,15 +1491,15 @@
                 <div class="pt-3 border-t border-[#ECE5DC] grid grid-cols-3 gap-2 text-xs">
                     <div>
                         <div class="text-[#8C7A6B] text-[11px]">Package Value</div>
-                        <div class="font-bold text-[#1f1612] mt-0.5">â‚¦${Number(meta.pkgValue || 0).toLocaleString()}</div>
+                        <div class="font-bold text-[#1f1612] mt-0.5">₦${Number(meta.pkgValue || 0).toLocaleString()}</div>
                     </div>
                     <div>
                         <div class="text-[#8C7A6B] text-[11px]">Collected</div>
-                        <div class="font-bold text-[#16A34A] mt-0.5">â‚¦${Number(meta.collected || 0).toLocaleString()}</div>
+                        <div class="font-bold text-[#16A34A] mt-0.5">₦${Number(meta.collected || 0).toLocaleString()}</div>
                     </div>
                     <div>
                         <div class="text-[#8C7A6B] text-[11px]">Outstanding</div>
-                        <div class="font-bold text-[#B86140] mt-0.5">â‚¦${Number(meta.outstanding || 0).toLocaleString()}</div>
+                        <div class="font-bold text-[#B86140] mt-0.5">₦${Number(meta.outstanding || 0).toLocaleString()}</div>
                     </div>
                 </div>
             </div>
@@ -1536,10 +1536,10 @@
         const outstandingSubEl = document.getElementById('kpi-outstanding-sub');
 
         if (groupsSubEl) groupsSubEl.innerText = `${totalEnrolled} / ${totalCapacity} pilgrims enrolled`;
-        if (totalValEl) totalValEl.innerText = `â‚¦${totalPkgValue.toLocaleString()}`;
-        if (collectedEl) collectedEl.innerText = `â‚¦${totalCollected.toLocaleString()}`;
+        if (totalValEl) totalValEl.innerText = `₦${totalPkgValue.toLocaleString()}`;
+        if (collectedEl) collectedEl.innerText = `₦${totalCollected.toLocaleString()}`;
         if (collectedSubEl) collectedSubEl.innerText = `${collectionRate}% collection rate`;
-        if (outstandingEl) outstandingEl.innerText = `â‚¦${totalOutstanding.toLocaleString()}`;
+        if (outstandingEl) outstandingEl.innerText = `₦${totalOutstanding.toLocaleString()}`;
         if (outstandingSubEl) outstandingSubEl.innerText = `${seatsAvailable} seats still available`;
 
         const groupCardsEl = document.getElementById('dashboard-group-cards');
@@ -1556,15 +1556,15 @@
                     <tr>
                         <td>
                             <div class="font-bold text-[#1f1612]">${escapeHtml(c.name)}</div>
-                            <div class="text-[11px] text-[#8C7A6B]">${escapeHtml(c.id)} â€¢ ${escapeHtml(c.branch || 'Kano')}</div>
+                            <div class="text-[11px] text-[#8C7A6B]">${escapeHtml(c.id)} • ${escapeHtml(c.branch || 'Kano')}</div>
                         </td>
                         <td>
                             <div class="font-semibold text-[#2d1b11]">${escapeHtml(c.shortGroup || c.group)}</div>
                             <div class="text-[11px] text-[#8C7A6B]">${escapeHtml(c.package)}</div>
                         </td>
-                        <td class="font-semibold">â‚¦${totalPrice.toLocaleString()}</td>
-                        <td class="text-green-600 font-semibold">â‚¦${Number(c.paid || 0).toLocaleString()}</td>
-                        <td class="text-[#B86140] font-semibold">â‚¦${Number(c.balance || 0).toLocaleString()}</td>
+                        <td class="font-semibold">₦${totalPrice.toLocaleString()}</td>
+                        <td class="text-green-600 font-semibold">₦${Number(c.paid || 0).toLocaleString()}</td>
+                        <td class="text-[#B86140] font-semibold">₦${Number(c.balance || 0).toLocaleString()}</td>
                         <td><span class="badge ${getBadge(payStatus)}">${escapeHtml(payStatus)}</span></td>
                         <td><span class="badge ${getBadge(c.visaStatus)}">${escapeHtml(c.visaStatus)}</span></td>
                     </tr>
@@ -1578,11 +1578,11 @@
             ? state.packages.map(p => `
                 <tr>
                     <td class="font-bold">${escapeHtml(p.name)}</td>
-                    <td><button onclick="openDrawer('Economy', 'package')" class="hover:underline font-medium">â‚¦${Number(p.economy || 0).toLocaleString()}</button></td>
-                    <td><button onclick="openDrawer('Standard', 'package')" class="hover:underline font-medium">â‚¦${Number(p.standard || 0).toLocaleString()}</button></td>
-                    <td><button onclick="openDrawer('VIP', 'package')" class="hover:underline font-medium">â‚¦${Number(p.vip || 0).toLocaleString()}</button></td>
-                    <td>â‚¦${Number(p.visa || 0).toLocaleString()} ${p.visaInc ? '<span class="badge badge-green ml-1">Incl.</span>' : ''}</td>
-                    <td>â‚¦${Number(p.flight || 0).toLocaleString()} ${p.flightInc ? '<span class="badge badge-green ml-1">Incl.</span>' : ''}</td>
+                    <td><button onclick="openDrawer('Economy', 'package')" class="hover:underline font-medium">₦${Number(p.economy || 0).toLocaleString()}</button></td>
+                    <td><button onclick="openDrawer('Standard', 'package')" class="hover:underline font-medium">₦${Number(p.standard || 0).toLocaleString()}</button></td>
+                    <td><button onclick="openDrawer('VIP', 'package')" class="hover:underline font-medium">₦${Number(p.vip || 0).toLocaleString()}</button></td>
+                    <td>₦${Number(p.visa || 0).toLocaleString()} ${p.visaInc ? '<span class="badge badge-green ml-1">Incl.</span>' : ''}</td>
+                    <td>₦${Number(p.flight || 0).toLocaleString()} ${p.flightInc ? '<span class="badge badge-green ml-1">Incl.</span>' : ''}</td>
                     <td><button onclick="editPricing('${escapeJsSingleQuote(p.id)}')" class="text-[#B86140] hover:underline text-xs font-medium">Edit</button></td>
                 </tr>
             `).join('')
@@ -1619,7 +1619,7 @@
                         <td><span onclick="openDrawer('${escapeJsSingleQuote(c.package)}', 'package')" class="badge ${getBadge(c.package)} cursor-pointer">${escapeHtml(c.package)}</span></td>
                         <td><span class="badge ${getBadge(c.visaStatus)}">${escapeHtml(c.visaStatus)}</span></td>
                         <td><span class="badge ${getBadge(payStatus)}">${escapeHtml(payStatus)}</span></td>
-                        <td class="text-red-600 font-medium">â‚¦${Number(c.balance || 0).toLocaleString()}</td>
+                        <td class="text-red-600 font-medium">₦${Number(c.balance || 0).toLocaleString()}</td>
                         <td><button onclick="openDrawer('${escapeJsSingleQuote(c.group)}', 'group')" class="text-[#B86140] hover:underline text-xs font-medium">Drawer</button></td>
                     </tr>
                 `;
@@ -1632,7 +1632,7 @@
             ? state.payments.map(p => {
                 const cust = state.customers.find(c => c.id === p.customerId);
                 const custName = cust ? cust.name : (p.fullName || 'Unknown');
-                return `<tr><td class="text-xs font-mono">${escapeHtml(p.id)}</td><td>${escapeHtml(custName)}</td><td class="font-bold text-green-600">â‚¦${Number(p.amount || 0).toLocaleString()}</td><td>${escapeHtml(p.date)}</td><td>${escapeHtml(p.method)}</td><td><button onclick="openReceipt('${escapeJsSingleQuote(p.id)}')" class="text-[#B86140] hover:underline text-xs font-medium"><i class="fa-solid fa-receipt mr-1"></i>Receipt</button></td></tr>`;
+                return `<tr><td class="text-xs font-mono">${escapeHtml(p.id)}</td><td>${escapeHtml(custName)}</td><td class="font-bold text-green-600">₦${Number(p.amount || 0).toLocaleString()}</td><td>${escapeHtml(p.date)}</td><td>${escapeHtml(p.method)}</td><td><button onclick="openReceipt('${escapeJsSingleQuote(p.id)}')" class="text-[#B86140] hover:underline text-xs font-medium"><i class="fa-solid fa-receipt mr-1"></i>Receipt</button></td></tr>`;
             }).join('')
             : `<tr><td colspan="6" class="text-center py-6 text-[#8C7A6B]">No payments recorded yet.</td></tr>`;
     }
@@ -1673,10 +1673,10 @@
 
     function renderExpenses() {
         const total = state.expenses.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
-        document.getElementById('expense-total').innerText = `â‚¦${total.toLocaleString()}`;
+        document.getElementById('expense-total').innerText = `₦${total.toLocaleString()}`;
         document.getElementById('expenses-body').innerHTML = state.expenses.length
             ? state.expenses.map(e => `
-                <tr><td>${escapeHtml(e.date)}</td><td><span class="badge badge-gray">${escapeHtml(e.category)}</span></td><td class="font-medium">${escapeHtml(e.desc)}</td><td class="font-bold text-red-600">â‚¦${Number(e.amount || 0).toLocaleString()}</td></tr>
+                <tr><td>${escapeHtml(e.date)}</td><td><span class="badge badge-gray">${escapeHtml(e.category)}</span></td><td class="font-medium">${escapeHtml(e.desc)}</td><td class="font-bold text-red-600">₦${Number(e.amount || 0).toLocaleString()}</td></tr>
             `).join('')
             : `<tr><td colspan="4" class="text-center py-6 text-[#8C7A6B]">No expenses recorded yet.</td></tr>`;
     }
@@ -1694,7 +1694,7 @@
             ? state.refunds.map(r => {
                 const cust = state.customers.find(c => c.id === r.customerId);
                 const custName = cust ? cust.name : 'Unknown';
-                return `<tr><td class="font-medium">${escapeHtml(custName)}</td><td class="font-bold">â‚¦${Number(r.amount || 0).toLocaleString()}</td><td>${escapeHtml(r.reason)}</td><td><span class="badge ${getBadge(r.status)}">${escapeHtml(r.status)}</span></td><td><button onclick="approveRefund(${Number(r.id)})" class="text-green-600 hover:underline text-xs font-medium">Approve</button></td></tr>`;
+                return `<tr><td class="font-medium">${escapeHtml(custName)}</td><td class="font-bold">₦${Number(r.amount || 0).toLocaleString()}</td><td>${escapeHtml(r.reason)}</td><td><span class="badge ${getBadge(r.status)}">${escapeHtml(r.status)}</span></td><td><button onclick="approveRefund(${Number(r.id)})" class="text-green-600 hover:underline text-xs font-medium">Approve</button></td></tr>`;
             }).join('')
             : `<tr><td colspan="5" class="text-center py-6 text-[#8C7A6B]">No refund requests yet.</td></tr>`;
     }
@@ -1709,7 +1709,7 @@
         if(fVisa !== 'All') filtered = filtered.filter(c => c.visaStatus === fVisa);
         document.getElementById('reports-body').innerHTML = filtered.length
             ? filtered.map(c => `
-                <tr><td class="font-medium">${escapeHtml(c.name)}</td><td>${escapeHtml(c.group)}</td><td>${escapeHtml(c.package)}</td><td><span class="badge ${getBadge(c.visaStatus)}">${escapeHtml(c.visaStatus)}</span></td><td>â‚¦${Number(c.paid || 0).toLocaleString()}</td><td class="text-red-600 font-medium">â‚¦${Number(c.balance || 0).toLocaleString()}</td></tr>
+                <tr><td class="font-medium">${escapeHtml(c.name)}</td><td>${escapeHtml(c.group)}</td><td>${escapeHtml(c.package)}</td><td><span class="badge ${getBadge(c.visaStatus)}">${escapeHtml(c.visaStatus)}</span></td><td>₦${Number(c.paid || 0).toLocaleString()}</td><td class="text-red-600 font-medium">₦${Number(c.balance || 0).toLocaleString()}</td></tr>
             `).join('')
             : `<tr><td colspan="6" class="text-center py-6 text-[#8C7A6B]">No report rows match the selected filters.</td></tr>`;
     }
@@ -1743,8 +1743,8 @@
                     <td class="text-xs">${escapeHtml(c.group)}</td>
                     <td><span class="badge ${getBadge(c.package)}">${escapeHtml(c.package)}</span></td>
                     <td><span class="badge ${getBadge(c.visaStatus)}">${escapeHtml(c.visaStatus)}</span></td>
-                    <td><span class="badge ${getBadge(payStatus)}">${escapeHtml(payStatus)}</span> <span class="text-xs text-green-700 font-medium ml-1">â‚¦${Number(c.paid || 0).toLocaleString()}</span></td>
-                    <td class="text-red-600 font-medium">â‚¦${Number(c.balance || 0).toLocaleString()}</td>
+                    <td><span class="badge ${getBadge(payStatus)}">${escapeHtml(payStatus)}</span> <span class="text-xs text-green-700 font-medium ml-1">₦${Number(c.paid || 0).toLocaleString()}</span></td>
+                    <td class="text-red-600 font-medium">₦${Number(c.balance || 0).toLocaleString()}</td>
                 </tr>
             `;
         }).join('');
@@ -1912,7 +1912,7 @@
             const selectedVal = document.getElementById('pay-customer').value;
             const amount = Number(document.getElementById('pay-amount').value) || 0;
             if (amount <= 0) {
-                alert('Please enter a valid payment amount greater than â‚¦0.');
+                alert('Please enter a valid payment amount greater than ₦0.');
                 return;
             }
 
@@ -2057,7 +2057,7 @@
     async function saveExpense() {
         const amt = Number(document.getElementById('ex-amount').value) || 0;
         if (amt <= 0) {
-            alert('Please enter a valid expense amount greater than â‚¦0.');
+            alert('Please enter a valid expense amount greater than ₦0.');
             return;
         }
         const expCode = 'EXP-' + String(state.expenses.length + 1).padStart(3, '0');
@@ -2103,7 +2103,7 @@
         const cust = state.customers.find(c => c.id === custId);
         const amt = Number(document.getElementById('rf-amount').value) || 0;
         if (amt <= 0) {
-            alert('Please enter a valid refund amount greater than â‚¦0.');
+            alert('Please enter a valid refund amount greater than ₦0.');
             return;
         }
         const rfCode = 'REF-' + String(state.refunds.length + 1).padStart(3, '0');
