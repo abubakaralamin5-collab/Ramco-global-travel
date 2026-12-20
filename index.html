@@ -578,9 +578,156 @@
 
 <!-- MODALS -->
 <div class="modal-overlay" id="pricing-modal"><div class="modal-content p-5 sm:p-6"><h3 id="pricing-modal-title" class="text-lg font-bold mb-4 text-[#B86140]">New Package</h3><input type="hidden" id="pm-edit-id"><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div class="sm:col-span-2"><label class="text-xs font-medium">Package Name</label><input type="text" id="pm-name" class="w-full recessed-input rounded px-3 py-2 text-sm focus:outline-none focus:border-[#B86140]"></div><div><label class="text-xs font-medium">Economy Price</label><input type="number" id="pm-eco" class="w-full recessed-input rounded px-3 py-2 text-sm focus:outline-none focus:border-[#B86140]"></div><div><label class="text-xs font-medium">Standard Price</label><input type="number" id="pm-std" class="w-full recessed-input rounded px-3 py-2 text-sm focus:outline-none focus:border-[#B86140]"></div><div><label class="text-xs font-medium">VIP Price</label><input type="number" id="pm-vip" class="w-full recessed-input rounded px-3 py-2 text-sm focus:outline-none focus:border-[#B86140]"></div><div><label class="text-xs font-medium">Visa Price</label><input type="number" id="pm-visa" class="w-full recessed-input rounded px-3 py-2 text-sm focus:outline-none focus:border-[#B86140]"></div><div><label class="text-xs font-medium">Flight Ticket Price</label><input type="number" id="pm-flight" class="w-full recessed-input rounded px-3 py-2 text-sm focus:outline-none focus:border-[#B86140]"></div><div class="flex flex-wrap items-center gap-4 sm:mt-2"><label class="flex items-center gap-2 text-sm"><input type="checkbox" id="pm-vinc"> Visa Included</label><label class="flex items-center gap-2 text-sm"><input type="checkbox" id="pm-finc"> Flight Included</label></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('pricing-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="savePricing()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Package</button></div></div></div>
-<div class="modal-overlay" id="group-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">New Travel Group</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div><label class="text-xs font-medium">Group Name</label><input type="text" id="gm-name" placeholder="Batch A - Jan 2027" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Trip Code</label><input type="text" id="gm-code" placeholder="RGT-JAN27-A" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Default Tier</label><select id="gm-tier" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Economy</option><option>Standard</option><option>VIP</option></select></div><div><label class="text-xs font-medium">Capacity (Seats)</label><input type="number" id="gm-capacity" value="20" min="1" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Departure Date</label><input type="date" id="gm-start" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Return Date</label><input type="date" id="gm-end" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Status</label><select id="gm-status" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Planning</option><option>Open</option><option>Closed</option></select></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('group-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveGroup()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Group</button></div></div></div>
-<div class="modal-overlay" id="reg-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">New Registration</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div><label class="text-xs font-medium">Customer Name</label><input type="text" id="rm-name" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Phone</label><input type="text" id="rm-phone" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Group</label><input type="text" id="rm-group" placeholder="Enter travel group name" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Package</label><select id="rm-package" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Economy</option><option>Standard</option><option>VIP</option></select></div><div><label class="text-xs font-medium">Registration Type</label><select id="rm-mode" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Individual</option><option>Group</option><option>Family</option></select></div><div><label class="text-xs font-medium">Comment</label><input type="text" id="rm-comment" placeholder="e.g. Visa Exclude or already has visa" class="w-full recessed-input rounded px-3 py-2 text-sm"></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('reg-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveRegistration()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Registration</button></div></div></div>
-<div class="modal-overlay" id="customer-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">Add Customer</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div><label class="text-xs font-medium">Full Name</label><input type="text" id="cm-name" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Phone</label><input type="text" id="cm-phone" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Group</label><input type="text" id="cm-group" placeholder="Enter travel group name" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Package</label><select id="cm-package" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Economy</option><option>Standard</option><option>VIP</option></select></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('customer-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveCustomer()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Customer</button></div></div></div>
+<div class="modal-overlay" id="group-modal">
+    <div class="modal-content p-5 sm:p-6">
+        <h3 class="text-lg font-bold mb-4 text-[#B86140]">New Travel Group</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+            <div>
+                <label class="text-xs font-medium">Group Type</label>
+                <select id="gm-type" onchange="updateGroupCodePreview()" class="w-full recessed-input rounded px-3 py-2 text-sm">
+                    <option value="Umrah">Umrah</option>
+                    <option value="Hajj">Hajj</option>
+                </select>
+            </div>
+            <div>
+                <label class="text-xs font-medium">Group Name</label>
+                <input type="text" id="gm-name" oninput="updateGroupCodePreview()" placeholder="January 2027 A" class="w-full recessed-input rounded px-3 py-2 text-sm">
+            </div>
+            <div>
+                <label class="text-xs font-medium">Auto Group ID (Trip Code)</label>
+                <input type="text" id="gm-code" readonly class="w-full bg-[#E5DFD5] text-[#2d1b11] font-mono rounded px-3 py-2 text-sm" placeholder="UM-JANUARY-2027-A">
+            </div>
+            <div>
+                <label class="text-xs font-medium">Default Tier</label>
+                <select id="gm-tier" class="w-full recessed-input rounded px-3 py-2 text-sm">
+                    <option value="Standard">Standard</option>
+                    <option value="Economy">Economy</option>
+                    <option value="VIP">VIP</option>
+                </select>
+            </div>
+            <div>
+                <label class="text-xs font-medium">Capacity (Seats)</label>
+                <input type="number" id="gm-capacity" value="20" min="1" class="w-full recessed-input rounded px-3 py-2 text-sm">
+            </div>
+            <div>
+                <label class="text-xs font-medium">Departure Date</label>
+                <input type="date" id="gm-start" class="w-full recessed-input rounded px-3 py-2 text-sm">
+            </div>
+            <div>
+                <label class="text-xs font-medium">Return Date</label>
+                <input type="date" id="gm-end" class="w-full recessed-input rounded px-3 py-2 text-sm">
+            </div>
+            <div>
+                <label class="text-xs font-medium">Status</label>
+                <select id="gm-status" class="w-full recessed-input rounded px-3 py-2 text-sm">
+                    <option value="Planning">Planning</option>
+                    <option value="Open">Open</option>
+                    <option value="Closed">Closed</option>
+                </select>
+            </div>
+            <div>
+                <label class="text-xs font-medium">Economy Price (₦)</label>
+                <input type="number" id="gm-eco" value="0" min="0" class="w-full recessed-input rounded px-3 py-2 text-sm">
+            </div>
+            <div>
+                <label class="text-xs font-medium">Standard Price (₦)</label>
+                <input type="number" id="gm-std" value="0" min="0" class="w-full recessed-input rounded px-3 py-2 text-sm">
+            </div>
+            <div>
+                <label class="text-xs font-medium">VIP Price (₦)</label>
+                <input type="number" id="gm-vip" value="0" min="0" class="w-full recessed-input rounded px-3 py-2 text-sm">
+            </div>
+            <div>
+                <label class="text-xs font-medium">Visa Price (₦)</label>
+                <input type="number" id="gm-visa" value="0" min="0" class="w-full recessed-input rounded px-3 py-2 text-sm">
+            </div>
+            <div>
+                <label class="text-xs font-medium">Flight Ticket Price (₦)</label>
+                <input type="number" id="gm-flight" value="0" min="0" class="w-full recessed-input rounded px-3 py-2 text-sm">
+            </div>
+        </div>
+        <div class="flex justify-end gap-2">
+            <button onclick="closeModal('group-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button>
+            <button onclick="saveGroup()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Group</button>
+        </div>
+    </div>
+</div>
+<div class="modal-overlay" id="reg-modal">
+    <div class="modal-content p-5 sm:p-6">
+        <h3 class="text-lg font-bold mb-4 text-[#B86140]">New Registration</h3>
+        <div id="reg-warning" class="hidden rounded-lg bg-yellow-50 border border-yellow-200 px-3.5 py-2.5 text-xs font-medium text-yellow-800 mb-4"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+            <div>
+                <label class="text-xs font-medium">Customer Name</label>
+                <input type="text" id="rm-name" class="w-full recessed-input rounded px-3 py-2 text-sm">
+            </div>
+            <div>
+                <label class="text-xs font-medium">Phone</label>
+                <input type="text" id="rm-phone" class="w-full recessed-input rounded px-3 py-2 text-sm">
+            </div>
+            <div class="sm:col-span-2">
+                <label class="text-xs font-medium">Travel Group *</label>
+                <select id="rm-group" onchange="updateRegPrice()" class="w-full recessed-input rounded px-3 py-2 text-sm">
+                    <option value="">Select Travel Group...</option>
+                </select>
+            </div>
+            <div>
+                <label class="text-xs font-medium">Package Tier</label>
+                <select id="rm-package" onchange="updateRegPrice()" class="w-full recessed-input rounded px-3 py-2 text-sm">
+                    <option value="">Select Tier</option>
+                    <option value="VIP">VIP</option>
+                    <option value="Standard">Standard</option>
+                    <option value="Economy">Economy</option>
+                </select>
+            </div>
+            <div>
+                <label class="text-xs font-medium">Registration Type</label>
+                <select id="rm-mode" class="w-full recessed-input rounded px-3 py-2 text-sm">
+                    <option value="Individual">Individual</option>
+                    <option value="Group">Group</option>
+                    <option value="Family">Family</option>
+                </select>
+            </div>
+            <div>
+                <label class="text-xs font-medium">Needs Visa?</label>
+                <select id="rm-visa-toggle" onchange="updateRegPrice()" class="w-full recessed-input rounded px-3 py-2 text-sm">
+                    <option value="yes">Yes (Include Visa Fee)</option>
+                    <option value="no">No (Exclude Visa Fee)</option>
+                </select>
+            </div>
+            <div>
+                <label class="text-xs font-medium">Flight Ticket?</label>
+                <select id="rm-flight-toggle" onchange="updateRegPrice()" class="w-full recessed-input rounded px-3 py-2 text-sm">
+                    <option value="yes">Yes (Include Flight Fee)</option>
+                    <option value="no">No (Exclude Flight Fee)</option>
+                </select>
+            </div>
+            <div class="sm:col-span-2 bg-[#F1EAE0] p-3 rounded-lg border border-[#DFD4C8] space-y-1 text-xs">
+                <div class="flex justify-between font-medium"><span>Base Tier Price:</span><span id="reg-calc-tier">₦0</span></div>
+                <div class="flex justify-between font-medium"><span>Visa Fee:</span><span id="reg-calc-visa">₦0</span></div>
+                <div class="flex justify-between font-medium"><span>Flight Fee:</span><span id="reg-calc-flight">₦0</span></div>
+                <div class="flex justify-between font-bold text-sm border-t border-[#DFD4C8] pt-1 text-[#2d1b11]"><span>Total Package Price:</span><span id="reg-calc-total">₦0</span></div>
+            </div>
+            <div>
+                <label class="text-xs font-medium">Amount Paid Now (₦)</label>
+                <input type="number" id="rm-paid" oninput="updateRegPrice()" value="0" min="0" class="w-full recessed-input rounded px-3 py-2 text-sm">
+            </div>
+            <div>
+                <label class="text-xs font-medium">Remaining Balance (₦)</label>
+                <input type="text" id="rm-balance-preview" readonly class="w-full bg-[#E5DFD5] font-bold text-[#B86140] rounded px-3 py-2 text-sm" value="₦0">
+            </div>
+            <div class="sm:col-span-2">
+                <label class="text-xs font-medium">Comment / Notes</label>
+                <input type="text" id="rm-comment" placeholder="e.g. Special request" class="w-full recessed-input rounded px-3 py-2 text-sm">
+            </div>
+        </div>
+        <div class="flex justify-end gap-2">
+            <button onclick="closeModal('reg-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button>
+            <button id="rm-submit-btn" onclick="saveRegistration()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Registration</button>
+        </div>
+    </div>
+</div>
+id="customer-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">Add Customer</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div><label class="text-xs font-medium">Full Name</label><input type="text" id="cm-name" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Phone</label><input type="text" id="cm-phone" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Group</label><input type="text" id="cm-group" placeholder="Enter travel group name" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Package</label><select id="cm-package" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Economy</option><option>Standard</option><option>VIP</option></select></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('customer-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="saveCustomer()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Customer</button></div></div></div>
 <div class="modal-overlay" id="payment-modal"><div class="modal-content p-5 sm:p-6"><h3 class="text-lg font-bold mb-4 text-[#B86140]">Record Payment</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"><div class="sm:col-span-2"><label class="text-xs font-medium">Customer</label><select id="pay-customer" class="w-full recessed-input rounded px-3 py-2 text-sm"></select></div><div><label class="text-xs font-medium">Amount (₦)</label><input type="number" id="pay-amount" min="1" class="w-full recessed-input rounded px-3 py-2 text-sm"></div><div><label class="text-xs font-medium">Method</label><select id="pay-method" class="w-full recessed-input rounded px-3 py-2 text-sm"><option>Bank Transfer</option><option>Cash</option><option>Card</option><option>POS</option><option>Mobile Money</option><option>Cheque</option><option>Other</option></select></div></div><div class="flex justify-end gap-2"><button onclick="closeModal('payment-modal')" class="btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button><button onclick="savePayment()" class="btn-primary px-4 py-2 rounded-lg text-sm">Save Payment</button></div></div></div>
 
 <!-- RECEIPT MODAL -->
@@ -2277,6 +2424,48 @@ function startIdle() {
             alert('Failed to delete: ' + (err.message || err));
         }
     }
-</script>
+
+    function updateGroupCodePreview() {
+        const type = document.getElementById('gm-type').value || 'Umrah';
+        const nameVal = document.getElementById('gm-name').value.trim();
+        const slug = nameVal.toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+        const pref = type.toLowerCase() === 'hajj' ? 'HAJJ-' : 'UM-';
+        document.getElementById('gm-code').value = slug ? (pref + slug) : (pref + 'BATCH');
+    }
+
+    function updateRegPrice() {
+        const groupName = document.getElementById('rm-group').value;
+        const tier = document.getElementById('rm-package').value;
+        const visaToggle = document.getElementById('rm-visa-toggle').value;
+        const flightToggle = document.getElementById('rm-flight-toggle').value;
+        const paidVal = Number(document.getElementById('rm-paid').value) || 0;
+
+        const meta = state.groupMeta.find(g => g.name === groupName || g.groupId === groupName);
+        let tierPrice = 0;
+        let visaPrice = 0;
+        let flightPrice = 0;
+
+        if (meta) {
+            if (tier === 'VIP') tierPrice = Number(meta.vipPrice) || 0;
+            else if (tier === 'Economy') tierPrice = Number(meta.economyPrice) || 0;
+            else tierPrice = Number(meta.standardPrice) || 0;
+
+            const pkgMatch = state.packages.find(p => p.name === groupName || p.packageType === meta.tier);
+            visaPrice = pkgMatch ? (Number(pkgMatch.visa) || 0) : 50000;
+            flightPrice = pkgMatch ? (Number(pkgMatch.flight) || 0) : 450000;
+        }
+
+        const activeVisa = visaToggle === 'yes' ? visaPrice : 0;
+        const activeFlight = flightToggle === 'yes' ? flightPrice : 0;
+        const total = tierPrice + activeVisa + activeFlight;
+        const balance = Math.max(0, total - paidVal);
+
+        document.getElementById('reg-calc-tier').innerText = '₦' + tierPrice.toLocaleString();
+        document.getElementById('reg-calc-visa').innerText = '₦' + activeVisa.toLocaleString();
+        document.getElementById('reg-calc-flight').innerText = '₦' + activeFlight.toLocaleString();
+        document.getElementById('reg-calc-total').innerText = '₦' + total.toLocaleString();
+        document.getElementById('rm-balance-preview').value = '₦' + balance.toLocaleString();
+    }
+    </script>
 </body>
 </html>
