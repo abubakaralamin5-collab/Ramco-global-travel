@@ -2230,6 +2230,49 @@ function startIdle() {
   idleEvts.forEach((e) => window.addEventListener(e, resetIdle, { passive: true }));
   resetIdle();
 }
+
+    function payBalance(custId) {
+        openModal('payment-modal');
+        const sel = document.getElementById('pay-customer');
+        if (sel) {
+            sel.value = custId;
+        }
+    }
+
+    async function adminDelete(type, id, name = '') {
+        if (currentRole !== 'Admin') {
+            alert('Only Admin users can delete records.');
+            return;
+        }
+        if (!confirm('Are you sure you want to delete ' + (name || type) + '?')) return;
+        try {
+            let table = '';
+            let col = 'id';
+            if (type === 'customer') { table = 'customers'; col = 'customer_id'; }
+            else if (type === 'group') { table = 'groups'; col = 'group_name'; }
+            else if (type === 'payment') { table = 'payments'; col = 'receipt_no'; }
+            else if (type === 'staff') { table = 'profiles'; col = 'id'; }
+            else if (type === 'expense') { table = 'expenses'; col = 'expense_id'; }
+
+            if (table) {
+                const { error } = await supabaseClient.from(table).delete().eq(col, id);
+                if (error) throw error;
+            }
+            if (type === 'customer') {
+                state.customers = state.customers.filter(c => c.id !== id && c.customerId !== id);
+            } else if (type === 'group') {
+                state.groups = state.groups.filter(g => g !== id);
+                state.groupMeta = state.groupMeta.filter(m => m.name !== id);
+            } else if (type === 'payment') {
+                state.payments = state.payments.filter(p => p.id !== id);
+            }
+            renderAll();
+            alert('Successfully deleted.');
+        } catch (err) {
+            console.error('Delete error:', err);
+            alert('Failed to delete: ' + (err.message || err));
+        }
+    }
 </script>
 </body>
 </html>
