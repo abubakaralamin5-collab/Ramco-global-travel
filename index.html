@@ -1269,5 +1269,62 @@
   setTimeout(bindEditButtons, 500);
 })();
 </script>
+<!-- RAMCO_VERSION_WATCHER_START -->
+<meta name="ramco-build" content="2026-12-25T01-04-04-849Z">
+<div id="ramco-update-banner" style="display:none;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:10000;background:#121212;color:#FAF7F2;border:1px solid #C88B66;border-radius:12px;padding:10px 14px;box-shadow:0 12px 30px rgba(0,0,0,0.35);align-items:center;gap:12px;font-size:13px;max-width:92vw;">
+  <span>A newer RAMCO build is ready.</span>
+  <button type="button" id="ramco-reload-btn" style="background:#C88B66;color:#121212;border:none;border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer;">Update Now</button>
+</div>
+<script id="ramco-version-watcher">
+(function() {
+  const CURRENT_BUILD = '2026-12-25T01-04-04-849Z';
+  let reloading = false;
+
+  async function clearWorkersAndReload() {
+    if (reloading) return;
+    reloading = true;
+    try {
+      if ('serviceWorker' in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map(r => r.unregister()));
+      }
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map(k => caches.delete(k)));
+      }
+    } catch (_) {}
+    const url = new URL(window.location.href);
+    url.searchParams.set('v', Date.now().toString(36));
+    window.location.replace(url.toString());
+  }
+
+  function showBanner() {
+    const banner = document.getElementById('ramco-update-banner');
+    const btn = document.getElementById('ramco-reload-btn');
+    if (!banner) return;
+    banner.style.display = 'flex';
+    if (btn) btn.onclick = clearWorkersAndReload;
+  }
+
+  async function checkVersion() {
+    try {
+      const res = await fetch('./version.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && data.build && data.build !== CURRENT_BUILD) {
+        showBanner();
+      }
+    } catch (_) {}
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') checkVersion();
+  });
+  window.addEventListener('focus', checkVersion);
+  setTimeout(checkVersion, 2500);
+  setInterval(checkVersion, 5 * 60 * 1000);
+})();
+</script>
+<!-- RAMCO_VERSION_WATCHER_END -->
 </body>
 </html>
