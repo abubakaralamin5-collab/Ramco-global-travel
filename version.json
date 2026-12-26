@@ -1,6 +1,4 @@
 {
-  "app": "RAMCO Global Travel",
-  "version": "2026.12.26.1543",
-  "buildTime": "2026-12-26T15:43:45Z",
-  "channel": "production"
+  "build": "2026-12-26T16-27-55-270Z",
+  "app": "ramco-global-travel"
 }
